@@ -1,0 +1,1 @@
+<!-- CHỨC NĂNG FILE: Xử lý đăng xuất khỏi ứng dụng quản lý thư viện -->

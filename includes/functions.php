@@ -1,0 +1,1 @@
+<!-- CHỨC NĂNG FILE: Các hàm tiện ích dùng chung trong ứng dụng quản lý thư viện -->
