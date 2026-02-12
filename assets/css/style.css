@@ -298,6 +298,10 @@ video {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    backdrop-filter: blur(4px);
+    border-radius: 30px;
+    padding-right: 10px;
+    padding-bottom: 3px;
 }
 
 .icon-brand {
@@ -309,6 +313,7 @@ video {
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: rgb(51 65 85 / 1);
+    font-weight: 450;
 }
 
 .form-panel {
