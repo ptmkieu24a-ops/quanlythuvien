@@ -17,7 +17,7 @@ html {
     --gjs-t-color-primary: #1e3a8a;
     --gjs-t-color-error: #dc2626;
     --gjs-t-color-warning: #f59e0b;
-    
+
     /* Màu sắc bổ sung của sách */
     --primary-navy: #1a3a8a;
     --secondary-bg: #f8fafc;
@@ -889,6 +889,7 @@ video {
     background: #f3f4f6;
 }
 
+/* hiệu ứng chọn cho sidebar */
 .menu-item.active {
     position: relative;
     color: var(--gjs-t-color-primary);
