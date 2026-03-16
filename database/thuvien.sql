@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th3 16, 2026 lúc 03:36 PM
+-- Thời gian đã tạo: Th3 16, 2026 lúc 04:11 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -28,31 +28,30 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `doc_gia` (
-  `ID` int(11) NOT NULL COMMENT 'Mã độc giả (tự động tăng)',
-  `MaDocGia` varchar(20) NOT NULL COMMENT 'Mã độc giả (VD: DG001)',
+  `ID` int(11) NOT NULL COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)',
   `HoTen` varchar(100) NOT NULL COMMENT 'Họ tên độc giả',
   `DienThoai` varchar(15) DEFAULT NULL COMMENT 'Số điện thoại',
   `Email` varchar(100) DEFAULT NULL COMMENT 'Địa chỉ email',
-  `DiaChi` text DEFAULT NULL COMMENT 'Địa chỉ liên hệ',
+  `DiaChi` varchar(255) DEFAULT NULL COMMENT 'Địa chỉ liên hệ (không bắt buộc)',
   `NgayDangKy` date DEFAULT NULL COMMENT 'Ngày đăng ký thành viên',
   `TrangThai` varchar(20) DEFAULT 'Hoạt động' COMMENT 'Hoạt động / Tạm ngưng'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Thông tin độc giả';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Thông tin độc giả (mã độc giả là ID)';
 
 --
 -- Đang đổ dữ liệu cho bảng `doc_gia`
 --
 
-INSERT INTO `doc_gia` (`ID`, `MaDocGia`, `HoTen`, `DienThoai`, `Email`, `DiaChi`, `NgayDangKy`, `TrangThai`) VALUES
-(1, 'DG001', 'Nguyễn Văn A', '0123456789', 'nguyenvana@gmail.com', 'Hà Nội', '2025-01-10', 'Hoạt động'),
-(2, 'DG002', 'Trần Thị B', '0987654321', 'tranthib@gmail.com', 'TP.HCM', '2025-01-15', 'Hoạt động'),
-(3, 'DG003', 'Lê Văn C', '0912345678', 'levanc@gmail.com', 'Đà Nẵng', '2025-02-01', 'Hoạt động'),
-(4, 'DG004', 'Phạm Thị D', '0908765432', 'phamthid@gmail.com', 'Hải Phòng', '2025-02-10', 'Tạm ngưng'),
-(5, 'DG005', 'Hoàng Văn E', '0934567890', 'hoangvane@gmail.com', 'Cần Thơ', '2025-03-01', 'Hoạt động'),
-(6, 'DG006', 'Đỗ Thị F', '0945678901', 'dothif@gmail.com', 'Huế', '2025-03-12', 'Hoạt động'),
-(7, 'DG007', 'Bùi Quang G', '0956789012', 'buiquangg@gmail.com', 'Nha Trang', '2025-03-20', 'Hoạt động'),
-(8, 'DG008', 'Vũ Thị H', '0967890123', 'vuthih@gmail.com', 'Vinh', '2025-04-01', 'Hoạt động'),
-(9, 'DG009', 'Ngô Văn I', '0978901234', 'ngovani@gmail.com', 'Quảng Ninh', '2025-04-05', 'Tạm ngưng'),
-(10, 'DG010', 'Đinh Thị K', '0989012345', 'dinhthik@gmail.com', 'Bình Dương', '2025-04-10', 'Hoạt động');
+INSERT INTO `doc_gia` (`ID`, `HoTen`, `DienThoai`, `Email`, `DiaChi`, `NgayDangKy`, `TrangThai`) VALUES
+(1, 'Nguyễn Văn An', '0123456789', 'nguyenvana@gmail.com', 'Số 12, ngõ 34, phố Láng Hạ, Đống Đa, Hà Nội', '2025-01-10', 'Hoạt động'),
+(2, 'Trần Thị Bích', '0987654321', 'tranthib@gmail.com', '123 Lê Lợi, Quận 1, TP.HCM', '2025-01-15', 'Hoạt động'),
+(3, 'Lê Văn Cường', '0912345678', 'levanc@gmail.com', '45 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng', '2025-02-01', 'Hoạt động'),
+(4, 'Phạm Thị Dung', '0908765432', 'phamthid@gmail.com', '78 Trần Phú, Vinh, Nghệ An', '2025-02-10', 'Tạm ngưng'),
+(5, 'Hoàng Văn Em', '0934567890', 'hoangvane@gmail.com', '56 Lê Lợi, Huế', '2025-03-01', 'Hoạt động'),
+(6, 'Đỗ Thị Phương', '0945678901', 'dothif@gmail.com', '23 Nguyễn Trãi, Thanh Xuân, Hà Nội', '2025-03-12', 'Hoạt động'),
+(7, 'Bùi Quang Hải', '0956789012', 'buiquangg@gmail.com', '89 Hùng Vương, Nha Trang', '2025-03-20', 'Hoạt động'),
+(8, 'Vũ Thị Hoa', '0967890123', 'vuthih@gmail.com', '12 Lý Tự Trọng, Cần Thơ', '2025-04-01', 'Hoạt động'),
+(9, 'Ngô Văn Ích', '0978901234', 'ngovani@gmail.com', '67 Nguyễn Huệ, Quảng Ngãi', '2025-04-05', 'Tạm ngưng'),
+(10, 'Đinh Thị Khánh', '0989012345', 'dinhthik@gmail.com', '34 Trần Hưng Đạo, Bình Dương', '2025-04-10', 'Hoạt động');
 
 -- --------------------------------------------------------
 
@@ -62,8 +61,8 @@ INSERT INTO `doc_gia` (`ID`, `MaDocGia`, `HoTen`, `DienThoai`, `Email`, `DiaChi`
 
 CREATE TABLE `muon_tra` (
   `ID` int(11) NOT NULL COMMENT 'Mã giao dịch',
-  `MaDocGia` int(11) NOT NULL COMMENT 'Mã độc giả (liên kết doc_gia)',
-  `MaSach` int(11) NOT NULL COMMENT 'Mã sách (liên kết sach)',
+  `MaDocGia` int(11) NOT NULL COMMENT 'Mã độc giả (liên kết doc_gia.ID)',
+  `MaSach` int(11) NOT NULL COMMENT 'Mã sách (liên kết sach.ID)',
   `NgayMuon` datetime NOT NULL COMMENT 'Thời điểm mượn',
   `HanTra` date NOT NULL COMMENT 'Hạn trả (ngày)',
   `NgayTra` datetime DEFAULT NULL COMMENT 'Thời điểm trả thực tế (NULL nếu chưa trả)',
@@ -82,11 +81,11 @@ INSERT INTO `muon_tra` (`ID`, `MaDocGia`, `MaSach`, `NgayMuon`, `HanTra`, `NgayT
 (3, 3, 2, '2026-03-05 08:15:00', '2026-03-19', '2026-03-18 10:00:00', 0.00, 'Đã trả sách 1984', 'Đã trả'),
 (4, 4, 5, '2026-03-08 11:20:00', '2026-03-22', NULL, 0.00, 'Mượn Lịch sử Việt Nam', 'Đang mượn'),
 (5, 5, 7, '2026-02-28 13:45:00', '2026-03-14', '2026-03-13 09:30:00', 0.00, 'Trả giáo trình đúng hạn', 'Đã trả'),
-(6, 6, 4, '2026-03-01 10:00:00', '2026-03-15', '2026-03-16 08:00:00', 5000.00, 'Trả trễ 1 ngày, phạt 5k', 'Đã trả'),
+(6, 6, 4, '2026-03-01 10:00:00', '2026-03-15', '2026-03-16 08:00:00', 5000.00, 'Trả trễ 1 ngày', 'Đã trả'),
 (7, 7, 6, '2026-03-09 16:30:00', '2026-03-23', NULL, 0.00, 'Mượn Đắc nhân tâm', 'Đang mượn'),
-(8, 8, 8, '2026-02-20 09:00:00', '2026-03-06', NULL, 15000.00, 'Quá hạn 10 ngày, phạt 15k', 'Quá hạn'),
+(8, 8, 8, '2026-02-20 09:00:00', '2026-03-06', NULL, 15000.00, 'Quá hạn 10 ngày', 'Quá hạn'),
 (9, 9, 9, '2026-03-14 08:45:00', '2026-03-28', NULL, 0.00, 'Mượn Harry Potter', 'Đang mượn'),
-(10, 10, 10, '2026-03-07 15:10:00', '2026-03-21', '2026-03-20 11:00:00', 0.00, 'Trả Kinh tế học vĩ mô', 'Đã trả');
+(10, 10, 10, '2026-03-07 15:10:00', '2026-03-21', '2026-03-20 11:00:00', 0.00, 'Trả đúng hạn', 'Đã trả');
 
 -- --------------------------------------------------------
 
@@ -96,27 +95,27 @@ INSERT INTO `muon_tra` (`ID`, `MaDocGia`, `MaSach`, `NgayMuon`, `HanTra`, `NgayT
 
 CREATE TABLE `quan_tri_vien` (
   `ID` int(11) NOT NULL COMMENT 'Mã quản trị viên (tự động tăng)',
-  `TenDangNhap` varchar(50) NOT NULL COMMENT 'Tên đăng nhập, duy nhất, không dấu',
-  `MatKhau` varchar(255) NOT NULL COMMENT 'Mật khẩu đã mã hóa (không lưu plain text)',
+  `TenDangNhap` varchar(50) NOT NULL COMMENT 'Tên đăng nhập, duy nhất',
+  `MatKhau` varchar(255) NOT NULL COMMENT 'Mật khẩu đã mã hóa',
   `HoTen` varchar(100) DEFAULT NULL COMMENT 'Họ tên đầy đủ',
   `NgayTao` datetime DEFAULT current_timestamp() COMMENT 'Ngày tạo tài khoản'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Bảng chứa thông tin tài khoản quản trị viên';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Tài khoản quản trị viên';
 
 --
 -- Đang đổ dữ liệu cho bảng `quan_tri_vien`
 --
 
 INSERT INTO `quan_tri_vien` (`ID`, `TenDangNhap`, `MatKhau`, `HoTen`, `NgayTao`) VALUES
-(1, 'admin01', 'hashed_123', 'Nguyễn Văn Admin', '2026-03-16 21:33:14'),
-(2, 'admin02', 'hashed_123', 'Trần Thị Quản', '2026-03-16 21:33:14'),
-(3, 'admin03', 'hashed_123', 'Lê Văn Lý', '2026-03-16 21:33:14'),
-(4, 'admin04', 'hashed_123', 'Phạm Thị Hằng', '2026-03-16 21:33:14'),
-(5, 'admin05', 'hashed_123', 'Hoàng Văn Nam', '2026-03-16 21:33:14'),
-(6, 'admin06', 'hashed_123', 'Đỗ Thị Thảo', '2026-03-16 21:33:14'),
-(7, 'admin07', 'hashed_123', 'Bùi Quang Huy', '2026-03-16 21:33:14'),
-(8, 'admin08', 'hashed_123', 'Vũ Thị Lan', '2026-03-16 21:33:14'),
-(9, 'admin09', 'hashed_123', 'Ngô Văn Phúc', '2026-03-16 21:33:14'),
-(10, 'admin10', 'hashed_123', 'Đinh Thị Thu', '2026-03-16 21:33:14');
+(1, 'admin01', 'hashed_123', 'Nguyễn Văn Admin', '2026-03-16 22:09:30'),
+(2, 'admin02', 'hashed_123', 'Trần Thị Quản', '2026-03-16 22:09:30'),
+(3, 'admin03', 'hashed_123', 'Lê Văn Lý', '2026-03-16 22:09:30'),
+(4, 'admin04', 'hashed_123', 'Phạm Thị Hằng', '2026-03-16 22:09:30'),
+(5, 'admin05', 'hashed_123', 'Hoàng Văn Nam', '2026-03-16 22:09:30'),
+(6, 'admin06', 'hashed_123', 'Đỗ Thị Thảo', '2026-03-16 22:09:30'),
+(7, 'admin07', 'hashed_123', 'Bùi Quang Huy', '2026-03-16 22:09:30'),
+(8, 'admin08', 'hashed_123', 'Vũ Thị Lan', '2026-03-16 22:09:30'),
+(9, 'admin09', 'hashed_123', 'Ngô Văn Phúc', '2026-03-16 22:09:30'),
+(10, 'admin10', 'hashed_123', 'Đinh Thị Thu', '2026-03-16 22:09:30');
 
 -- --------------------------------------------------------
 
@@ -160,9 +159,9 @@ INSERT INTO `sach` (`ID`, `TenSach`, `TacGia`, `MaTheLoai`, `NhaXuatBan`, `NamXB
 
 CREATE TABLE `the_loai` (
   `ID` int(11) NOT NULL COMMENT 'Mã thể loại',
-  `TenTheLoai` varchar(100) NOT NULL COMMENT 'Tên thể loại (VD: Công nghệ, Văn học)',
-  `MoTa` text DEFAULT NULL COMMENT 'Mô tả chi tiết về thể loại'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Danh mục các thể loại sách';
+  `TenTheLoai` varchar(100) NOT NULL COMMENT 'Tên thể loại',
+  `MoTa` text DEFAULT NULL COMMENT 'Mô tả chi tiết'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Danh mục thể loại sách';
 
 --
 -- Đang đổ dữ liệu cho bảng `the_loai`
@@ -188,8 +187,7 @@ INSERT INTO `the_loai` (`ID`, `TenTheLoai`, `MoTa`) VALUES
 -- Chỉ mục cho bảng `doc_gia`
 --
 ALTER TABLE `doc_gia`
-  ADD PRIMARY KEY (`ID`),
-  ADD UNIQUE KEY `MaDocGia` (`MaDocGia`);
+  ADD PRIMARY KEY (`ID`);
 
 --
 -- Chỉ mục cho bảng `muon_tra`
@@ -228,7 +226,7 @@ ALTER TABLE `the_loai`
 -- AUTO_INCREMENT cho bảng `doc_gia`
 --
 ALTER TABLE `doc_gia`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng)', AUTO_INCREMENT=11;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)', AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT cho bảng `muon_tra`

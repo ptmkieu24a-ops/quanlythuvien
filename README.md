@@ -30,7 +30,7 @@ JOIN doc_gia d ON m.MaDocGia = d.ID
 WHERE m.NgayTra IS NULL;
 
 -- 3. Top 5 độc giả mượn nhiều sách nhất
-SELECT d.MaDocGia, d.HoTen, COUNT(m.ID) AS SoLanMuon
+SELECT d.HoTen, COUNT(m.ID) AS SoLanMuon
 FROM doc_gia d
 LEFT JOIN muon_tra m ON d.ID = m.MaDocGia
 GROUP BY d.ID
