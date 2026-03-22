@@ -174,73 +174,9 @@ border:1px solid #ddd;
 </style>
 
 <body id="ipo76" class="gjs-t-body layout-root">
-    <header class="topbar" id="i8e0t">
-        <div class="topbar-inner" id="ivep6">
-            <button type="button" aria-label="Toggle sidebar" data-js="sidebar-toggle" class="collapse-btn" id="icq2w">
-                <img alt="Toggle" width="20" height="20"
-                    src="https://api.iconify.design/lucide-panel-left.svg?color=%23334155" class="menu-icon"
-                    id="i27kx" />
-                <span class="collapse-text" id="i9t6k">Menu</span>
-            </button>
-            <div class="brand gjs-t-h2" id="i11ts">Quản lý Thư viện</div>
-            <div class="search-wrap" id="iohd4">
-                <label for="globalSearch" class="sr-only" id="ipcsh">Tìm kiếm</label>
-                <input type="search" id="globalSearch" placeholder="Tìm sách, độc giả, giao dịch..."
-                    aria-label="Tìm kiếm" class="search-input" />
-            </div>
-            <div class="topbar-actions" id="iygkr">
-                <a href="#" aria-label="Thông báo" class="icon-btn" id="igy74">
-                    <img alt="Bell icon" width="22" height="22"
-                        src="https://api.iconify.design/lucide-bell.svg?color=%23334155" id="iwb9a" />
-                </a>
-                <div class="admin-box" id="izgza">
-                    <img alt="Admin avatar"
-                        src="https://app.grapesjs.com/api/assets/random-image?query=%22person%20avatar%22&amp;w=64&amp;h=64"
-                        class="avatar" id="i6pdk" />
-                    <span class="admin-name" id="ix55j">Admin Nguyễn</span>
-                </div>
-            </div>
-        </div>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    </header>
+    <?php include("./includes/header.php"); ?>
     <div class="content-shell" id="ifotz">
-        <aside data-js="sidebar" class="sidebar" id="ilnhm">
-            <div class="sidebar-inner" id="i6ahe">
-                <nav role="navigation" aria-label="Main" class="menu" id="ic3rg">
-                    <a href="index.php" id="i6sve" class="menu-item active">
-                        <img alt="Dashboard"
-                            src="https://api.iconify.design/lucide-layout-dashboard.svg?color=%23334155"
-                            class="menu-icon" id="i3fxej" />
-                        <span class="menu-text" id="ip7vkf">Bảng điều khiển</span>
-                    </a>
-                    <a href="sach.html" class="menu-item" id="i2ssnm">
-                        <img alt="Books" src="https://api.iconify.design/lucide-book.svg?color=%23334155"
-                            class="menu-icon" id="im5k0m" />
-                        <span class="menu-text" id="in2adl">Sách</span>
-                    </a>
-                    <a href="docgia.html" class="menu-item" id="ihwd5f">
-                        <img alt="Readers" src="https://api.iconify.design/lucide-users.svg?color=%23334155"
-                            class="menu-icon" id="ivqn5p" />
-                        <span class="menu-text" id="i9cdeq">Độc giả</span>
-                    </a>
-                    <a href="muon_tra.html" class="menu-item" id="ip7o4i">
-                        <img alt="Borrow" src="https://api.iconify.design/lucide-handshake.svg?color=%23334155"
-                            class="menu-icon" id="isn5uy" />
-                        <span class="menu-text" id="iqxgp5">Mượn/Trả</span>
-                    </a>
-                    <a href="baocao.html" class="menu-item" id="iefv3s">
-                        <img alt="Reports" src="https://api.iconify.design/lucide-file-chart-column.svg?color=%23334155"
-                            class="menu-icon" id="id7ckf" />
-                        <span class="menu-text" id="iwy1do">Báo cáo</span>
-                    </a>
-                    <a href="./index.html" class="menu-item" id="ihpcqx">
-                        <img alt="Login" src="https://api.iconify.design/lucide-log-out.svg?color=%23334155"
-                            class="menu-icon" id="ih06v4" />
-                        <span class="menu-text" id="iws6yn">Đăng xuất</span>
-                    </a>
-                </nav>
-            </div>
-        </aside>
+        <?php include("./includes/sidebar.php"); ?>
 
         <body>
 
@@ -355,10 +291,9 @@ border:1px solid #ddd;
 
 
             <script>
-
                 /* ===== SEARCH ===== */
 
-                document.getElementById("globalSearch").addEventListener("keyup", function () {
+                document.getElementById("globalSearch").addEventListener("keyup", function() {
 
                     const filter = this.value.toLowerCase();
                     const rows = document.querySelectorAll("#borrowTable tbody tr");
@@ -372,7 +307,7 @@ border:1px solid #ddd;
 
                 /* ===== ACTION BUTTON ===== */
 
-                document.querySelector("#borrowTable tbody").addEventListener("click", function (e) {
+                document.querySelector("#borrowTable tbody").addEventListener("click", function(e) {
 
                     const row = e.target.closest("tr");
 
@@ -430,12 +365,11 @@ border:1px solid #ddd;
                 }
 
                 updateStats();
-
             </script>
 
             <!-- chuyển động của menu -->
             <script data-scope="sidebar-toggle" id="isukb5">
-                (function () {
+                (function() {
                     const rootShell = document.querySelector('[data-gjs-name="Content Shell"]');
                     const sidebar = document.querySelector('[data-js="sidebar"]');
                     const toggleBtn = document.querySelector('[data-js="sidebar-toggle"]');
@@ -455,7 +389,7 @@ border:1px solid #ddd;
                     function init() {
                         if (!toggleBtn || !sidebar) return;
                         let collapsed = false;
-                        toggleBtn.addEventListener('click', function () {
+                        toggleBtn.addEventListener('click', function() {
                             collapsed = !collapsed;
                             sidebar.classList.toggle('collapsed', collapsed);
                             updateLayoutState(collapsed);

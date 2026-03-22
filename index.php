@@ -19,10 +19,19 @@
 
     <title>Trang chủ - Quản lý Thư viện</title>
     <link rel="icon" type="images/png" href="assets/images/LOGO.png">
+    <style>
+        /* ===== PAGE TITLE ===== */
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+    </style>
 </head>
 
 <body id="ipo76" class="gjs-t-body layout-root">
-    <header class="topbar" id="i8e0t">
+    <!-- <header class="topbar" id="i8e0t">
         <div class="topbar-inner" id="ivep6">
             <button type="button" aria-label="Toggle sidebar" data-js="sidebar-toggle" class="collapse-btn" id="icq2w">
                 <img alt="Toggle" width="20" height="20"
@@ -49,9 +58,10 @@
                 </div>
             </div>
         </div>
-    </header>
+    </header> -->
+    <?php include("./includes/header.php"); ?>
     <div class="content-shell" id="ifotz">
-        <aside data-js="sidebar" class="sidebar" id="ilnhm">
+        <!-- <aside data-js="sidebar" class="sidebar" id="ilnhm">
             <div class="sidebar-inner" id="i6ahe">
                 <nav role="navigation" aria-label="Main" class="menu" id="ic3rg">
                     <a href="index.php" id="i6sve" class="menu-item active">
@@ -87,8 +97,12 @@
                     </a>
                 </nav>
             </div>
-        </aside>
+        </aside> -->
+        <?php include("./includes/sidebar.php"); ?>
         <main id="ispci8" class="main">
+            <div class="page-title">
+                Bảng Điều Khiển
+            </div>
             <section class="cards-grid" id="i7arce">
                 <div class="card gjs-t-border" id="inf85i">
                     <div class="card-top" id="i39rnf">
