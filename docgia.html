@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -21,148 +22,163 @@
 
 
 <style>
+    /* ===== CONTENT ===== */
+    .content {
+        flex: 1;
+        padding: 25px;
+    }
 
-/* ===== CONTENT ===== */
-.content {
-    flex:1;
-    padding:25px;
-}
+    /* ===== STATS ===== */
+    .book-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
 
-/* ===== STATS ===== */
-.book-stats-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
-    margin-bottom:25px;
-}
+    .stat-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 14px;
+        border-left: 5px solid var(--primary-navy);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
 
-.stat-card {
-    background:#fff;
-    padding:20px;
-    border-radius:14px;
-    border-left:5px solid var(--primary-navy);
-    box-shadow:0 4px 8px rgba(0,0,0,0.05);
-}
+    .stat-card .label {
+        color: #64748b;
+    }
 
-.stat-card .label { color:#64748b; }
-.stat-card .value { font-size:24px; font-weight:700; }
+    .stat-card .value {
+        font-size: 24px;
+        font-weight: 700;
+    }
 
-/* ===== TOOLBAR ===== */
-.book-toolbar {
-    background:#fff;
-    padding:15px;
-    border-radius:14px;
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:20px;
-}
+    /* ===== TOOLBAR ===== */
+    .book-toolbar {
+        background: #fff;
+        padding: 15px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
 
-.book-toolbar input,
-.book-toolbar select {
-    padding:10px;
-    border-radius:8px;
-    border:1px solid var(--border-color);
-}
+    .book-toolbar input,
+    .book-toolbar select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+    }
 
-.btn-add {
-    background:var(--primary-navy);
-    color:#fff;
-    padding:10px 15px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-}
+    .btn-add {
+        background: var(--primary-navy);
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
 
-/* ===== TABLE ===== */
-.table-card {
-    background:#fff;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 6px 10px rgba(0,0,0,0.05);
-}
+    /* ===== TABLE ===== */
+    .table-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
+    }
 
-table {
-    width:100%;
-    border-collapse:collapse;
-}
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-th {
-    background:#f1f5f9;
-    padding:14px;
-    text-align:left;
-    font-size:13px;
-    text-transform:uppercase;
-}
+    th {
+        background: #f1f5f9;
+        padding: 14px;
+        text-align: left;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
 
-td {
-    padding:14px;
-    border-bottom:1px solid #f1f5f9;
-}
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #f1f5f9;
+    }
 
-tr:hover { background:#f8fafc; }
+    tr:hover {
+        background: #f8fafc;
+    }
 
-.status {
-    padding:5px 10px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:600;
-}
+    .status {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
 
-.available { background:#dcfce7; color:#166534; }
-.out { background:#fee2e2; color:#991b1b; }
+    .available {
+        background: #dcfce7;
+        color: #166534;
+    }
 
-.action-btn {
-    background:#f1f5f9;
-    border:none;
-    padding:6px 8px;
-    border-radius:6px;
-    cursor:pointer;
-}
+    .out {
+        background: #fee2e2;
+        color: #991b1b;
+    }
 
-.action-btn:hover {
-    background:var(--primary-navy);
-    color:#fff;
-}
+    .action-btn {
+        background: #f1f5f9;
+        border: none;
+        padding: 6px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
 
-/* ===== FIX ACTION COLUMN ===== */
-.table-card {
-    overflow-x: auto;
-}
+    .action-btn:hover {
+        background: var(--primary-navy);
+        color: #fff;
+    }
 
-#readerTable th:last-child,
-#readerTable td:last-child {
-    width: 130px;
-    min-width: 130px;
-    text-align: right;
-    white-space: nowrap;
-}
+    /* ===== FIX ACTION COLUMN ===== */
+    .table-card {
+        overflow-x: auto;
+    }
 
-.action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-}
+    #readerTable th:last-child,
+    #readerTable td:last-child {
+        width: 130px;
+        min-width: 130px;
+        text-align: right;
+        white-space: nowrap;
+    }
 
-td[style*="text-align:right"] {
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
-}
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+    }
 
-.action-cell {
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
-}
+    td[style*="text-align:right"] {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .action-cell {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+    }
 </style>
 
 
 <!-- ===== MODAL ===== -->
-<div id="bookModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
+<div id="bookModal"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
     <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
         <h3 id="modalTitle">Thêm sách</h3>
         <input type="text" id="bookName" placeholder="Tên sách" style="width:100%; margin:10px 0; padding:8px;">
@@ -209,7 +225,7 @@ td[style*="text-align:right"] {
         <aside data-js="sidebar" class="sidebar" id="ilnhm">
             <div class="sidebar-inner" id="i6ahe">
                 <nav role="navigation" aria-label="Main" class="menu" id="ic3rg">
-                    <a href="./index.html" id="i6sve" class="menu-item active">
+                    <a href="index.php" id="i6sve" class="menu-item active">
                         <img alt="Dashboard"
                             src="https://api.iconify.design/lucide-layout-dashboard.svg?color=%23334155"
                             class="menu-icon" id="i3fxej" />
@@ -225,17 +241,17 @@ td[style*="text-align:right"] {
                             class="menu-icon" id="ivqn5p" />
                         <span class="menu-text" id="i9cdeq">Độc giả</span>
                     </a>
-                    <a href="#" class="menu-item" id="ip7o4i">
+                    <a href="muon_tra.html" class="menu-item" id="ip7o4i">
                         <img alt="Borrow" src="https://api.iconify.design/lucide-handshake.svg?color=%23334155"
                             class="menu-icon" id="isn5uy" />
                         <span class="menu-text" id="iqxgp5">Mượn/Trả</span>
                     </a>
-                    <a href="#" class="menu-item" id="iefv3s">
+                    <a href="baocao.html" class="menu-item" id="iefv3s">
                         <img alt="Reports" src="https://api.iconify.design/lucide-file-chart-column.svg?color=%23334155"
                             class="menu-icon" id="id7ckf" />
                         <span class="menu-text" id="iwy1do">Báo cáo</span>
                     </a>
-                    <a href="./index.html" class="menu-item" id="ihpcqx">
+                    <a href="index.php" class="menu-item" id="ihpcqx">
                         <img alt="Login" src="https://api.iconify.design/lucide-log-out.svg?color=%23334155"
                             class="menu-icon" id="ih06v4" />
                         <span class="menu-text" id="iws6yn">Đăng xuất</span>
@@ -244,140 +260,140 @@ td[style*="text-align:right"] {
             </div>
         </aside>
 
-    <!-- ===== CONTENT ===== -->
-    <div class="content">
+        <!-- ===== CONTENT ===== -->
+        <div class="content">
 
-        <!-- STATS -->
-        <div class="book-stats-grid">
-            <div class="stat-card">
-                <div class="label">Tổng độc giả</div>
-                <div class="value" id="totalReaders">0</div>
+            <!-- STATS -->
+            <div class="book-stats-grid">
+                <div class="stat-card">
+                    <div class="label">Tổng độc giả</div>
+                    <div class="value" id="totalReaders">0</div>
+                </div>
+                <div class="stat-card" style="border-left-color:var(--warning)">
+                    <div class="label">Đang mượn</div>
+                    <div class="value" id="borrowingReaders">0</div>
+                </div>
+                <div class="stat-card" style="border-left-color:var(--success)">
+                    <div class="label">Bị khóa</div>
+                    <div class="value" id="blockedReaders">0</div>
+                </div>
             </div>
-            <div class="stat-card" style="border-left-color:var(--warning)">
-                <div class="label">Đang mượn</div>
-                <div class="value" id="borrowingReaders">0</div>
-            </div>
-            <div class="stat-card" style="border-left-color:var(--success)">
-                <div class="label">Bị khóa</div>
-                <div class="value" id="blockedReaders">0</div>
-            </div>
-        </div>
 
-        <!-- TOOLBAR -->
-        <div class="book-toolbar">
-            <button class="btn-add">
-                <i class="fa fa-plus"></i> Thêm độc giả
-            </button>
-        </div>
+            <!-- TOOLBAR -->
+            <div class="book-toolbar">
+                <button class="btn-add">
+                    <i class="fa fa-plus"></i> Thêm độc giả
+                </button>
+            </div>
 
-        <!-- TABLE -->
-        <div class="table-card">
-            <table id="readerTable" class="data-table">
-                <thead>
-                    <tr>
-                        <th>Mã độc giả</th>
-                        <th>Họ tên</th>
-                        <th>Số điện thoại</th>
-                        <th>Email</th>
-                        <th>Trạng thái</th>
-                        <th style="text-align:right">Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>DG001</td>
-                        <td>Nguyễn Văn A</td>
-                        <td>0123456789</td>
-                        <td>nguyenvana@gmail.com</td>
-                        <td><span class="status available">Đang mượn</span></td>
-                        <td class="action-cell">
-                            <button class="action-btn"><i class="fa fa-edit"></i></button>
-                            <button class="action-btn"><i class="fa fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>DG002</td>
-                        <td>Trần Thị B</td>
-                        <td>0987654321</td>
-                        <td>tranthib@gmail.com</td>
-                        <td><span class="status available">Đang mượn</span></td>
-                        <td class="action-cell">
-                            <button class="action-btn"><i class="fa fa-edit"></i></button>
-                            <button class="action-btn"><i class="fa fa-trash"></i></button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- TABLE -->
+            <div class="table-card">
+                <table id="readerTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã độc giả</th>
+                            <th>Họ tên</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Trạng thái</th>
+                            <th style="text-align:right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DG001</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>0123456789</td>
+                            <td>nguyenvana@gmail.com</td>
+                            <td><span class="status available">Đang mượn</span></td>
+                            <td class="action-cell">
+                                <button class="action-btn"><i class="fa fa-edit"></i></button>
+                                <button class="action-btn"><i class="fa fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DG002</td>
+                            <td>Trần Thị B</td>
+                            <td>0987654321</td>
+                            <td>tranthib@gmail.com</td>
+                            <td><span class="status available">Đang mượn</span></td>
+                            <td class="action-cell">
+                                <button class="action-btn"><i class="fa fa-edit"></i></button>
+                                <button class="action-btn"><i class="fa fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </div>
 
     </div>
-    
-</div>
 
-<!-- thêm độc giả -->
-<script>
-let editingRow = null;
+    <!-- thêm độc giả -->
+    <script>
+        let editingRow = null;
 
-/* ===== Modal ===== */
-function openModal(edit = false, row = null) {
-    document.getElementById("readerModal").style.display = "flex";
-    document.getElementById("modalTitle").innerText = edit ? "Sửa độc giả" : "Thêm độc giả";
+        /* ===== Modal ===== */
+        function openModal(edit = false, row = null) {
+            document.getElementById("readerModal").style.display = "flex";
+            document.getElementById("modalTitle").innerText = edit ? "Sửa độc giả" : "Thêm độc giả";
 
-    if (edit && row) {
-        editingRow = row;
-        document.getElementById("readerId").value = row.cells[0].innerText;
-        document.getElementById("readerName").value = row.cells[1].innerText;
-        document.getElementById("readerPhone").value = row.cells[2].innerText;
-        document.getElementById("readerEmail").value = row.cells[3].innerText;
+            if (edit && row) {
+                editingRow = row;
+                document.getElementById("readerId").value = row.cells[0].innerText;
+                document.getElementById("readerName").value = row.cells[1].innerText;
+                document.getElementById("readerPhone").value = row.cells[2].innerText;
+                document.getElementById("readerEmail").value = row.cells[3].innerText;
 
-        const statusSpan = row.cells[4].querySelector(".status");
-        if (statusSpan.classList.contains("borrowing")) {
-            document.getElementById("readerStatus").value = "borrowing";
-        } else {
-            document.getElementById("readerStatus").value = "normal";
+                const statusSpan = row.cells[4].querySelector(".status");
+                if (statusSpan.classList.contains("borrowing")) {
+                    document.getElementById("readerStatus").value = "borrowing";
+                } else {
+                    document.getElementById("readerStatus").value = "normal";
+                }
+            }
         }
-    }
-}
 
-function closeModal() {
-    document.getElementById("readerModal").style.display = "none";
+        function closeModal() {
+            document.getElementById("readerModal").style.display = "none";
 
-    document.getElementById("readerId").value = "";
-    document.getElementById("readerName").value = "";
-    document.getElementById("readerPhone").value = "";
-    document.getElementById("readerEmail").value = "";
-    document.getElementById("readerStatus").value = "normal";
+            document.getElementById("readerId").value = "";
+            document.getElementById("readerName").value = "";
+            document.getElementById("readerPhone").value = "";
+            document.getElementById("readerEmail").value = "";
+            document.getElementById("readerStatus").value = "normal";
 
-    editingRow = null;
-}
+            editingRow = null;
+        }
 
-function saveReader() {
-    const id = document.getElementById("readerId").value.trim();
-    const name = document.getElementById("readerName").value.trim();
-    const phone = document.getElementById("readerPhone").value.trim();
-    const email = document.getElementById("readerEmail").value.trim();
-    const status = document.getElementById("readerStatus").value;
+        function saveReader() {
+            const id = document.getElementById("readerId").value.trim();
+            const name = document.getElementById("readerName").value.trim();
+            const phone = document.getElementById("readerPhone").value.trim();
+            const email = document.getElementById("readerEmail").value.trim();
+            const status = document.getElementById("readerStatus").value;
 
-    if (!id || !name || !phone || !email) {
-        alert("Vui lòng nhập đầy đủ thông tin");
-        return;
-    }
+            if (!id || !name || !phone || !email) {
+                alert("Vui lòng nhập đầy đủ thông tin");
+                return;
+            }
 
-    const statusText = status === "borrowing" ? "Đang mượn" : "Bình thường";
-    const statusClass = status === "borrowing" ? "borrowing" : "normal";
+            const statusText = status === "borrowing" ? "Đang mượn" : "Bình thường";
+            const statusClass = status === "borrowing" ? "borrowing" : "normal";
 
-    if (editingRow) {
-        editingRow.cells[0].innerText = id;
-        editingRow.cells[1].innerText = name;
-        editingRow.cells[2].innerText = phone;
-        editingRow.cells[3].innerText = email;
-        editingRow.cells[4].innerHTML =
-            `<span class="status ${statusClass}">${statusText}</span>`;
-    } else {
-        const tbody = document.querySelector("#readerTable tbody");
-        const newRow = document.createElement("tr");
+            if (editingRow) {
+                editingRow.cells[0].innerText = id;
+                editingRow.cells[1].innerText = name;
+                editingRow.cells[2].innerText = phone;
+                editingRow.cells[3].innerText = email;
+                editingRow.cells[4].innerHTML =
+                    `<span class="status ${statusClass}">${statusText}</span>`;
+            } else {
+                const tbody = document.querySelector("#readerTable tbody");
+                const newRow = document.createElement("tr");
 
-        newRow.innerHTML = `
+                newRow.innerHTML = `
             <td>${id}</td>
             <td>${name}</td>
             <td>${phone}</td>
@@ -389,68 +405,68 @@ function saveReader() {
             </td>
         `;
 
-        tbody.appendChild(newRow);
-    }
+                tbody.appendChild(newRow);
+            }
 
-    updateStats();
-    closeModal();
-}
-
-/* ===== Xoá & Sửa (Event Delegation) ===== */
-document.querySelector("#readerTable tbody").addEventListener("click", function(e) {
-    const row = e.target.closest("tr");
-
-    if(e.target.closest(".delete-btn")) {
-        if(confirm("Xoá độc giả này?")) {
-            row.remove();
             updateStats();
+            closeModal();
         }
-    }
 
-    if(e.target.closest(".edit-btn")) {
-        openModal(true, row);
-    }
-});
+        /* ===== Xoá & Sửa (Event Delegation) ===== */
+        document.querySelector("#readerTable tbody").addEventListener("click", function (e) {
+            const row = e.target.closest("tr");
 
-/* ===== Thêm độc giả ===== */
-document.querySelector(".btn-add").addEventListener("click", function(){
-    openModal();
-});
+            if (e.target.closest(".delete-btn")) {
+                if (confirm("Xoá độc giả này?")) {
+                    row.remove();
+                    updateStats();
+                }
+            }
 
-/* ===== Tìm kiếm độc giả ===== */
-document.getElementById("globalSearch").addEventListener("keyup", function() {
-    const filter = this.value.toLowerCase();
-    const rows = document.querySelectorAll("#readerTable tbody tr");
+            if (e.target.closest(".edit-btn")) {
+                openModal(true, row);
+            }
+        });
 
-    rows.forEach(row => {
-        row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
-    });
-});
+        /* ===== Thêm độc giả ===== */
+        document.querySelector(".btn-add").addEventListener("click", function () {
+            openModal();
+        });
 
-/* ===== Cập nhật thống kê ===== */
-function updateStats() {
-    const rows = document.querySelectorAll("#readerTable tbody tr");
-    let total = 0;
-    let borrowing = 0;
-    let blocked = 0;
+        /* ===== Tìm kiếm độc giả ===== */
+        document.getElementById("globalSearch").addEventListener("keyup", function () {
+            const filter = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#readerTable tbody tr");
 
-    rows.forEach(row => {
-        total++;
-        const status = row.querySelector(".status");
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
 
-        if (!status) return;
+        /* ===== Cập nhật thống kê ===== */
+        function updateStats() {
+            const rows = document.querySelectorAll("#readerTable tbody tr");
+            let total = 0;
+            let borrowing = 0;
+            let blocked = 0;
 
-        if (status.classList.contains("borrowing")) borrowing++;
-        if (status.classList.contains("blocked")) blocked++;
-    });
+            rows.forEach(row => {
+                total++;
+                const status = row.querySelector(".status");
 
-    document.getElementById("totalReaders").innerText = total;
-    document.getElementById("borrowingReaders").innerText = borrowing;
-    document.getElementById("blockedReaders").innerText = blocked;
-}
-</script>
+                if (!status) return;
 
-<script data-scope="sidebar-toggle" id="isukb5">
+                if (status.classList.contains("borrowing")) borrowing++;
+                if (status.classList.contains("blocked")) blocked++;
+            });
+
+            document.getElementById("totalReaders").innerText = total;
+            document.getElementById("borrowingReaders").innerText = borrowing;
+            document.getElementById("blockedReaders").innerText = blocked;
+        }
+    </script>
+
+    <script data-scope="sidebar-toggle" id="isukb5">
         (function () {
             const rootShell = document.querySelector('[data-gjs-name="Content Shell"]');
             const sidebar = document.querySelector('[data-js="sidebar"]');
@@ -481,22 +497,23 @@ function updateStats() {
 
             init();
         })();
-</script>
+    </script>
 
-<script>
-const links = document.querySelectorAll(".menu-item");
-const currentPage = window.location.pathname.split("/").pop();
+    <script>
+        const links = document.querySelectorAll(".menu-item");
+        const currentPage = window.location.pathname.split("/").pop();
 
-links.forEach(link => {
-    const href = link.getAttribute("href");
-    if (href && href.includes(currentPage)) {
-        link.classList.add("active");
-    } else {
-        link.classList.remove("active");
-    }
-});
-</script>
+        links.forEach(link => {
+            const href = link.getAttribute("href");
+            if (href && href.includes(currentPage)) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    </script>
 
 
 </body>
+
 </html>

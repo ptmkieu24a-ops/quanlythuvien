@@ -54,7 +54,7 @@
         <aside data-js="sidebar" class="sidebar" id="ilnhm">
             <div class="sidebar-inner" id="i6ahe">
                 <nav role="navigation" aria-label="Main" class="menu" id="ic3rg">
-                    <a href="./index.html" id="i6sve" class="menu-item active">
+                    <a href="index.php" id="i6sve" class="menu-item active">
                         <img alt="Dashboard"
                             src="https://api.iconify.design/lucide-layout-dashboard.svg?color=%23334155"
                             class="menu-icon" id="i3fxej" />
@@ -213,15 +213,16 @@
                     </table>
                 </div>
             </section>
-            <footer id="icch5i" class="footer">
+            <!-- <footer id="icch5i" class="footer">
                 <div id="iqpv7z" class="footer-inner">
                     © 2026 Quản lý Thư viện. Dữ liệu của bạn được bảo vệ.
                 </div>
-            </footer>
+            </footer> -->
+            <?php include("./includes/footer.php"); ?>
         </main>
     </div>
     <script data-scope="sidebar-toggle" id="isukb5">
-        (function () {
+        (function() {
             const rootShell = document.querySelector('[data-gjs-name="Content Shell"]');
             const sidebar = document.querySelector('[data-js="sidebar"]');
             const toggleBtn = document.querySelector('[data-js="sidebar-toggle"]');
@@ -241,7 +242,7 @@
             function init() {
                 if (!toggleBtn || !sidebar) return;
                 let collapsed = false;
-                toggleBtn.addEventListener('click', function () {
+                toggleBtn.addEventListener('click', function() {
                     collapsed = !collapsed;
                     sidebar.classList.toggle('collapsed', collapsed);
                     updateLayoutState(collapsed);
