@@ -408,54 +408,8 @@
         updateStats();
     </script>
 
-    <script data-scope="sidebar-toggle" id="isukb5">
-        (function() {
-            const rootShell = document.querySelector('[data-gjs-name="Content Shell"]');
-            const sidebar = document.querySelector('[data-js="sidebar"]');
-            const toggleBtn = document.querySelector('[data-js="sidebar-toggle"]');
-            const iconEl = toggleBtn ? toggleBtn.querySelector('img') : null;
-
-            function updateLayoutState(collapsed) {
-                if (!rootShell) return;
-                rootShell.classList.toggle('sidebar-collapsed', collapsed);
-                if (iconEl) {
-                    iconEl.src = collapsed ?
-                        'https://api.iconify.design/lucide-panel-right.svg?color=%23334155' :
-                        'https://api.iconify.design/lucide-panel-left.svg?color=%23334155';
-                    iconEl.alt = collapsed ? 'Expand' : 'Collapse';
-                }
-            }
-
-            function init() {
-                if (!toggleBtn || !sidebar) return;
-                let collapsed = false;
-                toggleBtn.addEventListener('click', function() {
-                    collapsed = !collapsed;
-                    sidebar.classList.toggle('collapsed', collapsed);
-                    updateLayoutState(collapsed);
-                });
-                updateLayoutState(collapsed);
-            }
-
-            init();
-        })();
-    </script>
-
-    <script>
-        const links = document.querySelectorAll(".menu-item");
-        const currentPage = window.location.pathname.split("/").pop();
-
-        links.forEach(link => {
-            const href = link.getAttribute("href");
-            if (href && href.includes(currentPage)) {
-                link.classList.add("active");
-            } else {
-                link.classList.remove("active");
-            }
-        });
-    </script>
-
-
+    <script src="assets\js\sidebar-toggle.js"></script>
+    <script src="assets\js\menu-active.js"></script>
 </body>
 
 </html>
