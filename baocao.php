@@ -1,3 +1,47 @@
+<?php
+include("config/db_config.php");
+
+// tổng sách
+$sqlSach = "SELECT COUNT(*) as total FROM sach";
+$totalSach = $conn->query($sqlSach)->fetch_assoc()['total'];
+
+// tổng độc giả
+$sqlDG = "SELECT COUNT(*) as total FROM doc_gia";
+$totalDG = $conn->query($sqlDG)->fetch_assoc()['total'];
+
+// đang mượn
+$sqlDangMuon = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Đang mượn'";
+$dangMuon = $conn->query($sqlDangMuon)->fetch_assoc()['total'];
+
+// trễ hạn
+$sqlTre = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'";
+$treHan = $conn->query($sqlTre)->fetch_assoc()['total'];
+
+// sách mượn nhiều
+$sqlTopSach = "
+SELECT sach.TenSach, the_loai.TenTheLoai, COUNT(muon_tra.ID) as SoLuong
+FROM muon_tra
+JOIN sach ON muon_tra.MaSach = sach.ID
+LEFT JOIN the_loai ON sach.MaTheLoai = the_loai.ID
+GROUP BY muon_tra.MaSach
+ORDER BY SoLuong DESC
+LIMIT 5
+";
+$resultTopSach = $conn->query($sqlTopSach);
+
+// độc giả mượn nhiều
+$sqlTopDG = "
+SELECT doc_gia.HoTen, COUNT(muon_tra.ID) as SoLuong
+FROM muon_tra
+JOIN doc_gia ON muon_tra.MaDocGia = doc_gia.ID
+GROUP BY muon_tra.MaDocGia
+ORDER BY SoLuong DESC
+LIMIT 5
+";
+$resultTopDG = $conn->query($sqlTopDG);
+
+?>
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -112,8 +156,6 @@
     <div class="content-shell" id="ifotz">
         <?php include("./includes/sidebar.php"); ?>
 
-        <body>
-
             <div class="content">
 
                 <div class="page-title">
@@ -128,7 +170,7 @@
                     <div class="stat-box">
                         <i class="fa fa-book"></i>
                         <div>
-                            <div class="stat-value">120</div>
+                            <div class="stat-value"><?php echo $totalSach; ?></div>
                             <div class="stat-label">Tổng số sách</div>
                         </div>
                     </div>
@@ -136,7 +178,7 @@
                     <div class="stat-box">
                         <i class="fa fa-users"></i>
                         <div>
-                            <div class="stat-value">45</div>
+                            <div class="stat-value"><?php echo $totalDG; ?></div>
                             <div class="stat-label">Tổng độc giả</div>
                         </div>
                     </div>
@@ -144,7 +186,7 @@
                     <div class="stat-box">
                         <i class="fa fa-clock"></i>
                         <div>
-                            <div class="stat-value">18</div>
+                            <div class="stat-value"><?php echo $dangMuon; ?></div>
                             <div class="stat-label">Đang mượn</div>
                         </div>
                     </div>
@@ -152,7 +194,7 @@
                     <div class="stat-box">
                         <i class="fa fa-exclamation-triangle"></i>
                         <div>
-                            <div class="stat-value">3</div>
+                            <div class="stat-value"><?php echo $treHan; ?></div>
                             <div class="stat-label">Trễ hạn</div>
                         </div>
                     </div>
@@ -180,28 +222,14 @@
                         </thead>
 
                         <tbody>
-
+                            <?php $stt = 1; while($row = $resultTopSach->fetch_assoc()) { ?>
                             <tr>
-                                <td>1</td>
-                                <td>Dế Mèn Phiêu Lưu Ký</td>
-                                <td>Thiếu nhi</td>
-                                <td>15</td>
+                                <td><?php echo $stt++; ?></td>
+                                <td><?php echo $row['TenSach']; ?></td>
+                                <td><?php echo $row['TenTheLoai']; ?></td>
+                                <td><?php echo $row['SoLuong']; ?></td>
                             </tr>
-
-                            <tr>
-                                <td>2</td>
-                                <td>Harry Potter</td>
-                                <td>Tiểu thuyết</td>
-                                <td>12</td>
-                            </tr>
-
-                            <tr>
-                                <td>3</td>
-                                <td>Đắc Nhân Tâm</td>
-                                <td>Kỹ năng</td>
-                                <td>10</td>
-                            </tr>
-
+                            <?php } ?>
                         </tbody>
 
                     </table>
@@ -228,27 +256,14 @@
                         </thead>
 
                         <tbody>
-
+                            <?php $stt = 1; while($row = $resultTopDG->fetch_assoc()) { ?>
                             <tr>
-                                <td>1</td>
-                                <td>Nguyễn Văn A</td>
-                                <td>8</td>
+                                <td><?php echo $stt++; ?></td>
+                                <td><?php echo $row['HoTen']; ?></td>
+                                <td><?php echo $row['SoLuong']; ?></td>
                             </tr>
-
-                            <tr>
-                                <td>2</td>
-                                <td>Trần Thị B</td>
-                                <td>6</td>
-                            </tr>
-
-                            <tr>
-                                <td>3</td>
-                                <td>Lê Văn C</td>
-                                <td>5</td>
-                            </tr>
-
+                            <?php } ?>
                         </tbody>
-
                     </table>
 
                 </div>

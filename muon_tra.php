@@ -1,3 +1,22 @@
+<?php
+include("config/db_config.php");
+
+$sql = "SELECT mt.*, dg.HoTen, s.TenSach
+        FROM muon_tra mt
+        JOIN doc_gia dg ON mt.MaDocGia = dg.ID
+        JOIN sach s ON mt.MaSach = s.ID
+        ORDER BY mt.NgayMuon DESC";
+
+$result = $conn->query($sql);
+
+if (!$result) {
+    die("Lỗi SQL: " . $conn->error);
+}
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -247,41 +266,33 @@ border:1px solid #ddd;
                         </thead>
 
                         <tbody>
-
+                            <?php while($row = $result->fetch_assoc()) { ?>
                             <tr>
-                                <td>GD001</td>
-                                <td>Nguyễn Văn A</td>
-                                <td>Dế Mèn Phiêu Lưu Ký</td>
-                                <td>10/03/2026</td>
-                                <td>20/03/2026</td>
-                                <td><span class="status borrowing">Đang mượn</span></td>
+                                <td><?php echo $row['ID']; ?></td>                                    
+                                <td><?php echo $row['HoTen']; ?></td>
+                                <td><?php echo $row['TenSach']; ?></td>
+                                <td><?php echo date("d/m/Y", strtotime($row['NgayMuon'])); ?></td>
+                                <td><?php echo date("d/m/Y", strtotime($row['HanTra'])); ?></td>
+                                <td>
+                                    <span class="status 
+                                    <?php 
+                                        if($row['TrangThai']=="Đang mượn") echo "borrowing";
+                                        elseif($row['TrangThai']=="Đã trả") echo "returned";
+                                        else echo "overdue";
+                                    ?>">
+                                    <?php echo $row['TrangThai']; ?>
+                                    </span>
+                                </td>
                                 <td class="action-cell">
-                                    <button class="action-btn return-btn">
-                                        <i class="fa fa-check"></i>
+                                    <button class="action-btn return-btn" data-id="<?php echo $row['ID']; ?>">
+                                        <i class="fa-solid fa-check"></i>
                                     </button>
-                                    <button class="action-btn delete-btn">
-                                        <i class="fa fa-trash"></i>
+                                    <button class="action-btn delete-btn" data-id="<?php echo $row['ID']; ?>">
+                                        <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </td>
                             </tr>
-
-                            <tr>
-                                <td>GD002</td>
-                                <td>Trần Thị B</td>
-                                <td>Harry Potter</td>
-                                <td>01/03/2026</td>
-                                <td>10/03/2026</td>
-                                <td><span class="status returned">Đã trả</span></td>
-                                <td class="action-cell">
-                                    <button class="action-btn return-btn">
-                                        <i class="fa fa-check"></i>
-                                    </button>
-                                    <button class="action-btn delete-btn">
-                                        <i class="fa fa-trash"></i>
-                                    </button>
-                                </td>
-                            </tr>
-
+                            <?php } ?>
                         </tbody>
                     </table>
 
@@ -309,32 +320,54 @@ border:1px solid #ddd;
 
                 document.querySelector("#borrowTable tbody").addEventListener("click", function(e) {
 
-                    const row = e.target.closest("tr");
+                const id = e.target.closest("button")?.dataset.id;
+                const row = e.target.closest("tr");
 
-                    if (e.target.closest(".delete-btn")) {
+                // XOÁ
+                if (e.target.closest(".delete-btn")) {
 
-                        if (confirm("Xoá giao dịch này?")) {
-                            row.remove();
+                    if (confirm("Xoá giao dịch này?")) {
+
+                        fetch("delete.php", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                            body: "id=" + id
+                        })
+                        .then(res => res.text())
+                        .then(data => {
+                            if (data === "success") {
+                                row.remove();
+                                updateStats();
+                            }
+                        });
+
+                    }
+                }
+
+                // ĐÃ TRẢ
+                if (e.target.closest(".return-btn")) {
+
+                    fetch("return.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: "id=" + id
+                    })
+                    .then(res => res.text())
+                    .then(data => {
+                        if (data === "success") {
+
+                            const status = row.querySelector(".status");
+
+                            status.classList.remove("borrowing", "overdue");
+                            status.classList.add("returned");
+
+                            status.innerText = "Đã trả";
+
                             updateStats();
                         }
-
-                    }
-
-                    if (e.target.closest(".return-btn")) {
-
-                        const status = row.querySelector(".status");
-
-                        status.classList.remove("borrowing", "overdue");
-                        status.classList.add("returned");
-
-                        status.innerText = "Đã trả";
-
-                        updateStats();
-
-                    }
-
-                });
-
+                    });
+                }
+            });
 
                 /* ===== STATS ===== */
 

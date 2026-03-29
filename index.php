@@ -1,4 +1,49 @@
 <!-- CHỨC NĂNG FILE: Frontend - Trang chủ của ứng dụng quản lý thư viện -->
+
+<?php
+include("config/db_config.php");
+
+// tổng sách
+$sqlSach = "SELECT COUNT(*) as total FROM sach";
+$resultSach = $conn->query($sqlSach);
+$rowSach = $resultSach->fetch_assoc();
+$totalSach = $rowSach['total'];
+
+// độc giả
+$sqlDG = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Hoạt động'";
+$resultDG = $conn->query($sqlDG);
+$rowDG = $resultDG->fetch_assoc();
+$totalDG = $rowDG['total'];
+
+// giao dịch hôm nay
+$sqlGD = "SELECT COUNT(*) as total FROM muon_tra WHERE DATE(NgayMuon)=CURDATE()";
+$resultGD = $conn->query($sqlGD);
+$rowGD = $resultGD->fetch_assoc();
+$totalGD = $rowGD['total'];
+
+// quá hạn
+$sqlQH = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'";
+$resultQH = $conn->query($sqlQH);
+$rowQH = $resultQH->fetch_assoc();
+$totalQH = $rowQH['total'];
+
+$sqlHoatDong = "
+SELECT 
+    muon_tra.NgayMuon,
+    doc_gia.HoTen,
+    sach.TenSach,
+    muon_tra.TrangThai
+FROM muon_tra
+JOIN doc_gia ON muon_tra.MaDocGia = doc_gia.ID
+JOIN sach ON muon_tra.MaSach = sach.ID
+ORDER BY muon_tra.NgayMuon DESC
+LIMIT 5
+";
+
+$result = $conn->query($sqlHoatDong);
+
+?>
+
 <!DOCTYPE html>
 <html>
 
@@ -50,7 +95,7 @@
                         </div>
                         <div class="card-title" id="io01f2">Tổng số sách</div>
                     </div>
-                    <div class="card-value" id="ipitem">12,480</div>
+                    <div class="card-value" id="ipitem"><?php echo $totalSach; ?></div>
                 </div>
                 <div class="card gjs-t-border" id="in3yx5">
                     <div class="card-top" id="is9hjh">
@@ -60,7 +105,7 @@
                         </div>
                         <div class="card-title" id="iwnqx9">Độc giả hoạt động</div>
                     </div>
-                    <div class="card-value" id="i5euch">3,205</div>
+                    <div class="card-value" id="i5euch"><?php echo $totalDG; ?></div>
                 </div>
                 <div class="card gjs-t-border" id="iqs1f9">
                     <div class="card-top" id="i6zeod">
@@ -71,7 +116,7 @@
                         </div>
                         <div class="card-title" id="i59glj">Giao dịch hôm nay</div>
                     </div>
-                    <div class="card-value" id="i1uk4r">148</div>
+                    <div class="card-value" id="i1uk4r"><?php echo $totalGD; ?></div>
                 </div>
                 <div class="card gjs-t-border" id="il95by">
                     <div class="card-top" id="iqg2eg">
@@ -81,7 +126,7 @@
                         </div>
                         <div class="card-title" id="i2am8t">Quá hạn</div>
                     </div>
-                    <div class="card-value" id="irxqg4">27</div>
+                    <div class="card-value" id="irxqg4"><?php echo $totalQH; ?></div>
                 </div>
             </section>
             <section id="ijhvbd" class="actions">
@@ -124,43 +169,20 @@
                                 <th scope="col" id="i8chqi" class="cell">Trạng thái</th>
                             </tr>
                         </thead>
-                        <tbody id="i0pa3i">
-                            <tr id="iarzq8">
-                                <td id="iy5hp4" class="cell">13:25</td>
-                                <td id="i482za" class="cell">Mượn sách</td>
-                                <td id="iv67pp" class="cell">Trần Minh</td>
-                                <td id="ia5xtg" class="cell">1984 - George Orwell</td>
-                                <td id="i2vdzg" class="cell">
-                                    <span id="i6i1zf" class="badge text-bg-primary cell">Thành công</span>
+                        <tbody>
+                            <?php while($row = $result->fetch_assoc()) { ?>
+                            <tr>
+                                <td class="cell"><?php echo date("H:i", strtotime($row['NgayMuon'])); ?></td>
+                                <td class="cell">Mượn/Trả</td>
+                                <td class="cell"><?php echo $row['HoTen']; ?></td>
+                                <td class="cell"><?php echo $row['TenSach']; ?></td>
+                                <td class="cell">
+                                    <span class="badge text-bg-primary cell">
+                                        <?php echo $row['TrangThai']; ?>
+                                    </span>
                                 </td>
                             </tr>
-                            <tr id="i6r031">
-                                <td id="iilp3o" class="cell">12:40</td>
-                                <td id="imqrwj" class="cell">Trả sách</td>
-                                <td id="i3a0kb" class="cell">Ngô Phương</td>
-                                <td id="iczj7l" class="cell">Lập trình C cơ bản</td>
-                                <td id="iolm9k" class="cell">
-                                    <span id="ihe9rj" class="badge text-bg-primary cell">Đã trả</span>
-                                </td>
-                            </tr>
-                            <tr id="iu7uvi">
-                                <td id="ijm9wg" class="cell">11:05</td>
-                                <td id="i62hpf" class="cell">Quá hạn</td>
-                                <td id="i203ws" class="cell">Đỗ Văn A</td>
-                                <td id="iko0rj" class="cell">Clean Code</td>
-                                <td id="i5qkq7" class="cell">
-                                    <span id="iu6549" class="badge text-bg-primary cell">Cảnh báo</span>
-                                </td>
-                            </tr>
-                            <tr id="iyzx1d">
-                                <td id="ib69cr" class="cell">09:50</td>
-                                <td id="idoekx" class="cell">Thêm sách</td>
-                                <td id="i1v3ac" class="cell">Admin Nguyễn</td>
-                                <td id="igzf8n" class="cell">Thiết kế UI/UX hiện đại</td>
-                                <td id="i1orik" class="cell">
-                                    <span id="irsie6" class="badge text-bg-primary cell">Cập nhật</span>
-                                </td>
-                            </tr>
+                            <?php } ?>
                         </tbody>
                     </table>
                 </div>

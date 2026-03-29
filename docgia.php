@@ -1,3 +1,33 @@
+<?php
+include("config/db_config.php");
+
+// lấy danh sách độc giả
+$sql = "SELECT * FROM doc_gia";
+$result = $conn->query($sql);
+
+// thống kê
+$totalReaders = 0;
+$borrowingReaders = 0;
+$blockedReaders = 0;
+
+// đếm tổng
+$sqlTotal = "SELECT COUNT(*) as total FROM doc_gia";
+$rowTotal = $conn->query($sqlTotal)->fetch_assoc();
+$totalReaders = $rowTotal['total'];
+
+// đang mượn
+$sqlBorrow = "SELECT COUNT(DISTINCT MaDocGia) as total 
+              FROM muon_tra 
+              WHERE TrangThai='Đang mượn'";
+$rowBorrow = $conn->query($sqlBorrow)->fetch_assoc();
+$borrowingReaders = $rowBorrow['total'];
+
+// bị khóa (tạm ngưng)
+$sqlBlock = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Tạm ngưng'";
+$rowBlock = $conn->query($sqlBlock)->fetch_assoc();
+$blockedReaders = $rowBlock['total'];
+?>
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -6,6 +36,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="index,follow" />
     <meta name="generator" content="GrapesJS Studio" />
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
         rel="stylesheet" />
@@ -213,15 +245,15 @@
             <div class="book-stats-grid">
                 <div class="stat-card">
                     <div class="label">Tổng độc giả</div>
-                    <div class="value" id="totalReaders">0</div>
+                    <div class="value" id="totalReaders"><?php echo $totalReaders; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--warning)">
                     <div class="label">Đang mượn</div>
-                    <div class="value" id="borrowingReaders">0</div>
+                    <div class="value" id="borrowingReaders"><?php echo $borrowingReaders; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--success)">
                     <div class="label">Bị khóa</div>
-                    <div class="value" id="blockedReaders">0</div>
+                    <div class="value" id="blockedReaders"><?php echo $blockedReaders; ?></div>
                 </div>
             </div>
 
@@ -246,28 +278,31 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <?php while($row = $result->fetch_assoc()) { ?>
                         <tr>
-                            <td>DG001</td>
-                            <td>Nguyễn Văn A</td>
-                            <td>0123456789</td>
-                            <td>nguyenvana@gmail.com</td>
-                            <td><span class="status available">Đang mượn</span></td>
+                            <td>DG<?php echo str_pad($row['ID'], 3, '0', STR_PAD_LEFT); ?></td>
+                            <td><?php echo $row['HoTen']; ?></td>
+                            <td><?php echo $row['DienThoai']; ?></td>
+                            <td><?php echo $row['Email']; ?></td>
+                            <td>
+                                <?php 
+                                    if($row['TrangThai'] == 'Hoạt động'){
+                                        echo '<span class="status available">Hoạt động</span>';
+                                    } else {
+                                        echo '<span class="status out">Tạm ngưng</span>';
+                                    }
+                                ?>
+                            </td>
                             <td class="action-cell">
-                                <button class="action-btn"><i class="fa fa-edit"></i></button>
-                                <button class="action-btn"><i class="fa fa-trash"></i></button>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
                             </td>
                         </tr>
-                        <tr>
-                            <td>DG002</td>
-                            <td>Trần Thị B</td>
-                            <td>0987654321</td>
-                            <td>tranthib@gmail.com</td>
-                            <td><span class="status available">Đang mượn</span></td>
-                            <td class="action-cell">
-                                <button class="action-btn"><i class="fa fa-edit"></i></button>
-                                <button class="action-btn"><i class="fa fa-trash"></i></button>
-                            </td>
-                        </tr>
+                        <?php } ?>
                     </tbody>
                 </table>
             </div>
