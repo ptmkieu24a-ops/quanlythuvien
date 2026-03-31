@@ -184,18 +184,6 @@ $result = $conn->query($sqlHoatDong);
             font-weight: 700;
             margin-bottom: 25px;
         }
-
-        .footer {
-            position: relative;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            margin-top: 20px;
-            padding: 14px;
-            border-top: 1px solid #e5e7eb;
-            background: #ffffff;
-            text-align: center;
-        }
     </style>
 </head>
 
