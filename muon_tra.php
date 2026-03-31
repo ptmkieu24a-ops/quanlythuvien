@@ -266,35 +266,36 @@ border:1px solid #ddd;
                         </thead>
 
                         <tbody>
-                            <?php while($row = $result->fetch_assoc()) { ?>
-                            <tr>
-                                <td><?php echo $row['ID']; ?></td>                                    
-                                <td><?php echo $row['HoTen']; ?></td>
-                                <td><?php echo $row['TenSach']; ?></td>
-                                <td><?php echo date("d/m/Y", strtotime($row['NgayMuon'])); ?></td>
-                                <td><?php echo date("d/m/Y", strtotime($row['HanTra'])); ?></td>
-                                <td>
-                                    <span class="status 
-                                    <?php 
-                                        if($row['TrangThai']=="Đang mượn") echo "borrowing";
-                                        elseif($row['TrangThai']=="Đã trả") echo "returned";
-                                        else echo "overdue";
+                            <?php while ($row = $result->fetch_assoc()) { ?>
+                                <tr>
+                                    <td><?php echo $row['ID']; ?></td>
+                                    <td><?php echo $row['HoTen']; ?></td>
+                                    <td><?php echo $row['TenSach']; ?></td>
+                                    <td><?php echo date("d/m/Y", strtotime($row['NgayMuon'])); ?></td>
+                                    <td><?php echo date("d/m/Y", strtotime($row['HanTra'])); ?></td>
+                                    <td>
+                                        <span class="status 
+                                    <?php
+                                    if ($row['TrangThai'] == "Đang mượn") echo "borrowing";
+                                    elseif ($row['TrangThai'] == "Đã trả") echo "returned";
+                                    else echo "overdue";
                                     ?>">
-                                    <?php echo $row['TrangThai']; ?>
-                                    </span>
-                                </td>
-                                <td class="action-cell">
-                                    <button class="action-btn return-btn" data-id="<?php echo $row['ID']; ?>">
-                                        <i class="fa-solid fa-check"></i>
-                                    </button>
-                                    <button class="action-btn delete-btn" data-id="<?php echo $row['ID']; ?>">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </td>
-                            </tr>
+                                            <?php echo $row['TrangThai']; ?>
+                                        </span>
+                                    </td>
+                                    <td class="action-cell">
+                                        <button class="action-btn return-btn" data-id="<?php echo $row['ID']; ?>">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                        <button class="action-btn delete-btn" data-id="<?php echo $row['ID']; ?>">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
                             <?php } ?>
                         </tbody>
                     </table>
+                    <?php include("./includes/footer.php"); ?>
 
                 </div>
 
@@ -320,54 +321,58 @@ border:1px solid #ddd;
 
                 document.querySelector("#borrowTable tbody").addEventListener("click", function(e) {
 
-                const id = e.target.closest("button")?.dataset.id;
-                const row = e.target.closest("tr");
+                    const id = e.target.closest("button")?.dataset.id;
+                    const row = e.target.closest("tr");
 
-                // XOÁ
-                if (e.target.closest(".delete-btn")) {
+                    // XOÁ
+                    if (e.target.closest(".delete-btn")) {
 
-                    if (confirm("Xoá giao dịch này?")) {
+                        if (confirm("Xoá giao dịch này?")) {
 
-                        fetch("delete.php", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                            body: "id=" + id
-                        })
-                        .then(res => res.text())
-                        .then(data => {
-                            if (data === "success") {
-                                row.remove();
-                                updateStats();
-                            }
-                        });
+                            fetch("delete.php", {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded"
+                                    },
+                                    body: "id=" + id
+                                })
+                                .then(res => res.text())
+                                .then(data => {
+                                    if (data === "success") {
+                                        row.remove();
+                                        updateStats();
+                                    }
+                                });
 
-                    }
-                }
-
-                // ĐÃ TRẢ
-                if (e.target.closest(".return-btn")) {
-
-                    fetch("return.php", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                        body: "id=" + id
-                    })
-                    .then(res => res.text())
-                    .then(data => {
-                        if (data === "success") {
-
-                            const status = row.querySelector(".status");
-
-                            status.classList.remove("borrowing", "overdue");
-                            status.classList.add("returned");
-
-                            status.innerText = "Đã trả";
-
-                            updateStats();
                         }
-                    });
-                }
-            });
+                    }
+
+                    // ĐÃ TRẢ
+                    if (e.target.closest(".return-btn")) {
+
+                        fetch("return.php", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/x-www-form-urlencoded"
+                                },
+                                body: "id=" + id
+                            })
+                            .then(res => res.text())
+                            .then(data => {
+                                if (data === "success") {
+
+                                    const status = row.querySelector(".status");
+
+                                    status.classList.remove("borrowing", "overdue");
+                                    status.classList.add("returned");
+
+                                    status.innerText = "Đã trả";
+
+                                    updateStats();
+                                }
+                            });
+                    }
+                });
 
                 /* ===== STATS ===== */
 

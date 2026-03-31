@@ -52,6 +52,7 @@ $result = $conn->query($sqlHoatDong);
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="index,follow" />
     <meta name="generator" content="GrapesJS Studio" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
         rel="stylesheet" />
@@ -65,12 +66,135 @@ $result = $conn->query($sqlHoatDong);
     <title>Trang chủ - Quản lý Thư viện</title>
     <link rel="icon" type="images/png" href="assets/images/LOGO.png">
     <style>
+        /* ===== CONTENT ===== */
+        .content {
+            flex: 1;
+            padding: 25px;
+        }
+
+        /* ===== STATS ===== */
+        .book-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 5px solid var(--primary-navy);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card .label {
+            color: #64748b;
+        }
+
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* ===== TOOLBAR ===== */
+        .book-toolbar {
+            background: #fff;
+            padding: 15px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .book-toolbar input,
+        .book-toolbar select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-add {
+            background: var(--primary-navy);
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-navy);
+            opacity: 0.9;
+        }
+
+        /* ===== TABLE ===== */
+        .table-card {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f1f5f9;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .out {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
         /* ===== PAGE TITLE ===== */
 
         .page-title {
             font-size: 26px;
             font-weight: 700;
             margin-bottom: 25px;
+        }
+
+        .footer {
+            position: relative;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin-top: 20px;
+            padding: 14px;
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+            text-align: center;
         }
     </style>
 </head>
@@ -82,147 +206,105 @@ $result = $conn->query($sqlHoatDong);
     <div class="content-shell" id="ifotz">
 
         <?php include("./includes/sidebar.php"); ?>
-        <main id="ispci8" class="main">
+
+        <!-- ===== CONTENT ===== -->
+        <div class="content">
             <div class="page-title">
                 Bảng Điều Khiển
             </div>
-            <section class="cards-grid" id="i7arce">
-                <div class="card gjs-t-border" id="inf85i">
-                    <div class="card-top" id="i39rnf">
-                        <div class="card-icon" id="iacyly">
-                            <img alt="Books icon" width="22" height="22"
-                                src="https://api.iconify.design/lucide-book-open.svg?color=%23334155" id="iclk97" />
-                        </div>
-                        <div class="card-title" id="io01f2">Tổng số sách</div>
-                    </div>
-                    <div class="card-value" id="ipitem"><?php echo $totalSach; ?></div>
+            <!-- STATS -->
+            <div class="book-stats-grid">
+                <div class="stat-card">
+                    <div class="label">Tổng số sách</div>
+                    <div class="value"><?php echo $totalSach; ?></div>
                 </div>
-                <div class="card gjs-t-border" id="in3yx5">
-                    <div class="card-top" id="is9hjh">
-                        <div class="card-icon" id="isecww">
-                            <img alt="Readers icon" width="22" height="22"
-                                src="https://api.iconify.design/lucide-user-square.svg?color=%23334155" id="i9u3aa" />
-                        </div>
-                        <div class="card-title" id="iwnqx9">Độc giả hoạt động</div>
-                    </div>
-                    <div class="card-value" id="i5euch"><?php echo $totalDG; ?></div>
+                <div class="stat-card" style="border-left-color:var(--warning)">
+                    <div class="label">Độc giả hoạt động</div>
+                    <div class="value"><?php echo $totalDG; ?></div>
                 </div>
-                <div class="card gjs-t-border" id="iqs1f9">
-                    <div class="card-top" id="i6zeod">
-                        <div class="card-icon" id="i2vfai">
-                            <img alt="Borrow icon" width="22" height="22"
-                                src="https://api.iconify.design/lucide-arrow-right-left.svg?color=%23334155"
-                                id="iwzqaw" />
-                        </div>
-                        <div class="card-title" id="i59glj">Giao dịch hôm nay</div>
-                    </div>
-                    <div class="card-value" id="i1uk4r"><?php echo $totalGD; ?></div>
+                <div class="stat-card" style="border-left-color:var(--success)">
+                    <div class="label">Giao dịch hôm nay</div>
+                    <div class="value"><?php echo $totalGD; ?></div>
                 </div>
-                <div class="card gjs-t-border" id="il95by">
-                    <div class="card-top" id="iqg2eg">
-                        <div class="card-icon" id="iufgv7">
-                            <img alt="Overdue icon" width="22" height="22"
-                                src="https://api.iconify.design/lucide-alarm-clock.svg?color=%23334155" id="iwf4s2" />
-                        </div>
-                        <div class="card-title" id="i2am8t">Quá hạn</div>
-                    </div>
-                    <div class="card-value" id="irxqg4"><?php echo $totalQH; ?></div>
+                <div class="stat-card" style="border-left-color:var(--danger)">
+                    <div class="label">Quá hạn</div>
+                    <div class="value"><?php echo $totalQH; ?></div>
                 </div>
-            </section>
-            <section id="ijhvbd" class="actions">
-                <button type="button" id="iuh8lz" class="gjs-t-button">
-                    <img alt="Add book" width="18" height="18"
-                        src="https://api.iconify.design/lucide-plus.svg?color=white" id="itawdg" class="image-icon" />
-                    Thêm sách mới
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="book-toolbar">
+                <button class="btn-add">
+                    <i class="fa fa-plus"></i> Thêm sách mới
                 </button>
-                <button type="button" id="ip9e3i" class="gjs-t-button">
-                    <img alt="Add reader" width="18" height="18"
-                        src="https://api.iconify.design/lucide-user-plus.svg?color=white" id="iu1kn1"
-                        class="image-icon" />
-                    Thêm độc giả
+                <button class="btn-add">
+                    <i class="fa fa-user-plus"></i> Thêm độc giả
                 </button>
-                <button type="button" id="ijaf9m" class="gjs-t-button">
-                    <img alt="New transaction" width="18" height="18"
-                        src="https://api.iconify.design/lucide-scan-line.svg?color=white" id="ilgflo"
-                        class="image-icon" />
-                    Giao dịch mượn/trả
+                <button class="btn-add">
+                    <i class="fa fa-exchange"></i> Giao dịch mượn/trả
                 </button>
-                <button type="button" id="i3cnud" class="gjs-t-button">
-                    <img alt="Export" width="18" height="18"
-                        src="https://api.iconify.design/lucide-file-down.svg?color=white" id="i2j6ki"
-                        class="image-icon" />
-                    Xuất báo cáo
+                <button class="btn-add">
+                    <i class="fa fa-download"></i> Xuất báo cáo
                 </button>
-            </section>
-            <section class="data-panel" id="iyi5uz">
-                <div class="panel-head" id="irzdz1">
-                    <h2 id="i6cvvl" class="gjs-t-h2">Hoạt động gần đây</h2>
-                </div>
-                <div id="istmgp" class="table-wrap">
-                    <table class="table table-hover align-middle" id="iuxxgb">
-                        <thead id="iyo7nl">
-                            <tr id="inimrk">
-                                <th scope="col" id="ihxa3u" class="cell">Thời gian</th>
-                                <th scope="col" id="iemvyh" class="cell">Loại</th>
-                                <th scope="col" id="iebp6h" class="cell">Người thực hiện</th>
-                                <th scope="col" id="ix58kn" class="cell">Chi tiết</th>
-                                <th scope="col" id="i8chqi" class="cell">Trạng thái</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php while($row = $result->fetch_assoc()) { ?>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-card">
+                <table id="activityTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Loại</th>
+                            <th>Người thực hiện</th>
+                            <th>Chi tiết</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php while ($row = $result->fetch_assoc()) { ?>
                             <tr>
-                                <td class="cell"><?php echo date("H:i", strtotime($row['NgayMuon'])); ?></td>
-                                <td class="cell">Mượn/Trả</td>
-                                <td class="cell"><?php echo $row['HoTen']; ?></td>
-                                <td class="cell"><?php echo $row['TenSach']; ?></td>
-                                <td class="cell">
-                                    <span class="badge text-bg-primary cell">
-                                        <?php echo $row['TrangThai']; ?>
-                                    </span>
+                                <!-- <td><?php echo date("H:i", strtotime($row['NgayMuon'])); ?></td> -->
+                                <td>
+                                    <?php
+                                    $ngayMuon = $row['NgayMuon'];
+
+                                    // Ngày của dữ liệu
+                                    $dateMuon = date("Y-m-d", strtotime($ngayMuon));
+
+                                    // Ngày hôm nay
+                                    $today = date("Y-m-d");
+
+                                    if ($dateMuon == $today) {
+                                        // Nếu là hôm nay → chỉ hiện giờ:phút
+                                        echo date("H:i", strtotime($ngayMuon));
+                                    } else {
+                                        // Nếu là ngày cũ → hiện giờ:phút + ngày
+                                        echo date("H:i d/m/Y", strtotime($ngayMuon));
+                                    }
+                                    ?>
+                                </td>
+                                <td>Mượn/Trả</td>
+                                <td><?php echo $row['HoTen']; ?></td>
+                                <td><?php echo $row['TenSach']; ?></td>
+                                <td>
+                                    <?php
+                                    if ($row['TrangThai'] == 'Đang mượn' || $row['TrangThai'] == 'Hoạt động') {
+                                        echo '<span class="status available">' . $row['TrangThai'] . '</span>';
+                                    } else {
+                                        echo '<span class="status out">' . $row['TrangThai'] . '</span>';
+                                    }
+                                    ?>
                                 </td>
                             </tr>
-                            <?php } ?>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
 
             <?php include("./includes/footer.php"); ?>
-        </main>
+        </div>
     </div>
-    <!-- <script data-scope="sidebar-toggle" id="isukb5">
-        (function() {
-            const rootShell = document.querySelector('[data-gjs-name="Content Shell"]');
-            const sidebar = document.querySelector('[data-js="sidebar"]');
-            const toggleBtn = document.querySelector('[data-js="sidebar-toggle"]');
-            const iconEl = toggleBtn ? toggleBtn.querySelector('img') : null;
 
-            function updateLayoutState(collapsed) {
-                if (!rootShell) return;
-                rootShell.classList.toggle('sidebar-collapsed', collapsed);
-                if (iconEl) {
-                    iconEl.src = collapsed ?
-                        'https://api.iconify.design/lucide-panel-right.svg?color=%23334155' :
-                        'https://api.iconify.design/lucide-panel-left.svg?color=%23334155';
-                    iconEl.alt = collapsed ? 'Expand' : 'Collapse';
-                }
-            }
-
-            function init() {
-                if (!toggleBtn || !sidebar) return;
-                let collapsed = false;
-                toggleBtn.addEventListener('click', function() {
-                    collapsed = !collapsed;
-                    sidebar.classList.toggle('collapsed', collapsed);
-                    updateLayoutState(collapsed);
-                });
-                updateLayoutState(collapsed);
-            }
-
-            init();
-        })();
-    </script> -->
     <script src="assets\js\sidebar-toggle.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" id="irscdl"></script>
 </body>

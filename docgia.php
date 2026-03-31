@@ -213,6 +213,18 @@ $blockedReaders = $rowBlock['total'];
         font-weight: 700;
         margin-bottom: 25px;
     }
+
+    .footer {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-top: 20px;
+        padding: 14px;
+        border-top: 1px solid #e5e7eb;
+        background: #ffffff;
+        text-align: center;
+    }
 </style>
 
 
@@ -278,37 +290,37 @@ $blockedReaders = $rowBlock['total'];
                         </tr>
                     </thead>
                     <tbody>
-                        <?php while($row = $result->fetch_assoc()) { ?>
-                        <tr>
-                            <td>DG<?php echo str_pad($row['ID'], 3, '0', STR_PAD_LEFT); ?></td>
-                            <td><?php echo $row['HoTen']; ?></td>
-                            <td><?php echo $row['DienThoai']; ?></td>
-                            <td><?php echo $row['Email']; ?></td>
-                            <td>
-                                <?php 
-                                    if($row['TrangThai'] == 'Hoạt động'){
+                        <?php while ($row = $result->fetch_assoc()) { ?>
+                            <tr>
+                                <td>DG<?php echo str_pad($row['ID'], 3, '0', STR_PAD_LEFT); ?></td>
+                                <td><?php echo $row['HoTen']; ?></td>
+                                <td><?php echo $row['DienThoai']; ?></td>
+                                <td><?php echo $row['Email']; ?></td>
+                                <td>
+                                    <?php
+                                    if ($row['TrangThai'] == 'Hoạt động') {
                                         echo '<span class="status available">Hoạt động</span>';
                                     } else {
                                         echo '<span class="status out">Tạm ngưng</span>';
                                     }
-                                ?>
-                            </td>
-                            <td class="action-cell">
-                                <button class="action-btn">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button class="action-btn">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
+                                    ?>
+                                </td>
+                                <td class="action-cell">
+                                    <button class="action-btn">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
                         <?php } ?>
                     </tbody>
                 </table>
+
             </div>
-
+            <?php include("./includes/footer.php"); ?>
         </div>
-
     </div>
 
     <!-- thêm độc giả -->
@@ -449,9 +461,6 @@ $blockedReaders = $rowBlock['total'];
 
     <script src="assets\js\sidebar-toggle.js"></script>
     <script src="assets\js\menu-active.js"></script>
-
-
-
 </body>
 
 </html>

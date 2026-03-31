@@ -156,125 +156,128 @@ $resultTopDG = $conn->query($sqlTopDG);
     <div class="content-shell" id="ifotz">
         <?php include("./includes/sidebar.php"); ?>
 
-            <div class="content">
+        <div class="content">
 
-                <div class="page-title">
-                    Báo Cáo Thống Kê
+            <div class="page-title">
+                Báo Cáo Thống Kê
+            </div>
+
+
+            <!-- thống kê -->
+
+            <div class="report-stats">
+
+                <div class="stat-box">
+                    <i class="fa fa-book"></i>
+                    <div>
+                        <div class="stat-value"><?php echo $totalSach; ?></div>
+                        <div class="stat-label">Tổng số sách</div>
+                    </div>
                 </div>
 
-
-                <!-- thống kê -->
-
-                <div class="report-stats">
-
-                    <div class="stat-box">
-                        <i class="fa fa-book"></i>
-                        <div>
-                            <div class="stat-value"><?php echo $totalSach; ?></div>
-                            <div class="stat-label">Tổng số sách</div>
-                        </div>
+                <div class="stat-box">
+                    <i class="fa fa-users"></i>
+                    <div>
+                        <div class="stat-value"><?php echo $totalDG; ?></div>
+                        <div class="stat-label">Tổng độc giả</div>
                     </div>
-
-                    <div class="stat-box">
-                        <i class="fa fa-users"></i>
-                        <div>
-                            <div class="stat-value"><?php echo $totalDG; ?></div>
-                            <div class="stat-label">Tổng độc giả</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-box">
-                        <i class="fa fa-clock"></i>
-                        <div>
-                            <div class="stat-value"><?php echo $dangMuon; ?></div>
-                            <div class="stat-label">Đang mượn</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-box">
-                        <i class="fa fa-exclamation-triangle"></i>
-                        <div>
-                            <div class="stat-value"><?php echo $treHan; ?></div>
-                            <div class="stat-label">Trễ hạn</div>
-                        </div>
-                    </div>
-
                 </div>
 
-
-                <!-- bảng sách mượn nhiều -->
-
-                <div class="table-card">
-
-                    <div class="table-title">
-                        Sách được mượn nhiều
+                <div class="stat-box">
+                    <i class="fa fa-clock"></i>
+                    <div>
+                        <div class="stat-value"><?php echo $dangMuon; ?></div>
+                        <div class="stat-label">Đang mượn</div>
                     </div>
+                </div>
 
-                    <table>
+                <div class="stat-box">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    <div>
+                        <div class="stat-value"><?php echo $treHan; ?></div>
+                        <div class="stat-label">Trễ hạn</div>
+                    </div>
+                </div>
 
-                        <thead>
-                            <tr>
-                                <th>STT</th>
-                                <th>Tên sách</th>
-                                <th>Thể loại</th>
-                                <th>Số lượt mượn</th>
-                            </tr>
-                        </thead>
+            </div>
 
-                        <tbody>
-                            <?php $stt = 1; while($row = $resultTopSach->fetch_assoc()) { ?>
+
+            <!-- bảng sách mượn nhiều -->
+
+            <div class="table-card">
+
+                <div class="table-title">
+                    Sách được mượn nhiều
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên sách</th>
+                            <th>Thể loại</th>
+                            <th>Số lượt mượn</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php $stt = 1;
+                        while ($row = $resultTopSach->fetch_assoc()) { ?>
                             <tr>
                                 <td><?php echo $stt++; ?></td>
                                 <td><?php echo $row['TenSach']; ?></td>
                                 <td><?php echo $row['TenTheLoai']; ?></td>
                                 <td><?php echo $row['SoLuong']; ?></td>
                             </tr>
-                            <?php } ?>
-                        </tbody>
+                        <?php } ?>
+                    </tbody>
 
-                    </table>
+                </table>
 
+            </div>
+
+
+            <!-- bảng độc giả mượn nhiều -->
+
+            <div class="table-card">
+
+                <div class="table-title">
+                    Độc giả mượn nhiều
                 </div>
 
+                <table>
 
-                <!-- bảng độc giả mượn nhiều -->
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên độc giả</th>
+                            <th>Số sách đã mượn</th>
+                        </tr>
+                    </thead>
 
-                <div class="table-card">
-
-                    <div class="table-title">
-                        Độc giả mượn nhiều
-                    </div>
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>STT</th>
-                                <th>Tên độc giả</th>
-                                <th>Số sách đã mượn</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <?php $stt = 1; while($row = $resultTopDG->fetch_assoc()) { ?>
+                    <tbody>
+                        <?php $stt = 1;
+                        while ($row = $resultTopDG->fetch_assoc()) { ?>
                             <tr>
                                 <td><?php echo $stt++; ?></td>
                                 <td><?php echo $row['HoTen']; ?></td>
                                 <td><?php echo $row['SoLuong']; ?></td>
                             </tr>
-                            <?php } ?>
-                        </tbody>
-                    </table>
-
-                </div>
-
+                        <?php } ?>
+                    </tbody>
+                </table>
+                <?php include("./includes/footer.php"); ?>
 
             </div>
 
-            <!-- chuyển động của menu -->
-            <script src="assets\js\sidebar-toggle.js"></script>
-            <script src="assets\js\menu-active.js"></script>
 
-        </body>
+        </div>
+
+        <!-- chuyển động của menu -->
+        <script src="assets\js\sidebar-toggle.js"></script>
+        <script src="assets\js\menu-active.js"></script>
+
+</body>
 
 </html>
