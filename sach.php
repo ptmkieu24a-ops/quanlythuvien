@@ -1,3 +1,12 @@
+<?php
+include("config/db_config.php");
+$tl = $conn->query("SELECT * FROM the_loai");
+$sql = "SELECT sach.*, the_loai.TenTheLoai 
+        FROM sach 
+        LEFT JOIN the_loai ON sach.MaTheLoai = the_loai.ID";
+$result = $conn->query($sql);
+?>
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -227,10 +236,14 @@
 
             <!-- TOOLBAR -->
             <div class="book-toolbar">
-                <select>
-                    <option>Tất cả thể loại</option>
-                    <option>Công nghệ</option>
-                    <option>Văn học</option>
+                <select id="filterCategory">
+                    <option value="">Tất cả thể loại</option>
+                    <?php
+                    $rs = $conn->query("SELECT * FROM the_loai");
+                    while($tl = $rs->fetch_assoc()) {
+                        echo "<option value='{$tl['TenTheLoai']}'>{$tl['TenTheLoai']}</option>";
+                    }
+                    ?>
                 </select>
 
                 <button class="btn-add">
@@ -250,28 +263,26 @@
                             <th style="text-align:right">Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Lập trình C cơ bản</td>
-                            <td>Công nghệ</td>
-                            <td>15</td>
-                            <td><span class="status available">Còn sách</span></td>
+                        <?php while($row = $result->fetch_assoc()) { ?>
+                        <tr data-id="<?php echo $row['ID']; ?>">
+                            <td><?php echo $row['TenSach']; ?></td>
+
+                            <td><?php echo $row['TenTheLoai'] ?? 'Không có'; ?></td>
+
+                            <td><?php echo $row['ConLai']; ?></td>
+
+                            <td>
+                                <span class="status <?php echo $row['ConLai'] > 0 ? 'available' : 'out'; ?>">
+                                    <?php echo $row['ConLai'] > 0 ? 'Còn sách' : 'Đã hết'; ?>
+                                </span>
+                            </td>
+
                             <td class="action-cell">
-                                <button class="action-btn"><i class="fa fa-edit"></i></button>
-                                <button class="action-btn"><i class="fa fa-trash"></i></button>
+                                <button class="action-btn edit-btn"><i class="fa fa-edit"></i></button>
+                                <button class="action-btn delete-btn"><i class="fa fa-trash"></i></button>
                             </td>
                         </tr>
-                        <tr>
-                            <td>Clean Code</td>
-                            <td>Kỹ thuật phần mềm</td>
-                            <td>0</td>
-                            <td><span class="status out">Đã hết</span></td>
-                            <td class="action-cell">
-                                <button class="action-btn"><i class="fa fa-edit"></i></button>
-                                <button class="action-btn"><i class="fa fa-trash"></i></button>
-                            </td>
-                        </tr>
-                    </tbody>
+                        <?php } ?>
                 </table>
             </div>
             <?php include("./includes/footer.php"); ?>
@@ -306,61 +317,82 @@
         }
 
         function saveBook() {
-            const name = document.getElementById("bookName").value.trim();
-            const category = document.getElementById("bookCategory").value.trim();
-            const quantity = parseInt(document.getElementById("bookQuantity").value);
+        const name = document.getElementById("bookName").value.trim();
+        const category = document.getElementById("bookCategory").value;
+        const quantity = parseInt(document.getElementById("bookQuantity").value);
 
-            if (!name || !category || isNaN(quantity)) {
-                alert("Vui lòng nhập đầy đủ thông tin");
-                return;
-            }
-
-            const statusClass = quantity > 0 ? "available" : "out";
-            const statusText = quantity > 0 ? "Còn sách" : "Đã hết";
-
-            if (editingRow) {
-                editingRow.cells[0].innerText = name;
-                editingRow.cells[1].innerText = category;
-                editingRow.cells[2].innerText = quantity;
-                editingRow.cells[3].innerHTML =
-                    `<span class="status ${statusClass}">${statusText}</span>`;
-            } else {
-                const tbody = document.querySelector("#bookTable tbody");
-                const newRow = document.createElement("tr");
-
-                newRow.innerHTML = `
-            <td>${name}</td>
-            <td>${category}</td>
-            <td>${quantity}</td>
-            <td><span class="status ${statusClass}">${statusText}</span></td>
-            <td style="text-align:right">
-                <button class="action-btn edit-btn"><i class="fa fa-edit"></i></button>
-                <button class="action-btn delete-btn"><i class="fa fa-trash"></i></button>
-            </td>
-        `;
-
-                tbody.appendChild(newRow);
-            }
-
-            updateStats();
-            closeModal();
+        if (!name || !category || isNaN(quantity)) {
+            alert("Vui lòng nhập đầy đủ");
+            return;
         }
+
+        if (editingRow) {
+            const id = editingRow.dataset.id;
+
+            fetch("update_book.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `id=${id}&name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+            })
+            .then(res => res.text())
+            .then(data => {
+                if (data === "success") {
+                    location.reload();
+                } else {
+                    alert("Cập nhật thất bại");
+                }
+            });
+
+        } else {
+            fetch("add_book.php", { // lưu ý tên file
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+            })
+            .then(res => res.text())
+            .then(data => {
+                if (data === "success") {
+                    location.reload();
+                } else {
+                    alert("Thêm thất bại");
+                }
+            });
+        }
+
+        closeModal();
+    }
 
         /* ===== Xoá & Sửa (Event Delegation) ===== */
         document.querySelector("#bookTable tbody").addEventListener("click", function(e) {
-            const row = e.target.closest("tr");
+        const row = e.target.closest("tr");
+        const id = row.dataset.id;
 
-            if (e.target.closest(".delete-btn")) {
-                if (confirm("Xoá sách này?")) {
-                    row.remove();
-                    updateStats();
-                }
-            }
+        // XOÁ
+        if (e.target.closest(".delete-btn")) {
 
-            if (e.target.closest(".edit-btn")) {
-                openModal(true, row);
+            if (confirm("Xoá sách này?")) {
+                fetch("delete_book.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: "id=" + id
+                })
+                .then(res => res.text())
+                .then(data => {
+                    if (data === "success") {
+                        row.remove();
+                        updateStats();
+                    } else {
+                        alert("Xoá thất bại");
+                    }
+                });
             }
-        });
+        }
+
+        // SỬA
+        if (e.target.closest(".edit-btn")) {
+            openModal(true, row);
+        }
+    });
 
         /* ===== Thêm sách ===== */
         document.querySelector(".btn-add").addEventListener("click", function() {
@@ -407,6 +439,7 @@
         }
 
         updateStats();
+
     </script>
 
     <script src="assets\js\sidebar-toggle.js"></script>
