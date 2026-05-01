@@ -1,4 +1,3 @@
-
 <!-- Xử lý xóa sách -->
 <?php
 include("config/db_config.php");
