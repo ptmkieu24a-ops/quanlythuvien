@@ -329,7 +329,7 @@ $result = $conn->query($sql);
         if (editingRow) {
             const id = editingRow.dataset.id;
 
-            fetch("update_book.php", {
+            fetch("modules/books/edit.php", {
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
                 body: `id=${id}&name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
@@ -344,7 +344,7 @@ $result = $conn->query($sql);
             });
 
         } else {
-            fetch("add_book.php", { // lưu ý tên file
+            fetch("modules/books/add.php", { // lưu ý tên file
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
                 body: `name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
@@ -371,7 +371,7 @@ $result = $conn->query($sql);
         if (e.target.closest(".delete-btn")) {
 
             if (confirm("Xoá sách này?")) {
-                fetch("delete_book.php", {
+                fetch("modules/books/delete.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/x-www-form-urlencoded" },
                     body: "id=" + id
