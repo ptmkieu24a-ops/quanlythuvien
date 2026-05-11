@@ -1,5 +1,5 @@
 <?php
-include("config/db_config.php");
+include __DIR__ . '/config/db_config.php';
 $tl = $conn->query("SELECT * FROM the_loai");
 $sql = "SELECT sach.*, the_loai.TenTheLoai 
         FROM sach 
@@ -199,11 +199,24 @@ $result = $conn->query($sql);
     <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
         <h3 id="modalTitle">Thêm sách</h3>
         <input type="text" id="bookName" placeholder="Tên sách" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="text" id="bookCategory" placeholder="Thể loại" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="text" id="bookAuthor" placeholder="Tác giả" style="width:100%; margin:10px 0; padding:8px;">
+        <select id="bookCategory" style="width:100%; margin:10px 0; padding:8px; color:#64748b;">
+            <option value="">-- Chọn thể loại --</option>
+            <?php
+            // Reset con trỏ của $tl 
+            mysqli_data_seek($tl, 0);
+            while ($row_tl = $tl->fetch_assoc()) {
+                // Dùng ID làm value để gửi lên server 
+                echo "<option value='{$row_tl['ID']}'>{$row_tl['TenTheLoai']}</option>";
+            }
+            ?>
+        </select>
+        <input type="text" id="bookPublisher" placeholder="Nhà xuất bản" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="number" id="bookYear" placeholder="Năm xuất bản" min="1900" max="2100" step="1" style="width:100%; margin:10px 0; padding:8px;">
         <input type="number" id="bookQuantity" placeholder="Số lượng" style="width:100%; margin:10px 0; padding:8px;">
         <div style="text-align:right; margin-top:10px;">
             <button onclick="closeModal()">Huỷ</button>
-            <button onclick="saveBook()" style="background:#1a3a8a; color:#fff;">Lưu</button>
+            <button onclick="saveBook()" style="background:#1a3a8a; color:#fff; border:none; padding:10px 15px; margin-left:10px; border-radius:8px; cursor:pointer;">Lưu</button>
         </div>
     </div>
 </div>
@@ -264,11 +277,15 @@ $result = $conn->query($sql);
                         </tr>
                     </thead>
                     <?php while ($row = $result->fetch_assoc()) { ?>
-                        <tr data-id="<?php echo $row['ID']; ?>">
-                            <td><?php echo $row['TenSach']; ?></td>
+                        <tr data-id="<?php echo $row['ID']; ?>"
+                            data-tacgia="<?php echo htmlspecialchars($row['TacGia'] ?? ''); ?>"
+                            data-nhaxuatban="<?php echo htmlspecialchars($row['NhaXuatBan'] ?? ''); ?>"
+                            data-namxb="<?php echo $row['NamXB'] ?? ''; ?>">
+                            <!-- tạm ẩn, có thể truy vấn nhanh những thông tin trên bằng js dataset -->
 
-                            <td><?php echo $row['TenTheLoai'] ?? 'Không có'; ?></td>
 
+                            <td><?php echo htmlspecialchars($row['TenSach']); ?></td>
+                            <td><?php echo htmlspecialchars($row['TenTheLoai'] ?? 'Không có'); ?></td>
                             <td><?php echo $row['ConLai']; ?></td>
 
                             <td>
@@ -303,26 +320,45 @@ $result = $conn->query($sql);
             if (edit && row) {
                 editingRow = row;
                 document.getElementById("bookName").value = row.cells[0].innerText;
-                document.getElementById("bookCategory").value = row.cells[1].innerText;
+                document.getElementById("bookAuthor").value = row.dataset.tacgia || '';
+                // Đối với select thể loại: so khớp theo tên thể loại trong cột 1
+                const selectedCategory = row.cells[1].innerText;
+                const select = document.getElementById("bookCategory");
+                for (let opt of select.options) {
+                    if (opt.text === selectedCategory) {
+                        opt.selected = true;
+                        break;
+                    }
+                }
+                document.getElementById("bookPublisher").value = row.dataset.nhaxuatban || '';
+                document.getElementById("bookYear").value = row.dataset.namxb || '';
                 document.getElementById("bookQuantity").value = row.cells[2].innerText;
             }
         }
 
         function closeModal() {
             document.getElementById("bookModal").style.display = "none";
+
             document.getElementById("bookName").value = "";
+            document.getElementById("bookAuthor").value = "";
             document.getElementById("bookCategory").value = "";
+            document.getElementById("bookPublisher").value = "";
+            document.getElementById("bookYear").value = "";
             document.getElementById("bookQuantity").value = "";
+
             editingRow = null;
         }
 
         function saveBook() {
             const name = document.getElementById("bookName").value.trim();
-            const category = document.getElementById("bookCategory").value;
+            const author = document.getElementById("bookAuthor").value.trim();
+            const categoryId = document.getElementById("bookCategory").value;
+            const publisher = document.getElementById("bookPublisher").value.trim();
+            const year = document.getElementById("bookYear").value.trim();
             const quantity = parseInt(document.getElementById("bookQuantity").value);
 
-            if (!name || !category || isNaN(quantity)) {
-                alert("Vui lòng nhập đầy đủ");
+            if (!name || !categoryId || isNaN(quantity) || quantity < 1) {
+                alert("Vui lòng nhập đầy đủ các trường bắt buộc (tên, thể loại, số lượng >= 1)");
                 return;
             }
 
@@ -334,11 +370,11 @@ $result = $conn->query($sql);
                         headers: {
                             "Content-Type": "application/x-www-form-urlencoded"
                         },
-                        body: `id=${id}&name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+                        body: `id=${editingRow.dataset.id}&name=${encodeURIComponent(name)}&author=${encodeURIComponent(author)}&category=${categoryId}&publisher=${encodeURIComponent(publisher)}&year=${encodeURIComponent(year)}&quantity=${quantity}`
                     })
                     .then(res => res.text())
                     .then(data => {
-                        if (data === "success") {
+                        if (data.trim() === "success") {
                             location.reload();
                         } else {
                             alert("Cập nhật thất bại");
@@ -351,14 +387,15 @@ $result = $conn->query($sql);
                         headers: {
                             "Content-Type": "application/x-www-form-urlencoded"
                         },
-                        body: `name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+                        // Dữ liệu gửi đi
+                        body: `name=${encodeURIComponent(name)}&author=${encodeURIComponent(author)}&category=${categoryId}&publisher=${encodeURIComponent(publisher)}&year=${encodeURIComponent(year)}&quantity=${quantity}`
                     })
                     .then(res => res.text())
                     .then(data => {
-                        if (data === "success") {
+                        if (data.trim() === "success") {
                             location.reload();
                         } else {
-                            alert("Thêm thất bại");
+                            alert("Thêm thất bại: " + data);
                         }
                     });
             }

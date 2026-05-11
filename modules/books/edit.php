@@ -1,5 +1,5 @@
 <?php
-include("config/db_config.php");
+include __DIR__ . '/../../config/db_config.php';
 
 $id = intval($_POST['id']);
 $name = $_POST['name'];
@@ -15,4 +15,3 @@ if ($conn->query($sql)) {
 } else {
     echo "error";
 }
-?>
