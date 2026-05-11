@@ -237,10 +237,10 @@ $result = $conn->query($sql);
             <!-- TOOLBAR -->
             <div class="book-toolbar">
                 <select id="filterCategory">
-                    <option value="">Tất cả thể loại</option>
+                    <option value="all">Tất cả thể loại</option>
                     <?php
                     $rs = $conn->query("SELECT * FROM the_loai");
-                    while($tl = $rs->fetch_assoc()) {
+                    while ($tl = $rs->fetch_assoc()) {
                         echo "<option value='{$tl['TenTheLoai']}'>{$tl['TenTheLoai']}</option>";
                     }
                     ?>
@@ -263,7 +263,7 @@ $result = $conn->query($sql);
                             <th style="text-align:right">Thao tác</th>
                         </tr>
                     </thead>
-                        <?php while($row = $result->fetch_assoc()) { ?>
+                    <?php while ($row = $result->fetch_assoc()) { ?>
                         <tr data-id="<?php echo $row['ID']; ?>">
                             <td><?php echo $row['TenSach']; ?></td>
 
@@ -282,7 +282,7 @@ $result = $conn->query($sql);
                                 <button class="action-btn delete-btn"><i class="fa fa-trash"></i></button>
                             </td>
                         </tr>
-                        <?php } ?>
+                    <?php } ?>
                 </table>
             </div>
             <?php include("./includes/footer.php"); ?>
@@ -317,82 +317,88 @@ $result = $conn->query($sql);
         }
 
         function saveBook() {
-        const name = document.getElementById("bookName").value.trim();
-        const category = document.getElementById("bookCategory").value;
-        const quantity = parseInt(document.getElementById("bookQuantity").value);
+            const name = document.getElementById("bookName").value.trim();
+            const category = document.getElementById("bookCategory").value;
+            const quantity = parseInt(document.getElementById("bookQuantity").value);
 
-        if (!name || !category || isNaN(quantity)) {
-            alert("Vui lòng nhập đầy đủ");
-            return;
+            if (!name || !category || isNaN(quantity)) {
+                alert("Vui lòng nhập đầy đủ");
+                return;
+            }
+
+            if (editingRow) {
+                const id = editingRow.dataset.id;
+
+                fetch("modules/books/edit.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `id=${id}&name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+                    })
+                    .then(res => res.text())
+                    .then(data => {
+                        if (data === "success") {
+                            location.reload();
+                        } else {
+                            alert("Cập nhật thất bại");
+                        }
+                    });
+
+            } else {
+                fetch("modules/books/add.php", { // lưu ý tên file
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
+                    })
+                    .then(res => res.text())
+                    .then(data => {
+                        if (data === "success") {
+                            location.reload();
+                        } else {
+                            alert("Thêm thất bại");
+                        }
+                    });
+            }
+
+            closeModal();
         }
-
-        if (editingRow) {
-            const id = editingRow.dataset.id;
-
-            fetch("modules/books/edit.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: `id=${id}&name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
-            })
-            .then(res => res.text())
-            .then(data => {
-                if (data === "success") {
-                    location.reload();
-                } else {
-                    alert("Cập nhật thất bại");
-                }
-            });
-
-        } else {
-            fetch("modules/books/add.php", { // lưu ý tên file
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: `name=${encodeURIComponent(name)}&category=${category}&quantity=${quantity}`
-            })
-            .then(res => res.text())
-            .then(data => {
-                if (data === "success") {
-                    location.reload();
-                } else {
-                    alert("Thêm thất bại");
-                }
-            });
-        }
-
-        closeModal();
-    }
 
         /* ===== Xoá & Sửa (Event Delegation) ===== */
         document.querySelector("#bookTable tbody").addEventListener("click", function(e) {
-        const row = e.target.closest("tr");
-        const id = row.dataset.id;
+            const row = e.target.closest("tr");
+            const id = row.dataset.id;
 
-        // XOÁ
-        if (e.target.closest(".delete-btn")) {
+            // XOÁ
+            if (e.target.closest(".delete-btn")) {
 
-            if (confirm("Xoá sách này?")) {
-                fetch("modules/books/delete.php", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                    body: "id=" + id
-                })
-                .then(res => res.text())
-                .then(data => {
-                    if (data === "success") {
-                        row.remove();
-                        updateStats();
-                    } else {
-                        alert("Xoá thất bại");
-                    }
-                });
+                if (confirm("Xoá sách này?")) {
+                    fetch("modules/books/delete.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            },
+                            body: "id=" + id
+                        })
+                        .then(res => res.text())
+                        .then(data => {
+                            if (data === "success") {
+                                row.remove();
+                                updateStats();
+                            } else {
+                                alert("Xoá thất bại");
+                            }
+                        });
+                }
             }
-        }
 
-        // SỬA
-        if (e.target.closest(".edit-btn")) {
-            openModal(true, row);
-        }
-    });
+            // SỬA
+            if (e.target.closest(".edit-btn")) {
+                openModal(true, row);
+            }
+        });
 
         /* ===== Thêm sách ===== */
         document.querySelector(".btn-add").addEventListener("click", function() {
@@ -415,7 +421,7 @@ $result = $conn->query($sql);
             const rows = document.querySelectorAll("#bookTable tbody tr");
 
             rows.forEach(row => {
-                if (value === "Tất cả thể loại") {
+                if (value === "all") {
                     row.style.display = "";
                 } else {
                     row.style.display = row.cells[1].innerText === value ? "" : "none";
@@ -439,7 +445,6 @@ $result = $conn->query($sql);
         }
 
         updateStats();
-
     </script>
 
     <script src="assets\js\sidebar-toggle.js"></script>
