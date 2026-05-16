@@ -217,17 +217,28 @@ $blockedReaders = $rowBlock['total'];
 
 
 <!-- ===== MODAL ===== -->
-<div id="bookModal"
+<div id="readerModal"
     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
     <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
-        <h3 id="modalTitle">Thêm sách</h3>
-        <input type="text" id="bookName" placeholder="Tên sách" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="text" id="bookCategory" placeholder="Thể loại" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="number" id="bookQuantity" placeholder="Số lượng" style="width:100%; margin:10px 0; padding:8px;">
+        <h3 id="modalTitle">Thêm độc giả</h3>
+        <input type="text" id="readerId" placeholder="Mã độc giả" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="text" id="readerName" placeholder="Họ tên" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="text" id="readerPhone" placeholder="Số điện thoại" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="email" id="readerEmail" placeholder="Email" style="width:100%; margin:10px 0; padding:8px;">
+        <input type="text" id="readerAddress" placeholder="Địa chỉ" style="width:100%; margin:10px 0; padding:8px;">
+        <select id="readerStatus" style="width:100%; margin:10px 0; padding:8px;">
+            <option value="Hoạt động">Hoạt động</option>
+            <option value="Tạm ngưng">Tạm ngưng</option>
+        </select>
+
         <div style="text-align:right; margin-top:10px;">
             <button onclick="closeModal()">Huỷ</button>
-            <button onclick="saveBook()" style="background:#1a3a8a; color:#fff;">Lưu</button>
+            <button onclick="saveReader()"
+                style="background:#1a3a8a; color:#fff; border:none; padding:10px 15px; border-radius:8px;">
+                Lưu
+            </button>
         </div>
+
     </div>
 </div>
 
@@ -248,8 +259,8 @@ $blockedReaders = $rowBlock['total'];
                     <div class="value" id="totalReaders"><?php echo $totalReaders; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--warning)">
-                    <div class="label">Đang mượn</div>
-                    <div class="value" id="borrowingReaders"><?php echo $borrowingReaders; ?></div>
+                    <div class="label">Hoạt động</div>
+                    <div class="value" id="activeReaders"><?php echo $borrowingReaders; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--success)">
                     <div class="label">Bị khóa</div>
@@ -273,17 +284,19 @@ $blockedReaders = $rowBlock['total'];
                             <th>Họ tên</th>
                             <th>Số điện thoại</th>
                             <th>Email</th>
+                            <th>Địa chỉ</th>
                             <th>Trạng thái</th>
                             <th style="text-align:right">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php while ($row = $result->fetch_assoc()) { ?>
-                            <tr>
+                            <tr data-id="<?php echo $row['ID']; ?>">
                                 <td>DG<?php echo str_pad($row['ID'], 3, '0', STR_PAD_LEFT); ?></td>
                                 <td><?php echo $row['HoTen']; ?></td>
                                 <td><?php echo $row['DienThoai']; ?></td>
                                 <td><?php echo $row['Email']; ?></td>
+                                <td><?php echo $row['DiaChi']; ?></td>
                                 <td>
                                     <?php
                                     if ($row['TrangThai'] == 'Hoạt động') {
@@ -294,10 +307,10 @@ $blockedReaders = $rowBlock['total'];
                                     ?>
                                 </td>
                                 <td class="action-cell">
-                                    <button class="action-btn">
+                                    <button class="action-btn edit-btn">
                                         <i class="fa-solid fa-pen"></i>
                                     </button>
-                                    <button class="action-btn">
+                                    <button class="action-btn delete-btn">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </td>
@@ -326,13 +339,10 @@ $blockedReaders = $rowBlock['total'];
                 document.getElementById("readerName").value = row.cells[1].innerText;
                 document.getElementById("readerPhone").value = row.cells[2].innerText;
                 document.getElementById("readerEmail").value = row.cells[3].innerText;
+                 document.getElementById("readerAddress").value = row.cells[4].innerText;
 
-                const statusSpan = row.cells[4].querySelector(".status");
-                if (statusSpan.classList.contains("borrowing")) {
-                    document.getElementById("readerStatus").value = "borrowing";
-                } else {
-                    document.getElementById("readerStatus").value = "normal";
-                }
+                const statusText =  row.cells[5].querySelector(".status").innerText.trim();
+                document.getElementById("readerStatus").value = statusText;
             }
         }
 
@@ -348,66 +358,106 @@ $blockedReaders = $rowBlock['total'];
             editingRow = null;
         }
 
-        function saveReader() {
-            const id = document.getElementById("readerId").value.trim();
+       function saveReader() {
+
             const name = document.getElementById("readerName").value.trim();
             const phone = document.getElementById("readerPhone").value.trim();
             const email = document.getElementById("readerEmail").value.trim();
             const status = document.getElementById("readerStatus").value;
 
-            if (!id || !name || !phone || !email) {
-                alert("Vui lòng nhập đầy đủ thông tin");
+            if (!name) {
+                alert("Nhập họ tên");
                 return;
             }
 
-            const statusText = status === "borrowing" ? "Đang mượn" : "Bình thường";
-            const statusClass = status === "borrowing" ? "borrowing" : "normal";
-
             if (editingRow) {
-                editingRow.cells[0].innerText = id;
-                editingRow.cells[1].innerText = name;
-                editingRow.cells[2].innerText = phone;
-                editingRow.cells[3].innerText = email;
-                editingRow.cells[4].innerHTML =
-                    `<span class="status ${statusClass}">${statusText}</span>`;
+                const id = editingRow.dataset.id;
+                fetch("modules/readers/edit.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body:
+                        `id=${id}` +
+                        `&name=${encodeURIComponent(name)}` +
+                        `&phone=${encodeURIComponent(phone)}` +
+                        `&email=${encodeURIComponent(email)}` +
+                        `&status=${encodeURIComponent(status)}`
+                })
+                .then(res => res.text())
+                .then(data => {
+
+                    if (data.trim() === "success") {
+                        location.reload();
+                    } else {
+                        alert("Sửa thất bại");
+                    }
+
+                });
+
             } else {
-                const tbody = document.querySelector("#readerTable tbody");
-                const newRow = document.createElement("tr");
 
-                newRow.innerHTML = `
-            <td>${id}</td>
-            <td>${name}</td>
-            <td>${phone}</td>
-            <td>${email}</td>
-            <td><span class="status ${statusClass}">${statusText}</span></td>
-            <td class="action-cell">
-                <button class="action-btn edit-btn"><i class="fa fa-edit"></i></button>
-                <button class="action-btn delete-btn"><i class="fa fa-trash"></i></button>
-            </td>
-        `;
+                fetch("modules/readers/add.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body:
+                        `name=${encodeURIComponent(name)}` +
+                        `&phone=${encodeURIComponent(phone)}` +
+                        `&email=${encodeURIComponent(email)}` +
+                        `&status=${encodeURIComponent(status)}`
+                })
+                .then(res => res.text())
+                .then(data => {
 
-                tbody.appendChild(newRow);
+                    if (data.trim() === "success") {
+                        location.reload();
+                    } else {
+                        alert("Thêm thất bại");
+                    }
+                });
             }
-
-            updateStats();
             closeModal();
         }
 
-        /* ===== Xoá & Sửa (Event Delegation) ===== */
-        document.querySelector("#readerTable tbody").addEventListener("click", function(e) {
-            const row = e.target.closest("tr");
 
+        /* ===== Xoá & Sửa (Event Delegation) ===== */
+        document.querySelector("#readerTable tbody")
+        .addEventListener("click", function(e) {
+            const row = e.target.closest("tr");
+            const id = row.dataset.id;
+
+            // XOÁ
             if (e.target.closest(".delete-btn")) {
                 if (confirm("Xoá độc giả này?")) {
-                    row.remove();
-                    updateStats();
+
+                    fetch("modules/readers/delete.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: "id=" + id
+                    })
+                    .then(res => res.text())
+                    .then(data => {
+                        if (data.trim() === "success") {
+                            row.remove();
+                            updateStats();
+                        } else {
+                            alert("Xoá thất bại");
+                        }
+                    });
                 }
             }
 
+            // SỬA
             if (e.target.closest(".edit-btn")) {
                 openModal(true, row);
             }
+
         });
+
 
         /* ===== Thêm độc giả ===== */
         document.querySelector(".btn-add").addEventListener("click", function() {
@@ -428,21 +478,32 @@ $blockedReaders = $rowBlock['total'];
         function updateStats() {
             const rows = document.querySelectorAll("#readerTable tbody tr");
             let total = 0;
-            let borrowing = 0;
+            let active = 0;
             let blocked = 0;
 
             rows.forEach(row => {
                 total++;
                 const status = row.querySelector(".status");
-
                 if (!status) return;
 
-                if (status.classList.contains("borrowing")) borrowing++;
-                if (status.classList.contains("blocked")) blocked++;
+                // Hoạt động
+                if (status.classList.contains("available")) {
+                    active++;
+                }
+
+                // Tạm ngưng
+                if (status.classList.contains("out")) {
+                    blocked++;
+                }
+
             });
 
             document.getElementById("totalReaders").innerText = total;
-            document.getElementById("borrowingReaders").innerText = borrowing;
+
+            // card thứ 2
+            document.getElementById("activeReaders").innerText = active;
+
+            // card thứ 3
             document.getElementById("blockedReaders").innerText = blocked;
         }
     </script>
