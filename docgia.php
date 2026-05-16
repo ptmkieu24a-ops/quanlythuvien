@@ -363,6 +363,7 @@ $blockedReaders = $rowBlock['total'];
             const name = document.getElementById("readerName").value.trim();
             const phone = document.getElementById("readerPhone").value.trim();
             const email = document.getElementById("readerEmail").value.trim();
+            const address = document.getElementById("readerAddress").value.trim();
             const status = document.getElementById("readerStatus").value;
 
             if (!name) {
@@ -382,6 +383,7 @@ $blockedReaders = $rowBlock['total'];
                         `&name=${encodeURIComponent(name)}` +
                         `&phone=${encodeURIComponent(phone)}` +
                         `&email=${encodeURIComponent(email)}` +
+                        `&address=${encodeURIComponent(address)}` +
                         `&status=${encodeURIComponent(status)}`
                 })
                 .then(res => res.text())
@@ -406,6 +408,7 @@ $blockedReaders = $rowBlock['total'];
                         `name=${encodeURIComponent(name)}` +
                         `&phone=${encodeURIComponent(phone)}` +
                         `&email=${encodeURIComponent(email)}` +
+                        `&address=${encodeURIComponent(address)}` +
                         `&status=${encodeURIComponent(status)}`
                 })
                 .then(res => res.text())

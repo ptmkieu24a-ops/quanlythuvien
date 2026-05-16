@@ -4,6 +4,7 @@ include __DIR__ . '/../../config/db_config.php';
 $name = trim($_POST['name'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
 $email = trim($_POST['email'] ?? '');
+$address = trim($_POST['address'] ?? '');
 $status = trim($_POST['status'] ?? 'Hoạt động');
 
 if ($name === '') {
@@ -12,8 +13,8 @@ if ($name === '') {
 }
 
 $sql = "INSERT INTO doc_gia 
-        (HoTen, DienThoai, Email, TrangThai, NgayDangKy)
-        VALUES (?, ?, ?, ?, NOW())";
+        (HoTen, DienThoai, Email, DiaChi, TrangThai, NgayDangKy)
+        VALUES (?, ?, ?, ?, ?, NOW())";
 
 $stmt = $conn->prepare($sql);
 
@@ -23,10 +24,11 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "ssss",
+    "sssss",
     $name,
     $phone,
     $email,
+    $address,
     $status
 );
 
