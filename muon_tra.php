@@ -201,555 +201,550 @@ border:1px solid #ddd;
         background: #1e3a8a;
         color: #fff;
     }
+
+    #borrowTable th:last-child {
+        /* tên cột thao tác */
+        text-align: center;
+    }
 </style>
 
 
-    <!-- ===== MODAL THÊM GIAO DỊCH ===== -->
-    <div id="borrowModal"
-        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4);
+<!-- ===== MODAL THÊM GIAO DỊCH ===== -->
+<div id="borrowModal"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4);
         justify-content:center; align-items:center; z-index:1000;">
 
-        <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
+    <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
 
-            <h3 id="modalTitle">Thêm giao dịch</h3>
+        <h3 id="modalTitle">Thêm giao dịch</h3>
 
-            <!-- tên độc giả -->
-            <select id="readerId"
-                style="width:100%; margin:10px 0; padding:8px;">
+        <!-- tên độc giả -->
+        <select id="readerId"
+            style="width:100%; margin:10px 0; padding:8px;">
 
-                <option value="">-- Chọn độc giả --</option>
+            <option value="">-- Chọn độc giả --</option>
 
-                <?php
-                $docgia = $conn->query("SELECT * FROM doc_gia");
+            <?php
+            $docgia = $conn->query("SELECT * FROM doc_gia");
 
-                while($dg = $docgia->fetch_assoc()) {
-                    echo "<option value='{$dg['ID']}'>
+            while ($dg = $docgia->fetch_assoc()) {
+                echo "<option value='{$dg['ID']}'>
                             {$dg['HoTen']}
                         </option>";
-                }
-                ?>
+            }
+            ?>
 
-            </select>
+        </select>
 
-            <!-- tên sách -->
-            <select id="bookId"
-                style="width:100%; margin:10px 0; padding:8px;">
+        <!-- tên sách -->
+        <select id="bookId"
+            style="width:100%; margin:10px 0; padding:8px;">
 
-                <option value="">-- Chọn sách --</option>
+            <option value="">-- Chọn sách --</option>
 
-                <?php
-                $sach = $conn->query("SELECT * FROM sach");
+            <?php
+            $sach = $conn->query("SELECT * FROM sach");
 
-                while($s = $sach->fetch_assoc()) {
-                    echo "<option value='{$s['ID']}'>
+            while ($s = $sach->fetch_assoc()) {
+                echo "<option value='{$s['ID']}'>
                             {$s['TenSach']}
                         </option>";
-                }
-                ?>
+            }
+            ?>
 
-            </select>
-
-
-            <!-- ngày mượn -->
-            <label>Ngày mượn</label>
-            <input type="date"
-                id="borrowDate"
-                style="width:100%; margin:10px 0; padding:8px;">
-
-            <!-- hạn trả -->
-            <label>Hạn trả</label>
-            <input type="date"
-                id="returnDate"
-                style="width:100%; margin:10px 0; padding:8px;">
+        </select>
 
 
-            <!-- trạng thái -->
-            <select id="borrowStatus"
-                style="width:100%; margin:10px 0; padding:8px;">
+        <!-- ngày mượn -->
+        <label>Ngày mượn (Kèm giờ)</label>
+        <input type="datetime-local"
+            id="borrowDate"
+            style="width:100%; margin:10px 0; padding:8px;">
 
-                <option value="Đang mượn">Đang mượn</option>
-                <option value="Đã trả">Đã trả</option>
-                <option value="Quá hạn">Quá hạn</option>
+        <!-- hạn trả -->
+        <label>Hạn trả</label>
+        <input type="date"
+            id="returnDate"
+            style="width:100%; margin:10px 0; padding:8px;">
 
-            </select>
 
-            <div style="text-align:right; margin-top:10px;">
+        <!-- trạng thái -->
+        <select id="borrowStatus"
+            style="width:100%; margin:10px 0; padding:8px;">
 
-                <button onclick="closeModal()">Huỷ</button>
+            <option value="Đang mượn">Đang mượn</option>
+            <option value="Đã trả">Đã trả</option>
+            <option value="Quá hạn">Quá hạn</option>
 
-                <button onclick="saveBorrow()"
-                    style="background:#1a3a8a;
+        </select>
+
+        <div style="text-align:right; margin-top:10px;">
+
+            <button onclick="closeModal()">Huỷ</button>
+
+            <button onclick="saveBorrow()"
+                style="background:#1a3a8a;
                     color:#fff;
                     border:none;
                     padding:10px 15px;
                     border-radius:8px;">
 
-                    Lưu
-                </button>
-
-            </div>
+                Lưu
+            </button>
 
         </div>
+
     </div>
+</div>
 
 <body id="ipo76" class="gjs-t-body layout-root">
     <?php include("./includes/header.php"); ?>
     <div class="content-shell" id="ifotz">
         <?php include("./includes/sidebar.php"); ?>
 
-            <div class="content">
+        <div class="content">
 
-                <div class="page-title">
-                    Quản lý Mượn / Trả
+            <div class="page-title">
+                Quản lý Mượn / Trả
+            </div>
+
+            <!-- ===== STATS ===== -->
+
+            <div class="borrow-stats">
+
+                <div class="stat-box">
+                    <i class="fa fa-book"></i>
+                    <div>
+                        <div class="stat-value" id="totalBorrow">0</div>
+                        <div class="stat-label">Tổng giao dịch</div>
+                    </div>
                 </div>
 
-                <!-- ===== STATS ===== -->
-
-                <div class="borrow-stats">
-
-                    <div class="stat-box">
-                        <i class="fa fa-book"></i>
-                        <div>
-                            <div class="stat-value" id="totalBorrow">0</div>
-                            <div class="stat-label">Tổng giao dịch</div>
-                        </div>
+                <div class="stat-box">
+                    <i class="fa fa-clock"></i>
+                    <div>
+                        <div class="stat-value" id="borrowingCount">0</div>
+                        <div class="stat-label">Đang mượn</div>
                     </div>
-
-                    <div class="stat-box">
-                        <i class="fa fa-clock"></i>
-                        <div>
-                            <div class="stat-value" id="borrowingCount">0</div>
-                            <div class="stat-label">Đang mượn</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-box">
-                        <i class="fa fa-check-circle"></i>
-                        <div>
-                            <div class="stat-value" id="returnedCount">0</div>
-                            <div class="stat-label">Đã trả</div>
-                        </div>
-                    </div>
-
                 </div>
 
-
-                <!-- ===== TOOLBAR ===== -->
-
-                <div class="borrow-toolbar">
-
-                    <button class="btn-add">
-                        <i class="fa fa-plus"></i> Thêm giao dịch
-                    </button>
-
-                </div>
-
-
-                <!-- ===== TABLE ===== -->
-
-                <div class="table-card">
-
-                    <table id="borrowTable">
-
-                        <thead>
-                            <tr>
-                                <th>Mã GD</th>
-                                <th>Độc giả</th>
-                                <th>Sách</th>
-                                <th>Ngày mượn</th>
-                                <th>Hạn trả</th>
-                                <th>Trạng thái</th>
-                                <th>Thao tác</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <?php while ($row = $result->fetch_assoc()) { ?>
-                                <tr data-id="<?php echo $row['ID']; ?>"
-                                    data-reader-id="<?php echo $row['MaDocGia']; ?>"
-                                    data-book-id="<?php echo $row['MaSach']; ?>">
-                                        <td><?php echo $row['ID']; ?></td>
-                                        <td><?php echo $row['HoTen']; ?></td>
-                                        <td><?php echo $row['TenSach']; ?></td>
-                                        <td><?php echo date("d/m/Y", strtotime($row['NgayMuon'])); ?></td>
-                                        <td><?php echo date("d/m/Y", strtotime($row['HanTra'])); ?></td>
-                                        <td>
-                                            <span class="status 
-                                        <?php
-                                        if ($row['TrangThai'] == "Đang mượn") echo "borrowing";
-                                        elseif ($row['TrangThai'] == "Đã trả") echo "returned";
-                                        else echo "overdue";
-                                        ?>">
-                                                <?php echo $row['TrangThai']; ?>
-                                            </span>
-                                        </td>
-                                        <td class="action-cell">
-                                            <button class="action-btn edit-btn"
-                                                data-id="<?php echo $row['ID']; ?>">
-                                                <i class="fa-solid fa-pen"></i>
-                                            </button>
-
-                                            <button class="action-btn return-btn"
-                                                data-id="<?php echo $row['ID']; ?>">
-                                                <i class="fa-solid fa-check"></i>
-                                            </button>
-
-                                            <button class="action-btn delete-btn"
-                                                data-id="<?php echo $row['ID']; ?>">
-                                                <i class="fa-solid fa-trash"></i>
-                                            </button>
-                                        </td>
-                                </tr>
-                            <?php } ?>
-                        </tbody>
-                    </table>
-                    <?php include("./includes/footer.php"); ?>
-
+                <div class="stat-box">
+                    <i class="fa fa-check-circle"></i>
+                    <div>
+                        <div class="stat-value" id="returnedCount">0</div>
+                        <div class="stat-label">Đã trả</div>
+                    </div>
                 </div>
 
             </div>
 
 
+            <!-- ===== TOOLBAR ===== -->
 
-    <script>
-        let editingRow = null;
+            <div class="borrow-toolbar">
 
-        /* ===== MỞ MODAL ===== */
+                <button class="btn-add">
+                    <i class="fa fa-plus"></i> Thêm giao dịch
+                </button>
 
-        function openModal(edit = false, row = null) {
-            document.getElementById("borrowModal").style.display = "flex";
-            document.getElementById("modalTitle").innerText =
-                edit ? "Sửa giao dịch" : "Thêm giao dịch";
+            </div>
 
-            if (edit && row) {
 
-                editingRow = row;
+            <!-- ===== TABLE ===== -->
 
-                document.getElementById("readerId").value =
-                    row.dataset.readerId;
+            <div class="table-card">
 
-                document.getElementById("bookId").value =
-                    row.dataset.bookId;
+                <table id="borrowTable">
 
-                // đổi dd/mm/yyyy -> yyyy-mm-dd
+                    <thead>
+                        <tr>
+                            <th>Mã GD</th>
+                            <th>Độc giả</th>
+                            <th>Sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hạn trả</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php while ($row = $result->fetch_assoc()) { ?>
+                            <tr data-id="<?php echo $row['ID']; ?>"
+                                data-reader-id="<?php echo $row['MaDocGia']; ?>"
+                                data-book-id="<?php echo $row['MaSach']; ?>"
+                                data-borrow-date="<?php echo date("Y-m-d\TH:i", strtotime($row['NgayMuon'])); ?>">
+                                <td><?php echo $row['ID']; ?></td>
+                                <td><?php echo $row['HoTen']; ?></td>
+                                <td><?php echo $row['TenSach']; ?></td>
+                                <td><?php echo date("H:i d/m/Y", strtotime($row['NgayMuon'])); ?></td>
+                                <td><?php echo date("d/m/Y", strtotime($row['HanTra'])); ?></td>
+                                <td>
+                                    <span class="status 
+                                        <?php
+                                        if ($row['TrangThai'] == "Đang mượn") echo "borrowing";
+                                        elseif ($row['TrangThai'] == "Đã trả") echo "returned";
+                                        else echo "overdue";
+                                        ?>">
+                                        <?php echo $row['TrangThai']; ?>
+                                    </span>
+                                </td>
+                                <td class="action-cell">
+                                    <button class="action-btn edit-btn"
+                                        data-id="<?php echo $row['ID']; ?>">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+
+                                    <button class="action-btn return-btn"
+                                        data-id="<?php echo $row['ID']; ?>">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+
+                                    <button class="action-btn delete-btn"
+                                        data-id="<?php echo $row['ID']; ?>">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+                <?php include("./includes/footer.php"); ?>
+
+            </div>
+
+        </div>
+
+
+
+        <script>
+            let editingRow = null;
+
+            /* ===== MỞ MODAL ===== */
+
+            function openModal(edit = false, row = null) {
+                document.getElementById("borrowModal").style.display = "flex";
+                document.getElementById("modalTitle").innerText =
+                    edit ? "Sửa giao dịch" : "Thêm giao dịch";
+
+                if (edit && row) {
+
+                    editingRow = row;
+
+                    document.getElementById("readerId").value =
+                        row.dataset.readerId;
+
+                    document.getElementById("bookId").value =
+                        row.dataset.bookId;
+
+                    // đổi dd/mm/yyyy -> yyyy-mm-dd cho hạn trả
+                    const returnDate =
+                        row.cells[4].innerText.split("/").reverse().join("-");
+
+                    document.getElementById("borrowDate").value = row.dataset.borrowDate;
+                    document.getElementById("returnDate").value = returnDate;
+
+                    document.getElementById("borrowStatus").value =
+                        row.cells[5].innerText.trim();
+                }
+            }
+
+            /* ===== ĐÓNG MODAL ===== */
+
+            function closeModal() {
+
+                document.getElementById("borrowModal").style.display = "none";
+
+                document.getElementById("readerId").value = "";
+                document.getElementById("bookId").value = "";
+                document.getElementById("borrowDate").value = "";
+                document.getElementById("returnDate").value = "";
+                document.getElementById("borrowStatus").value = "Đang mượn";
+
+                editingRow = null;
+            }
+
+            /* ===== LƯU GIAO DỊCH ===== */
+
+            function saveBorrow() {
+
+                const readerId =
+                    document.getElementById("readerId").value;
+
+                const bookId =
+                    document.getElementById("bookId").value;
+
                 const borrowDate =
-                    row.cells[3].innerText.split("/").reverse().join("-");
+                    document.getElementById("borrowDate").value;
 
                 const returnDate =
-                    row.cells[4].innerText.split("/").reverse().join("-");
-
-                document.getElementById("borrowDate").value = borrowDate;
-                document.getElementById("returnDate").value = returnDate;
-
-                document.getElementById("borrowStatus").value =
-                    row.cells[5].innerText.trim();
-            }
-        }
-
-        /* ===== ĐÓNG MODAL ===== */
-
-        function closeModal() {
-
-            document.getElementById("borrowModal").style.display = "none";
-
-            document.getElementById("readerId").value = "";
-            document.getElementById("bookId").value = "";
-            document.getElementById("borrowDate").value = "";
-            document.getElementById("returnDate").value = "";
-            document.getElementById("borrowStatus").value = "Đang mượn";
-
-            editingRow = null;
-        }
-
-        /* ===== LƯU GIAO DỊCH ===== */
-
-        function saveBorrow() {
-
-            const readerId =
-                document.getElementById("readerId").value;
-
-            const bookId =
-                document.getElementById("bookId").value;
-
-            const borrowDate =
-                document.getElementById("borrowDate").value;
-
-            const returnDate =
-                document.getElementById("returnDate").value;
-
-            const status =
-                document.getElementById("borrowStatus").value;
-
-            if (!readerId || !bookId || !borrowDate || !returnDate) {
-
-                alert("Vui lòng nhập đầy đủ thông tin");
-                return;
-            }
-
-            /* ===== SỬA ===== */
-
-            if (editingRow) {
-
-                const id = editingRow.dataset.id;
-
-                fetch("modules/borrow/edit.php", {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                        "application/x-www-form-urlencoded"
-                    },
-
-                    body:
-                        `id=${id}` +
-                        `&readerId=${readerId}` +
-                        `&bookId=${bookId}` +
-                        `&borrowDate=${borrowDate}` +
-                        `&returnDate=${returnDate}` +
-                        `&status=${encodeURIComponent(status)}`
-                })
-
-                .then(res => res.text())
-
-                .then(data => {
-
-                    if (data.trim() === "success") {
-                        closeModal();                
-                        location.reload();
-                    }
-                    else {
-
-                        alert("Sửa thất bại");
-                    }
-                });
-            }
-
-            /* ===== THÊM ===== */
-
-            else {
-
-                fetch("modules/borrow/add.php", {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                        "application/x-www-form-urlencoded"
-                    },
-
-                    body:
-                        `readerId=${readerId}` +
-                        `&bookId=${bookId}` +
-                        `&borrowDate=${borrowDate}` +
-                        `&returnDate=${returnDate}` +
-                        `&status=${encodeURIComponent(status)}`
-                })
-
-                .then(res => res.text())
-
-                .then(data => {
-
-                    if (data.trim() === "success") {
-                        closeModal();
-                        location.reload();
-                    }
-                    else {
-
-                        alert("Thêm thất bại");
-                    }
-                });
-            }
-
-            // closeModal();
-        }
-
-        /* ===== NÚT THÊM ===== */
-
-        document.querySelector(".btn-add")
-        .addEventListener("click", function() {
-
-            openModal();
-        });
-
-        /* ===== SEARCH ===== */
-
-        document.getElementById("globalSearch")
-        .addEventListener("keyup", function() {
-
-            const filter = this.value.toLowerCase();
-
-            const rows =
-                document.querySelectorAll("#borrowTable tbody tr");
-
-            rows.forEach(row => {
-
-                row.style.display =
-                    row.innerText.toLowerCase().includes(filter)
-                    ? ""
-                    : "none";
-            });
-
-        });
-
-        /* ===== ACTION BUTTON ===== */
-
-document.querySelector("#borrowTable tbody")
-.addEventListener("click", function(e) {
-
-    const row = e.target.closest("tr");
-
-    if (!row) return;
-
-    const id = row.dataset.id;
-
-    /* ===== XOÁ ===== */
-
-    if (e.target.closest(".delete-btn")) {
-
-        if (confirm("Xoá giao dịch này?")) {
-
-            fetch("modules/borrow/delete.php", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-
-                body: "id=" + id
-
-            })
-
-            .then(res => res.text())
-
-            .then(data => {
-
-                console.log(data);
-
-                if (data.trim() === "success") {
-
-                    row.remove();
-
-                    updateStats();
-
-                } else {
-
-                    alert("Xoá thất bại");
-
-                }
-
-            });
-
-        }
-    }
-
-    /* ===== TRẢ SÁCH ===== */
-
-    if (e.target.closest(".return-btn")) {
-
-        if (confirm("Xác nhận trả sách?")) {
-
-            fetch("modules/borrow/return.php", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-
-                body: "id=" + id
-
-            })
-
-            .then(res => res.text())
-
-            .then(data => {
-
-                console.log(data);
-
-                if (data.trim() === "success") {
-
-                    const status = row.querySelector(".status");
-
-                    status.classList.remove(
-                        "borrowing",
-                        "overdue"
-                    );
-
-                    status.classList.add("returned");
-
-                    status.innerText = "Đã trả";
-
-                    updateStats();
-
-                } else {
-
-                    alert("Trả sách thất bại" + data);
-
-                }
-
-            });
-
-        }
-    }
-
-    /* ===== SỬA ===== */
-
-    if (e.target.closest(".edit-btn")) {
-
-        openModal(true, row);
-
-    }
-
-});
-
-
-        /* ===== THỐNG KÊ ===== */
-
-        function updateStats() {
-
-            const rows =
-                document.querySelectorAll("#borrowTable tbody tr");
-
-            let total = 0;
-            let borrowing = 0;
-            let returned = 0;
-
-            rows.forEach(row => {
-
-                total++;
+                    document.getElementById("returnDate").value;
 
                 const status =
-                    row.querySelector(".status");
+                    document.getElementById("borrowStatus").value;
 
-                if (status.classList.contains("borrowing")) {
-                    borrowing++;
+                if (!readerId || !bookId || !borrowDate || !returnDate) {
+
+                    alert("Vui lòng nhập đầy đủ thông tin");
+                    return;
                 }
 
-                if (status.classList.contains("returned")) {
-                    returned++;
+                /* ===== SỬA ===== */
+
+                if (editingRow) {
+
+                    const id = editingRow.dataset.id;
+
+                    fetch("modules/borrow/edit.php", {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            },
+
+                            body: `id=${id}` +
+                                `&readerId=${readerId}` +
+                                `&bookId=${bookId}` +
+                                `&borrowDate=${borrowDate}` +
+                                `&returnDate=${returnDate}` +
+                                `&status=${encodeURIComponent(status)}`
+                        })
+
+                        .then(res => res.text())
+
+                        .then(data => {
+
+                            if (data.trim() === "success") {
+                                closeModal();
+                                location.reload();
+                            } else {
+
+                                alert("Sửa thất bại");
+                            }
+                        });
                 }
 
-            });
+                /* ===== THÊM ===== */
+                else {
 
-            document.getElementById("totalBorrow").innerText =
-                total;
+                    fetch("modules/borrow/add.php", {
 
-            document.getElementById("borrowingCount").innerText =
-                borrowing;
+                            method: "POST",
 
-            document.getElementById("returnedCount").innerText =
-                returned;
-        }
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            },
 
-        updateStats();
+                            body: `readerId=${readerId}` +
+                                `&bookId=${bookId}` +
+                                `&borrowDate=${borrowDate}` +
+                                `&returnDate=${returnDate}` +
+                                `&status=${encodeURIComponent(status)}`
+                        })
 
-    </script>
+                        .then(res => res.text())
 
-            <!-- chuyển động của menu -->
-            <script src="assets\js\sidebar-toggle.js"></script>
-            <script src="assets\js\menu-active.js"></script>
+                        .then(data => {
+
+                            if (data.trim() === "success") {
+                                closeModal();
+                                location.reload();
+                            } else {
+
+                                alert("Thêm thất bại");
+                            }
+                        });
+                }
+
+                // closeModal();
+            }
+
+            /* ===== NÚT THÊM ===== */
+
+            document.querySelector(".btn-add")
+                .addEventListener("click", function() {
+
+                    openModal();
+                });
+
+            /* ===== SEARCH ===== */
+
+            document.getElementById("globalSearch")
+                .addEventListener("keyup", function() {
+
+                    const filter = this.value.toLowerCase();
+
+                    const rows =
+                        document.querySelectorAll("#borrowTable tbody tr");
+
+                    rows.forEach(row => {
+
+                        row.style.display =
+                            row.innerText.toLowerCase().includes(filter) ?
+                            "" :
+                            "none";
+                    });
+
+                });
+
+            /* ===== ACTION BUTTON ===== */
+
+            document.querySelector("#borrowTable tbody")
+                .addEventListener("click", function(e) {
+
+                    const row = e.target.closest("tr");
+
+                    if (!row) return;
+
+                    const id = row.dataset.id;
+
+                    /* ===== XOÁ ===== */
+
+                    if (e.target.closest(".delete-btn")) {
+
+                        if (confirm("Xoá giao dịch này?")) {
+
+                            fetch("modules/borrow/delete.php", {
+
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded"
+                                    },
+
+                                    body: "id=" + id
+
+                                })
+
+                                .then(res => res.text())
+
+                                .then(data => {
+
+                                    console.log(data);
+
+                                    if (data.trim() === "success") {
+
+                                        row.remove();
+
+                                        updateStats();
+
+                                    } else {
+
+                                        alert("Xoá thất bại");
+
+                                    }
+
+                                });
+
+                        }
+                    }
+
+                    /* ===== TRẢ SÁCH ===== */
+
+                    if (e.target.closest(".return-btn")) {
+
+                        if (confirm("Xác nhận trả sách?")) {
+
+                            fetch("modules/borrow/return.php", {
+
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded"
+                                    },
+
+                                    body: "id=" + id
+
+                                })
+
+                                .then(res => res.text())
+
+                                .then(data => {
+
+                                    console.log(data);
+
+                                    if (data.trim() === "success") {
+
+                                        const status = row.querySelector(".status");
+
+                                        status.classList.remove(
+                                            "borrowing",
+                                            "overdue"
+                                        );
+
+                                        status.classList.add("returned");
+
+                                        status.innerText = "Đã trả";
+
+                                        updateStats();
+
+                                    } else {
+
+                                        alert("Trả sách thất bại" + data);
+
+                                    }
+
+                                });
+
+                        }
+                    }
+
+                    /* ===== SỬA ===== */
+
+                    if (e.target.closest(".edit-btn")) {
+
+                        openModal(true, row);
+
+                    }
+
+                });
+
+
+            /* ===== THỐNG KÊ ===== */
+
+            function updateStats() {
+
+                const rows =
+                    document.querySelectorAll("#borrowTable tbody tr");
+
+                let total = 0;
+                let borrowing = 0;
+                let returned = 0;
+
+                rows.forEach(row => {
+
+                    total++;
+
+                    const status =
+                        row.querySelector(".status");
+
+                    if (status.classList.contains("borrowing")) {
+                        borrowing++;
+                    }
+
+                    if (status.classList.contains("returned")) {
+                        returned++;
+                    }
+
+                });
+
+                document.getElementById("totalBorrow").innerText =
+                    total;
+
+                document.getElementById("borrowingCount").innerText =
+                    borrowing;
+
+                document.getElementById("returnedCount").innerText =
+                    returned;
+            }
+
+            updateStats();
+        </script>
+
+        <!-- chuyển động của menu -->
+        <script src="assets\js\sidebar-toggle.js"></script>
+        <script src="assets\js\menu-active.js"></script>
 
 
 </html>

@@ -30,6 +30,8 @@ $bookId = $row['MaSach'];
 
 /* ===== TÍNH NGÀY TRỄ ===== */
 
+date_default_timezone_set('Asia/Ho_Chi_Minh'); // Đặt múi giờ để tính toán ngày chính xác
+
 $today = new DateTime();
 
 $due = new DateTime($hanTra);
@@ -59,10 +61,12 @@ if ($daysLate <= 0) {
 
 /* ===== UPDATE PHIẾU ===== */
 
+$ngayTra = $today->format('Y-m-d H:i:s');
+
 $sql = "UPDATE muon_tra
 SET
     TrangThai = 'Đã trả',
-    NgayTra = NOW(),
+    NgayTra = ?,
     TienPhat = ?,
     GhiChu = ?
 WHERE ID = ?";
@@ -75,7 +79,8 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "isi",
+    "sisi", //  (tham số kiểu sisi tương ứng string, int, string, int).
+    $ngayTra,
     $fine,
     $note,
     $id
