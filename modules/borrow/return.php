@@ -4,7 +4,7 @@ include __DIR__ . '/../../config/db_config.php';
 
 $id = intval($_POST['id'] ?? 0);
 
-if($id <= 0){
+if ($id <= 0) {
     echo "invalid";
     exit;
 }
@@ -17,7 +17,7 @@ $get = $conn->query("
     WHERE ID = $id
 ");
 
-if(!$get || $get->num_rows <= 0){
+if (!$get || $get->num_rows <= 0) {
     echo "not_found";
     exit;
 }
@@ -36,7 +36,7 @@ $due = new DateTime($hanTra);
 
 $daysLate = 0;
 
-if($today > $due){
+if ($today > $due) {
 
     $diff = $today->diff($due);
 
@@ -49,11 +49,10 @@ $fine = $daysLate * 5000;
 
 /* ===== GHI CHÚ ===== */
 
-if($daysLate <= 0){
+if ($daysLate <= 0) {
 
     $note = "Trả đúng hạn";
-
-}else{
+} else {
 
     $note = "Trả trễ $daysLate ngày";
 }
@@ -70,7 +69,7 @@ WHERE ID = ?";
 
 $stmt = $conn->prepare($sql);
 
-if(!$stmt){
+if (!$stmt) {
     echo $conn->error;
     exit;
 }
@@ -82,26 +81,22 @@ $stmt->bind_param(
     $id
 );
 
-if($stmt->execute()){
+if ($stmt->execute()) {
 
     /* ===== CỘNG LẠI SÁCH ===== */
 
     $conn->query("
         UPDATE sach
-        SET SoLuong = SoLuong + 1
+        SET ConLai = ConLai + 1
         WHERE ID = $bookId
     ");
 
     echo "success";
-
-}else{
+} else {
 
     echo $stmt->error;
-
 }
 
 $stmt->close();
 
 $conn->close();
-
-?>
