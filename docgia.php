@@ -221,7 +221,6 @@ $blockedReaders = $rowBlock['total'];
     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
     <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
         <h3 id="modalTitle">Thêm độc giả</h3>
-        <input type="text" id="readerId" placeholder="Mã độc giả" style="width:100%; margin:10px 0; padding:8px;">
         <input type="text" id="readerName" placeholder="Họ tên" style="width:100%; margin:10px 0; padding:8px;">
         <input type="text" id="readerPhone" placeholder="Số điện thoại" style="width:100%; margin:10px 0; padding:8px;">
         <input type="email" id="readerEmail" placeholder="Email" style="width:100%; margin:10px 0; padding:8px;">
@@ -339,9 +338,9 @@ $blockedReaders = $rowBlock['total'];
                 document.getElementById("readerName").value = row.cells[1].innerText;
                 document.getElementById("readerPhone").value = row.cells[2].innerText;
                 document.getElementById("readerEmail").value = row.cells[3].innerText;
-                 document.getElementById("readerAddress").value = row.cells[4].innerText;
+                document.getElementById("readerAddress").value = row.cells[4].innerText;
 
-                const statusText =  row.cells[5].querySelector(".status").innerText.trim();
+                const statusText = row.cells[5].querySelector(".status").innerText.trim();
                 document.getElementById("readerStatus").value = statusText;
             }
         }
@@ -365,7 +364,7 @@ $blockedReaders = $rowBlock['total'];
             console.log(editingRow?.dataset?.id);
 
             const formData = new FormData();
-            
+
 
             formData.append("id", editingRow ? editingRow.dataset.id : 0);
 
@@ -375,24 +374,24 @@ $blockedReaders = $rowBlock['total'];
             formData.append("address", document.getElementById("readerAddress").value.trim());
             formData.append("status", document.getElementById("readerStatus").value);
 
-            const url = editingRow
-                ? "modules/readers/edit.php"
-                : "modules/readers/add.php";
+            const url = editingRow ?
+                "modules/readers/edit.php" :
+                "modules/readers/add.php";
 
             fetch(url, {
-                method: "POST",
-                body: formData
-            })
-            .then(res => res.text())
-            .then(data => {
-            console.log("SERVER RESPONSE:", data);
+                    method: "POST",
+                    body: formData
+                })
+                .then(res => res.text())
+                .then(data => {
+                    console.log("SERVER RESPONSE:", data);
 
-            if (data.trim() === "success") {
-                location.reload();
-            } else {
-                alert("Thao tác thất bại: " + data);
-            }
-        });
+                    if (data.trim() === "success") {
+                        location.reload();
+                    } else {
+                        alert("Thao tác thất bại: " + data);
+                    }
+                });
 
             closeModal();
         }
@@ -400,39 +399,39 @@ $blockedReaders = $rowBlock['total'];
 
         /* ===== Xoá & Sửa (Event Delegation) ===== */
         document.querySelector("#readerTable tbody")
-        .addEventListener("click", function(e) {
-            const row = e.target.closest("tr");
-            const id = row.dataset.id;
+            .addEventListener("click", function(e) {
+                const row = e.target.closest("tr");
+                const id = row.dataset.id;
 
-            // XOÁ
-            if (e.target.closest(".delete-btn")) {
-                if (confirm("Xoá độc giả này?")) {
+                // XOÁ
+                if (e.target.closest(".delete-btn")) {
+                    if (confirm("Xoá độc giả này?")) {
 
-                    fetch("modules/readers/delete.php", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded"
-                        },
-                        body: "id=" + id
-                    })
-                    .then(res => res.text())
-                    .then(data => {
-                        if (data.trim() === "success") {
-                            row.remove();
-                            updateStats();
-                        } else {
-                            alert("Xoá thất bại");
-                        }
-                    });
+                        fetch("modules/readers/delete.php", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/x-www-form-urlencoded"
+                                },
+                                body: "id=" + id
+                            })
+                            .then(res => res.text())
+                            .then(data => {
+                                if (data.trim() === "success") {
+                                    row.remove();
+                                    updateStats();
+                                } else {
+                                    alert("Xoá thất bại");
+                                }
+                            });
+                    }
                 }
-            }
 
-            // SỬA
-            if (e.target.closest(".edit-btn")) {
-                openModal(true, row);
-            }
+                // SỬA
+                if (e.target.closest(".edit-btn")) {
+                    openModal(true, row);
+                }
 
-        });
+            });
 
 
         /* ===== Thêm độc giả ===== */
