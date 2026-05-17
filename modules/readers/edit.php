@@ -6,6 +6,7 @@ $id = intval($_POST['id'] ?? 0);
 $name = trim($_POST['name'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
 $email = trim($_POST['email'] ?? '');
+$address = trim($_POST['address'] ?? '');
 $status = trim($_POST['status'] ?? '');
 
 if ($id <= 0 || $name === '') {
@@ -17,21 +18,23 @@ $sql = "UPDATE doc_gia
         SET HoTen = ?,
             DienThoai = ?,
             Email = ?,
+            DiaChi = ?,
             TrangThai = ?
         WHERE ID = ?";
 
 $stmt = $conn->prepare($sql);
 
 if (!$stmt) {
-    echo "error";
+    echo $conn->error;
     exit;
 }
 
 $stmt->bind_param(
-    "ssssi",
+    "sssssi",
     $name,
     $phone,
     $email,
+    $address,
     $status,
     $id
 );
@@ -39,8 +42,9 @@ $stmt->bind_param(
 if ($stmt->execute()) {
     echo "success";
 } else {
-    echo "error";
+    echo  $stmt->error;
 }
+
 
 $stmt->close();
 $conn->close();

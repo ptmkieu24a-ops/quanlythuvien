@@ -358,69 +358,42 @@ $blockedReaders = $rowBlock['total'];
             editingRow = null;
         }
 
-       function saveReader() {
+        /* ===== Lưu độc giả sau khi chỉnh sửa ===== */
+        function saveReader() {
 
-            const name = document.getElementById("readerName").value.trim();
-            const phone = document.getElementById("readerPhone").value.trim();
-            const email = document.getElementById("readerEmail").value.trim();
-            const address = document.getElementById("readerAddress").value.trim();
-            const status = document.getElementById("readerStatus").value;
+            console.log(editingRow);
+            console.log(editingRow?.dataset?.id);
 
-            if (!name) {
-                alert("Nhập họ tên");
-                return;
-            }
+            const formData = new FormData();
+            
 
-            if (editingRow) {
-                const id = editingRow.dataset.id;
-                fetch("modules/readers/edit.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body:
-                        `id=${id}` +
-                        `&name=${encodeURIComponent(name)}` +
-                        `&phone=${encodeURIComponent(phone)}` +
-                        `&email=${encodeURIComponent(email)}` +
-                        `&address=${encodeURIComponent(address)}` +
-                        `&status=${encodeURIComponent(status)}`
-                })
-                .then(res => res.text())
-                .then(data => {
+            formData.append("id", editingRow ? editingRow.dataset.id : 0);
 
-                    if (data.trim() === "success") {
-                        location.reload();
-                    } else {
-                        alert("Sửa thất bại");
-                    }
+            formData.append("name", document.getElementById("readerName").value.trim());
+            formData.append("phone", document.getElementById("readerPhone").value.trim());
+            formData.append("email", document.getElementById("readerEmail").value.trim());
+            formData.append("address", document.getElementById("readerAddress").value.trim());
+            formData.append("status", document.getElementById("readerStatus").value);
 
-                });
+            const url = editingRow
+                ? "modules/readers/edit.php"
+                : "modules/readers/add.php";
 
+            fetch(url, {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.text())
+            .then(data => {
+            console.log("SERVER RESPONSE:", data);
+
+            if (data.trim() === "success") {
+                location.reload();
             } else {
-
-                fetch("modules/readers/add.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body:
-                        `name=${encodeURIComponent(name)}` +
-                        `&phone=${encodeURIComponent(phone)}` +
-                        `&email=${encodeURIComponent(email)}` +
-                        `&address=${encodeURIComponent(address)}` +
-                        `&status=${encodeURIComponent(status)}`
-                })
-                .then(res => res.text())
-                .then(data => {
-
-                    if (data.trim() === "success") {
-                        location.reload();
-                    } else {
-                        alert("Thêm thất bại");
-                    }
-                });
+                alert("Thao tác thất bại: " + data);
             }
+        });
+
             closeModal();
         }
 
