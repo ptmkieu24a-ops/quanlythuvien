@@ -1,13 +1,30 @@
 <?php
 include __DIR__ . '/../../config/db_config.php';
 
-$id = $_POST['id'];
+$id = intval($_POST['id'] ?? 0);
 
-$sql = "DELETE FROM muon_tra WHERE ID='$id'";
+if($id <= 0){
+    echo "invalid";
+    exit;
+}
 
-if($conn->query($sql)) {
+$sql = "DELETE FROM muon_tra WHERE ID = ?";
+
+$stmt = $conn->prepare($sql);
+
+if(!$stmt){
+    echo $conn->error;
+    exit;
+}
+
+$stmt->bind_param("i", $id);
+
+if($stmt->execute()){
     echo "success";
+}else{
+    echo $stmt->error;
 }
-else {
-    echo "error";
-}
+
+$stmt->close();
+$conn->close();
+?>

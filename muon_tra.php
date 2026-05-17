@@ -1,6 +1,17 @@
 <?php
 include("config/db_config.php");
 
+/* ===== TỰ ĐỘNG QUÁ HẠN ===== */
+
+$conn->query("
+    UPDATE muon_tra
+    SET TrangThai = 'Quá hạn'
+    WHERE TrangThai = 'Đang mượn'
+    AND HanTra < CURDATE()
+");
+
+/* ===== LẤY DANH SÁCH MƯỢN TRẢ ===== */
+
 $sql = "SELECT mt.*, dg.HoTen, s.TenSach
         FROM muon_tra mt
         JOIN doc_gia dg ON mt.MaDocGia = dg.ID
@@ -504,7 +515,7 @@ border:1px solid #ddd;
                 .then(data => {
 
                     if (data.trim() === "success") {
-
+                        closeModal();                
                         location.reload();
                     }
                     else {
@@ -540,7 +551,7 @@ border:1px solid #ddd;
                 .then(data => {
 
                     if (data.trim() === "success") {
-
+                        closeModal();
                         location.reload();
                     }
                     else {
@@ -550,7 +561,7 @@ border:1px solid #ddd;
                 });
             }
 
-            closeModal();
+            // closeModal();
         }
 
         /* ===== NÚT THÊM ===== */
@@ -583,49 +594,116 @@ border:1px solid #ddd;
 
         /* ===== ACTION BUTTON ===== */
 
-        document.querySelector("#borrowTable tbody")
-        .addEventListener("click", function(e) {
+document.querySelector("#borrowTable tbody")
+.addEventListener("click", function(e) {
 
-            const row = e.target.closest("tr");
+    const row = e.target.closest("tr");
 
-            /* ===== XOÁ ===== */
+    if (!row) return;
 
-            if (e.target.closest("modules/borrow/delete.php")) {
+    const id = row.dataset.id;
 
-                if (confirm("Xoá giao dịch này?")) {
+    /* ===== XOÁ ===== */
+
+    if (e.target.closest(".delete-btn")) {
+
+        if (confirm("Xoá giao dịch này?")) {
+
+            fetch("modules/borrow/delete.php", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+
+                body: "id=" + id
+
+            })
+
+            .then(res => res.text())
+
+            .then(data => {
+
+                console.log(data);
+
+                if (data.trim() === "success") {
 
                     row.remove();
 
                     updateStats();
+
+                } else {
+
+                    alert("Xoá thất bại");
+
                 }
-            }
 
-            /* ===== ĐÃ TRẢ ===== */
+            });
 
-            if (e.target.closest(".return-btn")) {
+        }
+    }
 
-                const status = row.querySelector(".status");
+    /* ===== TRẢ SÁCH ===== */
 
-                status.classList.remove(
-                    "borrowing",
-                    "overdue"
-                );
+    if (e.target.closest(".return-btn")) {
 
-                status.classList.add("returned");
+        if (confirm("Xác nhận trả sách?")) {
 
-                status.innerText = "Đã trả";
+            fetch("modules/borrow/return.php", {
 
-                updateStats();
-            }
+                method: "POST",
 
-            /* ===== SỬA ===== */
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
 
-            if (e.target.closest(".edit-btn")) {
+                body: "id=" + id
 
-                openModal(true, row);
-            }
+            })
 
-        });
+            .then(res => res.text())
+
+            .then(data => {
+
+                console.log(data);
+
+                if (data.trim() === "success") {
+
+                    const status = row.querySelector(".status");
+
+                    status.classList.remove(
+                        "borrowing",
+                        "overdue"
+                    );
+
+                    status.classList.add("returned");
+
+                    status.innerText = "Đã trả";
+
+                    updateStats();
+
+                } else {
+
+                    alert("Trả sách thất bại" + data);
+
+                }
+
+            });
+
+        }
+    }
+
+    /* ===== SỬA ===== */
+
+    if (e.target.closest(".edit-btn")) {
+
+        openModal(true, row);
+
+    }
+
+});
+
 
         /* ===== THỐNG KÊ ===== */
 

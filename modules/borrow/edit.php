@@ -1,30 +1,55 @@
 <?php
 include __DIR__ . '/../../config/db_config.php';
 
-$id = $_POST['id'];
+$id = intval($_POST['id'] ?? 0);
 
-$readerId = $_POST['readerId'];
-$bookId = $_POST['bookId'];
+$readerId = intval($_POST['readerId'] ?? 0);
+$bookId = intval($_POST['bookId'] ?? 0);
 
-$borrowDate = $_POST['borrowDate'];
-$returnDate = $_POST['returnDate'];
+$borrowDate = $_POST['borrowDate'] ?? '';
+$returnDate = $_POST['returnDate'] ?? '';
 
-$status = $_POST['status'];
+$status = trim($_POST['status'] ?? '');
+
+if($id <= 0 || $readerId <= 0 || $bookId <= 0){
+    echo "invalid";
+    exit;
+}
 
 $sql = "UPDATE muon_tra SET
 
-    MaDocGia='$readerId',
-    MaSach='$bookId',
-    NgayMuon='$borrowDate',
-    HanTra='$returnDate',
-    TrangThai='$status'
+    MaDocGia = ?,
+    MaSach = ?,
+    NgayMuon = ?,
+    HanTra = ?,
+    TrangThai = ?
 
-    WHERE ID='$id'
+    WHERE ID = ?
 ";
 
-if($conn->query($sql)) {
+$stmt = $conn->prepare($sql);
+
+if(!$stmt){
+    echo $conn->error;
+    exit;
+}
+
+$stmt->bind_param(
+    "iisssi",
+    $readerId,
+    $bookId,
+    $borrowDate,
+    $returnDate,
+    $status,
+    $id
+);
+
+if($stmt->execute()){
     echo "success";
+}else{
+    echo $stmt->error;
 }
-else {
-    echo "error";
-}
+
+$stmt->close();
+$conn->close();
+?>
