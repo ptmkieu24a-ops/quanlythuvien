@@ -405,7 +405,7 @@ $blockedReaders = $rowBlock['total'];
 
                 // XOÁ
                 if (e.target.closest(".delete-btn")) {
-                    if (confirm("Xoá độc giả này?")) {
+                    if (confirm("Bạn có chắc muốn khóa độc giả này không?")) {
 
                         fetch("modules/readers/delete.php", {
                                 method: "POST",
@@ -416,11 +416,19 @@ $blockedReaders = $rowBlock['total'];
                             })
                             .then(res => res.text())
                             .then(data => {
-                                if (data.trim() === "success") {
-                                    row.remove();
+                                const response = data.trim();
+                                if (response === "success") {
+                                    // Thay vì xóa dòng, cập nhật trạng thái trên giao diện
+                                    const statusCell = row.cells[5];
+                                    if (statusCell) {
+                                        statusCell.innerHTML = '<span class="status out">Tạm ngưng</span>';
+                                    }
                                     updateStats();
+                                } else if (response === "not_found") {
+                                    alert("Không tìm thấy độc giả hoặc độc giả đã ở trạng thái 'Tạm ngưng'.");
                                 } else {
-                                    alert("Xoá thất bại");
+                                    alert("Thao tác thất bại. Vui lòng xem console để biết chi tiết.");
+                                    console.error("Lỗi từ server:", response);
                                 }
                             });
                     }
