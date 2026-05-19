@@ -44,6 +44,10 @@ if (!$result) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Tom Select cho tính năng tìm kiếm trong dropdown -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
     <link rel="stylesheet" href="assets\css\style.css" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
@@ -206,6 +210,11 @@ border:1px solid #ddd;
         /* tên cột thao tác */
         text-align: center;
     }
+
+    /* ===== TOM SELECT ===== */
+    #borrowModal .ts-wrapper {
+        margin: 10px 0;
+    }
 </style>
 
 
@@ -219,17 +228,20 @@ border:1px solid #ddd;
         <h3 id="modalTitle">Thêm giao dịch</h3>
 
         <!-- tên độc giả -->
-        <select id="readerId"
-            style="width:100%; margin:10px 0; padding:8px;">
+        <select id="readerId" placeholder="-- Chọn hoặc tìm kiếm độc giả --" autocomplete="off">
 
             <option value="">-- Chọn độc giả --</option>
 
             <?php
             $docgia = $conn->query("SELECT * FROM doc_gia");
 
+            // Hiển thị thêm số điện thoại
+            // thêm chú thích nếu độc giả đang bị tạm ngưng để người dùng dễ nhận biết khi chọn
             while ($dg = $docgia->fetch_assoc()) {
-                echo "<option value='{$dg['ID']}'>
-                            {$dg['HoTen']}
+                $trangThaiDG = ($dg['TrangThai'] == 'Tạm ngưng') ? 'disabled' : '';
+                $chuThich = ($dg['TrangThai'] == 'Tạm ngưng') ? ' (Tạm ngưng)' : '';
+                echo "<option value='{$dg['ID']}' $trangThaiDG>
+                            {$dg['HoTen']} - {$dg['DienThoai']} $chuThich
                         </option>";
             }
             ?>
@@ -237,8 +249,7 @@ border:1px solid #ddd;
         </select>
 
         <!-- tên sách -->
-        <select id="bookId"
-            style="width:100%; margin:10px 0; padding:8px;">
+        <select id="bookId" placeholder="-- Chọn hoặc tìm kiếm sách --" autocomplete="off">
 
             <option value="">-- Chọn sách --</option>
 
@@ -246,8 +257,9 @@ border:1px solid #ddd;
             $sach = $conn->query("SELECT * FROM sach");
 
             while ($s = $sach->fetch_assoc()) {
-                echo "<option value='{$s['ID']}'>
-                            {$s['TenSach']}
+                $trangThaiS = ($s['ConLai'] <= 0) ? 'disabled' : '';
+                echo "<option value='{$s['ID']}' $trangThaiS>
+                            {$s['TenSach']} (Còn: {$s['ConLai']})
                         </option>";
             }
             ?>
@@ -419,6 +431,25 @@ border:1px solid #ddd;
 
         <script>
             let editingRow = null;
+            let luaChonDocGia = null;
+            let luaChonSach = null;
+
+            document.addEventListener("DOMContentLoaded", function() {
+                luaChonDocGia = new TomSelect("#readerId", {
+                    create: false,
+                    sortField: {
+                        field: "text",
+                        direction: "asc"
+                    }
+                });
+                luaChonSach = new TomSelect("#bookId", {
+                    create: false,
+                    sortField: {
+                        field: "text",
+                        direction: "asc"
+                    }
+                });
+            });
 
             /* ===== MỞ MODAL ===== */
 
@@ -431,11 +462,17 @@ border:1px solid #ddd;
 
                     editingRow = row;
 
-                    document.getElementById("readerId").value =
-                        row.dataset.readerId;
+                    if (luaChonDocGia) {
+                        luaChonDocGia.setValue(row.dataset.readerId);
+                    } else {
+                        document.getElementById("readerId").value = row.dataset.readerId;
+                    }
 
-                    document.getElementById("bookId").value =
-                        row.dataset.bookId;
+                    if (luaChonSach) {
+                        luaChonSach.setValue(row.dataset.bookId);
+                    } else {
+                        document.getElementById("bookId").value = row.dataset.bookId;
+                    }
 
                     // đổi dd/mm/yyyy -> yyyy-mm-dd cho hạn trả
                     const returnDate =
@@ -455,8 +492,17 @@ border:1px solid #ddd;
 
                 document.getElementById("borrowModal").style.display = "none";
 
-                document.getElementById("readerId").value = "";
-                document.getElementById("bookId").value = "";
+                if (luaChonDocGia) {
+                    luaChonDocGia.clear();
+                } else {
+                    document.getElementById("readerId").value = "";
+                }
+
+                if (luaChonSach) {
+                    luaChonSach.clear();
+                } else {
+                    document.getElementById("bookId").value = "";
+                }
                 document.getElementById("borrowDate").value = "";
                 document.getElementById("returnDate").value = "";
                 document.getElementById("borrowStatus").value = "Đang mượn";
@@ -546,12 +592,13 @@ border:1px solid #ddd;
                         .then(res => res.text())
 
                         .then(data => {
-
-                            if (data.trim() === "success") {
+                            const phanHoi = data.trim();
+                            if (phanHoi === "success") {
                                 closeModal();
                                 location.reload();
+                            } else if (phanHoi === "suspended") {
+                                alert("Thêm thất bại: Độc giả này đang bị khóa/tạm ngưng, không thể mượn sách.");
                             } else {
-
                                 alert("Thêm thất bại");
                             }
                         });
