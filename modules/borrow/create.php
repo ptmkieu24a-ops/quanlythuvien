@@ -1,1 +1,0 @@
-<!-- CHỨC NĂNG FILE: Tạo mới một phiếu mượn trong thư viện -->
