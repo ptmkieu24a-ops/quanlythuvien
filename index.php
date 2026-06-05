@@ -193,6 +193,9 @@ $result = $conn->query($sqlHoatDong);
 
     <div class="content-shell" id="ifotz">
 
+        <?php include("./includes/book_modal.php"); ?>
+        <?php include("./includes/reader_modal.php"); ?>
+        <?php include("./includes/borrow_modal.php"); ?>
         <?php include("./includes/sidebar.php"); ?>
 
         <!-- ===== CONTENT ===== -->
@@ -222,13 +225,13 @@ $result = $conn->query($sqlHoatDong);
 
             <!-- TOOLBAR -->
             <div class="book-toolbar">
-                <button class="btn-add">
+                <button class="btn-add" onclick="openModal()">
                     <i class="fa fa-plus"></i> Thêm sách mới
                 </button>
-                <button class="btn-add">
+                <button class="btn-add" onclick="openReaderModal()">
                     <i class="fa fa-user-plus"></i> Thêm độc giả
                 </button>
-                <button class="btn-add">
+                <button class="btn-add" onclick="openBorrowModal()">
                     <i class="fa fa-exchange"></i> Giao dịch mượn/trả
                 </button>
                 <button class="btn-add">
@@ -293,6 +296,9 @@ $result = $conn->query($sqlHoatDong);
         </div>
     </div>
 
+    <script src="assets\js\book-modal.js"></script>
+    <script src="assets\js\reader-modal.js"></script>
+    <script src="assets\js\borrow-modal.js"></script>
     <script src="assets\js\sidebar-toggle.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" id="irscdl"></script>
 </body>

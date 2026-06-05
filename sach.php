@@ -196,32 +196,7 @@ $result = $conn->query($sql);
 
 
 <!-- ===== MODAL ===== -->
-<div id="bookModal"
-    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
-    <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
-        <h3 id="modalTitle">Thêm sách</h3>
-        <input type="text" id="bookName" placeholder="Tên sách" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="text" id="bookAuthor" placeholder="Tác giả" style="width:100%; margin:10px 0; padding:8px;">
-        <select id="bookCategory" style="width:100%; margin:10px 0; padding:8px; color:#64748b;">
-            <option value="">-- Chọn thể loại --</option>
-            <?php
-            // Reset con trỏ của $tl 
-            mysqli_data_seek($tl, 0);
-            while ($row_tl = $tl->fetch_assoc()) {
-                // Dùng ID làm value để gửi lên server 
-                echo "<option value='{$row_tl['ID']}'>{$row_tl['TenTheLoai']}</option>";
-            }
-            ?>
-        </select>
-        <input type="text" id="bookPublisher" placeholder="Nhà xuất bản" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="number" id="bookYear" placeholder="Năm xuất bản" min="1900" max="2100" step="1" style="width:100%; margin:10px 0; padding:8px;">
-        <input type="number" id="bookQuantity" placeholder="Số lượng" style="width:100%; margin:10px 0; padding:8px;">
-        <div style="text-align:right; margin-top:10px;">
-            <button onclick="closeModal()">Huỷ</button>
-            <button onclick="saveBook()" style="background:#1a3a8a; color:#fff; border:none; padding:10px 15px; margin-left:10px; border-radius:8px; cursor:pointer;">Lưu</button>
-        </div>
-    </div>
-</div>
+<?php include("./includes/book_modal.php"); ?>
 
 <body id="ipo76" class="gjs-t-body layout-root">
     <?php include("./includes/header.php"); ?>
@@ -261,7 +236,7 @@ $result = $conn->query($sql);
                     ?>
                 </select>
 
-                <button class="btn-add">
+                <button class="btn-add" onclick="openModal()">
                     <i class="fa-solid fa-plus"></i> Thêm sách
                 </button>
             </div>
@@ -314,102 +289,6 @@ $result = $conn->query($sql);
 
 
     <script>
-        let editingRow = null;
-
-        /* ===== Modal ===== */
-        function openModal(edit = false, row = null) {
-            document.getElementById("bookModal").style.display = "flex";
-            document.getElementById("modalTitle").innerText = edit ? "Sửa sách" : "Thêm sách";
-
-            if (edit && row) {
-                editingRow = row;
-                document.getElementById("bookName").value = row.cells[0].innerText;
-                document.getElementById("bookAuthor").value = row.dataset.tacgia || '';
-                // Đối với select thể loại: so khớp theo tên thể loại trong cột 1
-                const selectedCategory = row.cells[1].innerText.trim();
-                const select = document.getElementById("bookCategory");
-                for (let opt of select.options) {
-                    if (opt.text.trim() === selectedCategory) {
-                        opt.selected = true;
-                        break;
-                    }
-                }
-                document.getElementById("bookPublisher").value = row.dataset.nhaxuatban || '';
-
-                // Xử lý năm xuất bản: nếu là '0000' (thiếu dữ liệu năm) hoặc '0' thì hiển thị ô trống, ngược lại hiển thị năm
-                const yearVal = row.dataset.namxb || '';
-                document.getElementById("bookYear").value = (yearVal === '0000' || yearVal === '0') ? '' : yearVal;
-                document.getElementById("bookQuantity").value = row.cells[2].innerText;
-            }
-        }
-
-        function closeModal() {
-            document.getElementById("bookModal").style.display = "none";
-
-            document.getElementById("bookName").value = "";
-            document.getElementById("bookAuthor").value = "";
-            document.getElementById("bookCategory").value = "";
-            document.getElementById("bookPublisher").value = "";
-            document.getElementById("bookYear").value = "";
-            document.getElementById("bookQuantity").value = "";
-
-            editingRow = null;
-        }
-
-        function saveBook() {
-            const name = document.getElementById("bookName").value.trim();
-            const author = document.getElementById("bookAuthor").value.trim();
-            const categoryId = document.getElementById("bookCategory").value;
-            const publisher = document.getElementById("bookPublisher").value.trim();
-            const year = document.getElementById("bookYear").value.trim();
-            const quantity = parseInt(document.getElementById("bookQuantity").value);
-
-            if (!name || !categoryId || isNaN(quantity) || quantity < 1) {
-                alert("Vui lòng nhập đầy đủ các trường bắt buộc (tên, thể loại, số lượng >= 1)");
-                return;
-            }
-
-            if (editingRow) {
-                const id = editingRow.dataset.id;
-
-                fetch("modules/books/edit.php", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded"
-                        },
-                        body: `id=${editingRow.dataset.id}&name=${encodeURIComponent(name)}&author=${encodeURIComponent(author)}&category=${categoryId}&publisher=${encodeURIComponent(publisher)}&year=${encodeURIComponent(year)}&quantity=${quantity}`
-                    })
-                    .then(res => res.text())
-                    .then(data => {
-                        if (data.trim() === "success") {
-                            location.reload();
-                        } else {
-                            alert("Cập nhật thất bại" + data);
-                        }
-                    });
-
-            } else {
-                fetch("modules/books/add.php", { // lưu ý tên file
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded"
-                        },
-                        // Dữ liệu gửi đi
-                        body: `name=${encodeURIComponent(name)}&author=${encodeURIComponent(author)}&category=${categoryId}&publisher=${encodeURIComponent(publisher)}&year=${encodeURIComponent(year)}&quantity=${quantity}`
-                    })
-                    .then(res => res.text())
-                    .then(data => {
-                        if (data.trim() === "success") {
-                            location.reload();
-                        } else {
-                            alert("Thêm thất bại");
-                        }
-                    });
-            }
-
-            closeModal();
-        }
-
         /* ===== Xoá & Sửa (Event Delegation) ===== */
         document.querySelector("#bookTable tbody").addEventListener("click", function(e) {
             const row = e.target.closest("tr");
@@ -443,11 +322,6 @@ $result = $conn->query($sql);
             if (e.target.closest(".edit-btn")) {
                 openModal(true, row);
             }
-        });
-
-        /* ===== Thêm sách ===== */
-        document.querySelector(".btn-add").addEventListener("click", function() {
-            openModal();
         });
 
         /* ===== Tìm kiếm ===== */
@@ -492,6 +366,7 @@ $result = $conn->query($sql);
         updateStats();
     </script>
 
+    <script src="assets\js\book-modal.js"></script>
     <script src="assets\js\sidebar-toggle.js"></script>
     <script src="assets\js\menu-active.js"></script>
 </body>
