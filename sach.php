@@ -27,6 +27,8 @@ $result = $conn->query($sql);
 
     <title>Trang chủ - Quản lý Thư viện</title>
     <link rel="icon" type="images/png" href="assets/images/LOGO.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 
@@ -260,7 +262,7 @@ $result = $conn->query($sql);
                 </select>
 
                 <button class="btn-add">
-                    <i class="fa fa-plus"></i> Thêm sách
+                    <i class="fa-solid fa-plus"></i> Thêm sách
                 </button>
             </div>
 
@@ -276,6 +278,7 @@ $result = $conn->query($sql);
                             <th style="text-align:right">Thao tác</th>
                         </tr>
                     </thead>
+                    <tbody>
                     <?php while ($row = $result->fetch_assoc()) { ?>
                         <tr data-id="<?php echo $row['ID']; ?>"
                             data-tacgia="<?php echo htmlspecialchars($row['TacGia'] ?? ''); ?>"
@@ -295,11 +298,12 @@ $result = $conn->query($sql);
                             </td>
 
                             <td class="action-cell">
-                                <button class="action-btn edit-btn"><i class="fa fa-edit"></i></button>
-                                <button class="action-btn delete-btn"><i class="fa fa-trash"></i></button>
+                                <button class="action-btn edit-btn"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete-btn"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                     <?php } ?>
+                    </tbody>
                 </table>
             </div>
             <?php include("./includes/footer.php"); ?>
@@ -407,7 +411,7 @@ $result = $conn->query($sql);
         document.querySelector("#bookTable tbody").addEventListener("click", function(e) {
             const row = e.target.closest("tr");
             const id = row.dataset.id;
-
+            
             // XOÁ
             if (e.target.closest(".delete-btn")) {
 
@@ -425,7 +429,7 @@ $result = $conn->query($sql);
                                 row.remove();
                                 updateStats();
                             } else {
-                                alert("Xoá thất bại");
+                                alert("Xoá thất bại: ");
                             }
                         });
                 }
