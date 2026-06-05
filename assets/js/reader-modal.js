@@ -1,4 +1,5 @@
 function openReaderModal() {
+    // === MODAL ĐỘC GIẢ ===
     document.getElementById("readerModal").style.display = "flex";
 }
 

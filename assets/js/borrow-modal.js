@@ -1,4 +1,5 @@
 function openBorrowModal() {
+    // === MODAL MƯỢN TRẢ ===
     document.getElementById("borrowModal").style.display = "flex";
 
     // Đặt ngày mượn mặc định là thời gian hiện tại

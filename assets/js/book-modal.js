@@ -1,6 +1,6 @@
 let editingRow = null;
 
-/* ===== Modal ===== */
+/* ===== Modal thêm và sửa sách ===== */
 function openModal(edit = false, row = null) {
     document.getElementById("bookModal").style.display = "flex";
     document.getElementById("modalTitle").innerText = edit ? "Sửa sách" : "Thêm sách";
