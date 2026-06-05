@@ -9,8 +9,14 @@ $email = trim($_POST['email'] ?? '');
 $address = trim($_POST['address'] ?? '');
 $status = trim($_POST['status'] ?? '');
 
-if ($id <= 0 || $name === '') {
+if ($id <= 0 || $name === '' || $phone === '') {
     echo "invalid";
+    exit;
+}
+
+// Kiểm tra định dạng số điện thoại (10 chữ số)
+if (!preg_match('/^[0-9]{10}$/', $phone)) {
+    echo "invalid_phone";
     exit;
 }
 
@@ -48,4 +54,3 @@ if ($stmt->execute()) {
 
 $stmt->close();
 $conn->close();
-?>

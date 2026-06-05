@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th3 16, 2026 lúc 04:11 PM
+-- Thời gian đã tạo: Th6 05, 2026 lúc 06:12 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -30,7 +30,7 @@ SET time_zone = "+00:00";
 CREATE TABLE `doc_gia` (
   `ID` int(11) NOT NULL COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)',
   `HoTen` varchar(100) NOT NULL COMMENT 'Họ tên độc giả',
-  `DienThoai` varchar(15) DEFAULT NULL COMMENT 'Số điện thoại',
+  `DienThoai` varchar(10) NOT NULL COMMENT 'Số điện thoại',
   `Email` varchar(100) DEFAULT NULL COMMENT 'Địa chỉ email',
   `DiaChi` varchar(255) DEFAULT NULL COMMENT 'Địa chỉ liên hệ (không bắt buộc)',
   `NgayDangKy` date DEFAULT NULL COMMENT 'Ngày đăng ký thành viên',
@@ -46,12 +46,12 @@ INSERT INTO `doc_gia` (`ID`, `HoTen`, `DienThoai`, `Email`, `DiaChi`, `NgayDangK
 (2, 'Trần Thị Bích', '0987654321', 'tranthib@gmail.com', '123 Lê Lợi, Quận 1, TP.HCM', '2025-01-15', 'Hoạt động'),
 (3, 'Lê Văn Cường', '0912345678', 'levanc@gmail.com', '45 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng', '2025-02-01', 'Hoạt động'),
 (4, 'Phạm Thị Dung', '0908765432', 'phamthid@gmail.com', '78 Trần Phú, Vinh, Nghệ An', '2025-02-10', 'Tạm ngưng'),
-(5, 'Hoàng Văn Em', '0934567890', 'hoangvane@gmail.com', '56 Lê Lợi, Huế', '2025-03-01', 'Hoạt động'),
-(6, 'Đỗ Thị Phương', '0945678901', 'dothif@gmail.com', '23 Nguyễn Trãi, Thanh Xuân, Hà Nội', '2025-03-12', 'Hoạt động'),
+(6, 'Đỗ Thị Phượng', '0945678901', 'dothif@gmail.com', '23 Nguyễn Trãi, Thanh Xuân, Hà Nội', '2025-03-12', 'Hoạt động'),
 (7, 'Bùi Quang Hải', '0956789012', 'buiquangg@gmail.com', '89 Hùng Vương, Nha Trang', '2025-03-20', 'Hoạt động'),
 (8, 'Vũ Thị Hoa', '0967890123', 'vuthih@gmail.com', '12 Lý Tự Trọng, Cần Thơ', '2025-04-01', 'Hoạt động'),
 (9, 'Ngô Văn Ích', '0978901234', 'ngovani@gmail.com', '67 Nguyễn Huệ, Quảng Ngãi', '2025-04-05', 'Tạm ngưng'),
-(10, 'Đinh Thị Khánh', '0989012345', 'dinhthik@gmail.com', '34 Trần Hưng Đạo, Bình Dương', '2025-04-10', 'Hoạt động');
+(10, 'Đinh Thị Khánh', '0989012345', 'dinhthik@gmail.com', '34 Trần Hưng Đạo, Bình Dương', '2025-04-10', 'Hoạt động'),
+(12, 'Đặng Tử Kỳ', '0337581446', 'tukyd@gmail.com', 'Quận 2, TP.HCM', '2026-05-17', 'Tạm ngưng');
 
 -- --------------------------------------------------------
 
@@ -76,16 +76,18 @@ CREATE TABLE `muon_tra` (
 --
 
 INSERT INTO `muon_tra` (`ID`, `MaDocGia`, `MaSach`, `NgayMuon`, `HanTra`, `NgayTra`, `TienPhat`, `GhiChu`, `TrangThai`) VALUES
-(1, 1, 1, '2026-03-10 09:30:00', '2026-03-24', NULL, 0.00, 'Mượn sách Lập trình C', 'Đang mượn'),
-(2, 2, 3, '2026-03-12 14:00:00', '2026-03-26', NULL, 0.00, 'Mượn Clean Code', 'Đang mượn'),
-(3, 3, 2, '2026-03-05 08:15:00', '2026-03-19', '2026-03-18 10:00:00', 0.00, 'Đã trả sách 1984', 'Đã trả'),
-(4, 4, 5, '2026-03-08 11:20:00', '2026-03-22', NULL, 0.00, 'Mượn Lịch sử Việt Nam', 'Đang mượn'),
-(5, 5, 7, '2026-02-28 13:45:00', '2026-03-14', '2026-03-13 09:30:00', 0.00, 'Trả giáo trình đúng hạn', 'Đã trả'),
+(1, 1, 1, '2026-03-10 09:30:00', '2026-03-24', NULL, 0.00, 'Mượn sách Lập trình C', 'Quá hạn'),
+(2, 2, 3, '2026-03-12 14:00:00', '2026-03-26', NULL, 0.00, 'Mượn Clean Code', 'Quá hạn'),
+(4, 4, 5, '2026-03-08 11:20:00', '2026-03-22', '2026-05-17 22:31:35', 280000.00, 'Trả trễ 56 ngày', 'Đã trả'),
 (6, 6, 4, '2026-03-01 10:00:00', '2026-03-15', '2026-03-16 08:00:00', 5000.00, 'Trả trễ 1 ngày', 'Đã trả'),
-(7, 7, 6, '2026-03-09 16:30:00', '2026-03-23', NULL, 0.00, 'Mượn Đắc nhân tâm', 'Đang mượn'),
-(8, 8, 8, '2026-02-20 09:00:00', '2026-03-06', NULL, 15000.00, 'Quá hạn 10 ngày', 'Quá hạn'),
-(9, 9, 9, '2026-03-14 08:45:00', '2026-03-28', NULL, 0.00, 'Mượn Harry Potter', 'Đang mượn'),
-(10, 10, 10, '2026-03-07 15:10:00', '2026-03-21', '2026-03-20 11:00:00', 0.00, 'Trả đúng hạn', 'Đã trả');
+(7, 7, 6, '2026-03-09 16:30:00', '2026-03-23', NULL, 0.00, 'Mượn Đắc nhân tâm', 'Quá hạn'),
+(8, 8, 8, '2026-05-15 10:32:00', '2026-05-30', NULL, 15000.00, 'Quá hạn 10 ngày', 'Quá hạn'),
+(9, 9, 9, '2026-03-14 08:45:00', '2026-03-28', NULL, 0.00, 'Mượn Harry Potter', 'Quá hạn'),
+(10, 10, 10, '2026-03-07 15:10:00', '2026-03-21', '2026-03-20 11:00:00', 0.00, 'Trả đúng hạn', 'Đã trả'),
+(11, 1, 1, '2026-03-31 10:00:00', '2026-04-14', '2026-05-17 21:22:55', 165000.00, 'Trả trễ 33 ngày', 'Đã trả'),
+(12, 2, 4, '2026-03-31 09:55:00', '2026-04-14', '2026-05-17 21:26:42', 165000.00, 'Trả trễ 33 ngày', 'Đã trả'),
+(15, 6, 8, '2026-05-19 20:35:00', '2026-05-31', NULL, 0.00, NULL, 'Quá hạn'),
+(16, 7, 8, '2026-05-19 21:04:00', '2026-05-21', NULL, 0.00, NULL, 'Quá hạn');
 
 -- --------------------------------------------------------
 
@@ -140,16 +142,17 @@ CREATE TABLE `sach` (
 --
 
 INSERT INTO `sach` (`ID`, `TenSach`, `TacGia`, `MaTheLoai`, `NhaXuatBan`, `NamXB`, `TongSo`, `ConLai`) VALUES
-(1, 'Lập trình C cơ bản', 'Nguyễn Văn A', 1, 'NXB Giáo dục', '2020', 15, 10),
-(2, '1984', 'George Orwell', 3, 'NXB Văn học', '2019', 8, 2),
+(1, 'Lập trình C cơ bản', 'Nguyễn Văn A', 1, 'NXB Giáo dục', '2020', 15, 9),
 (3, 'Clean Code', 'Robert C. Martin', 1, 'Prentice Hall', '2018', 5, 0),
 (4, 'Thiết kế UI/UX hiện đại', 'Trần Minh', 1, 'O\'Reilly', '2021', 7, 4),
-(5, 'Lịch sử Việt Nam', 'Phan Huy Lê', 5, 'NXB Đại học Sư phạm', '2017', 10, 6),
+(5, 'Lịch sử Việt Nam', 'Phan Huy Lê', 5, 'NXB Đại học Sư phạm', '2017', 10, 7),
 (6, 'Đắc nhân tâm', 'Dale Carnegie', 8, 'Simon & Schuster', '2016', 12, 8),
 (7, 'Giáo trình Toán cao cấp', 'Lê Văn B', 9, 'NXB Đại học Quốc gia', '2022', 20, 15),
-(8, 'Tâm lý học tội phạm', 'Stanton Samenow', 8, 'NXB Trẻ', '2015', 4, 1),
+(8, 'Tâm lý học tội phạm', 'Stanton Samenow', 8, 'NXB Trẻ', '2015', 4, 0),
 (9, 'Harry Potter và Hòn đá phù thủy', 'J.K. Rowling', 10, 'Bloomsbury', '2000', 6, 3),
-(10, 'Kinh tế học vĩ mô', 'N.Gregory Mankiw', 4, 'Cengage Learning', '2020', 9, 5);
+(10, 'Kinh tế học vĩ mô', 'N.Gregory Mankiw', 4, 'Cengage Learning', '2020', 9, 5),
+(14, 'Lập trình PHP', '', 1, '', '0000', 2, 2),
+(15, 'Công nghệ thực phẩm', 'Thầy Phú', 9, '', '0000', 22, 22);
 
 -- --------------------------------------------------------
 
@@ -226,13 +229,13 @@ ALTER TABLE `the_loai`
 -- AUTO_INCREMENT cho bảng `doc_gia`
 --
 ALTER TABLE `doc_gia`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)', AUTO_INCREMENT=11;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)', AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT cho bảng `muon_tra`
 --
 ALTER TABLE `muon_tra`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã giao dịch', AUTO_INCREMENT=11;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã giao dịch', AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT cho bảng `quan_tri_vien`
@@ -244,7 +247,7 @@ ALTER TABLE `quan_tri_vien`
 -- AUTO_INCREMENT cho bảng `sach`
 --
 ALTER TABLE `sach`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã sách', AUTO_INCREMENT=11;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã sách', AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT cho bảng `the_loai`

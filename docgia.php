@@ -388,6 +388,10 @@ $blockedReaders = $rowBlock['total'];
 
                     if (data.trim() === "success") {
                         location.reload();
+                    } else if (data.trim() === "exists") {
+                        alert("Độc giả này đã tồn tại!");
+                    } else if (data.trim() === "invalid_phone") {
+                        alert("Số điện thoại không hợp lệ (phải là 10 chữ số)!");
                     } else {
                         alert("Thao tác thất bại: " + data);
                     }
