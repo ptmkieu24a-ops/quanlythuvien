@@ -279,30 +279,30 @@ $result = $conn->query($sql);
                         </tr>
                     </thead>
                     <tbody>
-                    <?php while ($row = $result->fetch_assoc()) { ?>
-                        <tr data-id="<?php echo $row['ID']; ?>"
-                            data-tacgia="<?php echo htmlspecialchars($row['TacGia'] ?? ''); ?>"
-                            data-nhaxuatban="<?php echo htmlspecialchars($row['NhaXuatBan'] ?? ''); ?>"
-                            data-namxb="<?php echo $row['NamXB'] ?? ''; ?>">
-                            <!-- tạm ẩn, có thể truy vấn nhanh những thông tin trên bằng js dataset -->
+                        <?php while ($row = $result->fetch_assoc()) { ?>
+                            <tr data-id="<?php echo $row['ID']; ?>"
+                                data-tacgia="<?php echo htmlspecialchars($row['TacGia'] ?? ''); ?>"
+                                data-nhaxuatban="<?php echo htmlspecialchars($row['NhaXuatBan'] ?? ''); ?>"
+                                data-namxb="<?php echo $row['NamXB'] ?? ''; ?>">
+                                <!-- tạm ẩn, có thể truy vấn nhanh những thông tin trên bằng js dataset -->
 
 
-                            <td><?php echo htmlspecialchars($row['TenSach']); ?></td>
-                            <td><?php echo htmlspecialchars($row['TenTheLoai'] ?? 'Không có'); ?></td>
-                            <td><?php echo $row['ConLai']; ?></td>
+                                <td><?php echo htmlspecialchars($row['TenSach']); ?></td>
+                                <td><?php echo htmlspecialchars($row['TenTheLoai'] ?? 'Không có'); ?></td>
+                                <td><?php echo $row['ConLai']; ?></td>
 
-                            <td>
-                                <span class="status <?php echo $row['ConLai'] > 0 ? 'available' : 'out'; ?>">
-                                    <?php echo $row['ConLai'] > 0 ? 'Còn sách' : 'Đã hết'; ?>
-                                </span>
-                            </td>
+                                <td>
+                                    <span class="status <?php echo $row['ConLai'] > 0 ? 'available' : 'out'; ?>">
+                                        <?php echo $row['ConLai'] > 0 ? 'Còn sách' : 'Đã hết'; ?>
+                                    </span>
+                                </td>
 
-                            <td class="action-cell">
-                                <button class="action-btn edit-btn"><i class="fa-solid fa-pen"></i></button>
-                                <button class="action-btn delete-btn"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
-                    <?php } ?>
+                                <td class="action-cell">
+                                    <button class="action-btn edit-btn"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action-btn delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        <?php } ?>
                     </tbody>
                 </table>
             </div>
@@ -326,16 +326,19 @@ $result = $conn->query($sql);
                 document.getElementById("bookName").value = row.cells[0].innerText;
                 document.getElementById("bookAuthor").value = row.dataset.tacgia || '';
                 // Đối với select thể loại: so khớp theo tên thể loại trong cột 1
-                const selectedCategory = row.cells[1].innerText;
+                const selectedCategory = row.cells[1].innerText.trim();
                 const select = document.getElementById("bookCategory");
                 for (let opt of select.options) {
-                    if (opt.text === selectedCategory) {
+                    if (opt.text.trim() === selectedCategory) {
                         opt.selected = true;
                         break;
                     }
                 }
                 document.getElementById("bookPublisher").value = row.dataset.nhaxuatban || '';
-                document.getElementById("bookYear").value = row.dataset.namxb || '';
+
+                // Xử lý năm xuất bản: nếu là '0000' (thiếu dữ liệu năm) hoặc '0' thì hiển thị ô trống, ngược lại hiển thị năm
+                const yearVal = row.dataset.namxb || '';
+                document.getElementById("bookYear").value = (yearVal === '0000' || yearVal === '0') ? '' : yearVal;
                 document.getElementById("bookQuantity").value = row.cells[2].innerText;
             }
         }
@@ -381,7 +384,7 @@ $result = $conn->query($sql);
                         if (data.trim() === "success") {
                             location.reload();
                         } else {
-                            alert("Cập nhật thất bại");
+                            alert("Cập nhật thất bại" + data);
                         }
                     });
 
@@ -399,7 +402,7 @@ $result = $conn->query($sql);
                         if (data.trim() === "success") {
                             location.reload();
                         } else {
-                            alert("Thêm thất bại: " + data);
+                            alert("Thêm thất bại");
                         }
                     });
             }
@@ -410,8 +413,9 @@ $result = $conn->query($sql);
         /* ===== Xoá & Sửa (Event Delegation) ===== */
         document.querySelector("#bookTable tbody").addEventListener("click", function(e) {
             const row = e.target.closest("tr");
+            if (!row) return;
             const id = row.dataset.id;
-            
+
             // XOÁ
             if (e.target.closest(".delete-btn")) {
 
@@ -425,11 +429,11 @@ $result = $conn->query($sql);
                         })
                         .then(res => res.text())
                         .then(data => {
-                            if (data === "success") {
+                            if (data.trim() === "success") {
                                 row.remove();
                                 updateStats();
                             } else {
-                                alert("Xoá thất bại: ");
+                                alert("Xoá thất bại");
                             }
                         });
                 }
