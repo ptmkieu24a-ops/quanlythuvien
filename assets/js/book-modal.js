@@ -40,7 +40,7 @@ function closeModal() {
     editingRow = null;
 }
 
-function saveBook() {
+function saveBook(confirmAdd = 0) {
     const name = document.getElementById("bookName").value.trim();
     const author = document.getElementById("bookAuthor").value.trim();
     const categoryId = document.getElementById("bookCategory").value;
@@ -59,6 +59,9 @@ function saveBook() {
 
     if (isEdit) {
         bodyData = `id=${editingRow.dataset.id}&` + bodyData;
+    } else {
+        // Nếu là thao tác thêm mới, gửi kèm cờ confirm_add (mặc định là 0, nếu đồng ý cộng dồn sẽ là 1)
+        bodyData += `&confirm_add=${confirmAdd}`;
     }
 
     fetch(url, {
@@ -68,7 +71,13 @@ function saveBook() {
     })
         .then(res => res.text())
         .then(data => {
-            if (data.trim() === "success") {
+            if (data.trim() === "exists") {
+                // Server báo sách bị trùng, hiển thị hộp thoại hỏi người dùng
+                if (confirm("Sách đã tồn tại. Bạn có muốn cộng thêm số lượng không?")) {
+                    // Nếu chọn "Có", gọi lại hàm saveBook với tham số confirmAdd = 1 để gửi xác nhận lên server
+                    saveBook(1); // Gọi lại hàm với cờ xác nhận
+                }
+            } else if (data.trim() === "success") {
                 // Sử dụng toán tử ba ngôi để kiểm tra biến isEdit, nếu true thì báo "Cập nhật...", ngược lại báo "Thêm..."
                 alert(isEdit ? "Cập nhật sách thành công!" : "Thêm sách thành công!");
                 location.reload();
