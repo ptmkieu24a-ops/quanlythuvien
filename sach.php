@@ -1,4 +1,6 @@
 <?php
+// Kiểm tra đăng nhập trước tiên
+include __DIR__ . '/includes/auth_check.php';
 include __DIR__ . '/config/db_config.php';
 $tl = $conn->query("SELECT * FROM the_loai");
 $sql = "SELECT sach.*, the_loai.TenTheLoai 

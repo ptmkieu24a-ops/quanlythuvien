@@ -14,23 +14,7 @@ Cấu trúc file:
     + stats: Thống kê & Báo cáo
 
 ---
-## Danh sách Tài khoản Quản trị viên (Admin)
-> **Ngày khởi tạo:** 2026-06-19  
->  **Lưu ý bảo mật:** Đổi mật khẩu ngay sau khi đăng nhập lần đầu!
-| STT | Tên đăng nhập | Họ và Tên        | Mật khẩu (gốc)           |
-|-----|---------------|------------------|--------------------------|
-| 1   | admin1        | Huỳnh Bích Trâm  | trambichchua2026         |
-| 2   | admin2        | Trần Thị Hoa     | hoamualanno2026          |
-| 3   | admin3        | Lê Văn Lý        | lyvankhoemanh2026        |
-| 4   | admin4        | Phạm Thị Hằng    | hangthangcong2026        |
-| 5   | admin5        | Hoàng Văn Nam    | namhoangluat2026         |
-| 6   | admin6        | Đỗ Thị Thảo      | thaodotuyetdep2026       |
-| 7   | admin7        | Bùi Quang Huy    | huybuisangsuot2026       |
-| 8   | admin8        | Vũ Thị Lan       | lanvudiuem2026           |
-| 9   | admin9        | Ngô Văn Phúc     | phucngothinhvuong2026    |
-| 10  | admin10       | Đinh Thị Thu     | thudinhduyen2026         |
-> Mật khẩu được lưu dưới dạng **bcrypt hash** trong cơ sở dữ liệu (bảng `quan_tri_vien`).
----
+-- Mật khẩu đăng nhập : 123456
 -- ======================================================
 -- MỘT SỐ TRUY VẤN MẪU (thống kê, báo cáo)
 

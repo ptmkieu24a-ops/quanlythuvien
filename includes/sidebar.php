@@ -26,7 +26,7 @@
                     class="menu-icon" id="id7ckf" />
                 <span class="menu-text" id="iwy1do">Báo cáo</span>
             </a>
-            <a href="index.php" class="menu-item" id="ihpcqx">
+            <a href="modules/logout.php" class="menu-item" id="ihpcqx" onclick="return confirm('Bạn có chắc muốn đăng xuất không?')">
                 <img alt="Login" src="https://api.iconify.design/lucide-log-out.svg?color=%23334155" class="menu-icon"
                     id="ih06v4" />
                 <span class="menu-text" id="iws6yn">Đăng xuất</span>

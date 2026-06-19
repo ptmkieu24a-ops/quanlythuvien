@@ -1,4 +1,6 @@
 <?php
+// Kiểm tra đăng nhập trước tiên
+include("includes/auth_check.php");
 include("config/db_config.php");
 
 // lấy danh sách độc giả

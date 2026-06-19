@@ -20,7 +20,9 @@
                 <img alt="Admin avatar"
                     src="https://app.grapesjs.com/api/assets/random-image?query=%22person%20avatar%22&amp;w=64&amp;h=64"
                     class="avatar" id="i6pdk" />
-                <span class="admin-name" id="ix55j">Admin Nguyễn</span>
+                <span class="admin-name" id="ix55j">
+                    <?php echo htmlspecialchars($_SESSION['ten_quan_tri'] ?? 'Quản trị viên'); ?>
+                </span>
             </div>
         </div>
     </div>
