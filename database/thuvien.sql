@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th6 05, 2026 lúc 06:12 PM
+-- Thời gian đã tạo: Th6 19, 2026 lúc 01:15 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -51,7 +51,8 @@ INSERT INTO `doc_gia` (`ID`, `HoTen`, `DienThoai`, `Email`, `DiaChi`, `NgayDangK
 (8, 'Vũ Thị Hoa', '0967890123', 'vuthih@gmail.com', '12 Lý Tự Trọng, Cần Thơ', '2025-04-01', 'Hoạt động'),
 (9, 'Ngô Văn Ích', '0978901234', 'ngovani@gmail.com', '67 Nguyễn Huệ, Quảng Ngãi', '2025-04-05', 'Tạm ngưng'),
 (10, 'Đinh Thị Khánh', '0989012345', 'dinhthik@gmail.com', '34 Trần Hưng Đạo, Bình Dương', '2025-04-10', 'Hoạt động'),
-(12, 'Đặng Tử Kỳ', '0337581446', 'tukyd@gmail.com', 'Quận 2, TP.HCM', '2026-05-17', 'Tạm ngưng');
+(12, 'Đặng Tử Kỳ', '0337581446', 'tukyd@gmail.com', 'Quận 2, TP.HCM', '2026-05-17', 'Tạm ngưng'),
+(14, 'h', '0123456789', '', '', '2026-06-05', 'Hoạt động');
 
 -- --------------------------------------------------------
 
@@ -108,16 +109,16 @@ CREATE TABLE `quan_tri_vien` (
 --
 
 INSERT INTO `quan_tri_vien` (`ID`, `TenDangNhap`, `MatKhau`, `HoTen`, `NgayTao`) VALUES
-(1, 'admin01', 'hashed_123', 'Nguyễn Văn Admin', '2026-03-16 22:09:30'),
-(2, 'admin02', 'hashed_123', 'Trần Thị Quản', '2026-03-16 22:09:30'),
-(3, 'admin03', 'hashed_123', 'Lê Văn Lý', '2026-03-16 22:09:30'),
-(4, 'admin04', 'hashed_123', 'Phạm Thị Hằng', '2026-03-16 22:09:30'),
-(5, 'admin05', 'hashed_123', 'Hoàng Văn Nam', '2026-03-16 22:09:30'),
-(6, 'admin06', 'hashed_123', 'Đỗ Thị Thảo', '2026-03-16 22:09:30'),
-(7, 'admin07', 'hashed_123', 'Bùi Quang Huy', '2026-03-16 22:09:30'),
-(8, 'admin08', 'hashed_123', 'Vũ Thị Lan', '2026-03-16 22:09:30'),
-(9, 'admin09', 'hashed_123', 'Ngô Văn Phúc', '2026-03-16 22:09:30'),
-(10, 'admin10', 'hashed_123', 'Đinh Thị Thu', '2026-03-16 22:09:30');
+(11, 'admin1', '$2y$10$2y.Uyv6xHhOTXbhsbRuEQ.ZPw5zuMquhuD773wJ5QVNTn7vF/uUXC', 'Huỳnh Bích Trâm', '2026-06-19 13:12:49'),
+(12, 'admin2', '$2y$10$5zIN22lY9b6l9U0kLdxDy.uIWV3Ly693o5qycV2DInFM2zOL7sy6K', 'Trần Thị Hoa', '2026-06-19 13:12:49'),
+(13, 'admin3', '$2y$10$mdHSJhAN1eTAg8gt6fyKjufUBeMKIBwGgipgIc7MjsCSaCtUZDIqK', 'Lê Văn Lý', '2026-06-19 13:12:49'),
+(14, 'admin4', '$2y$10$0QS7mEWNayetraIFFh8WSuU343DlRU3dRz6Syybr0tvWxfGg/PwjO', 'Phạm Thị Hằng', '2026-06-19 13:12:49'),
+(15, 'admin5', '$2y$10$pSlM8gpmZ0RRG2DbgRem3ORH/4KglRZSxtZRJAvF67P6EiFVVAYF.', 'Hoàng Văn Nam', '2026-06-19 13:12:49'),
+(16, 'admin6', '$2y$10$/H0POy2tzCn5.QqHmstWp.KC1v2WqWWTqyBxMDApcLvjQfWgi.PJq', 'Đỗ Thị Thảo', '2026-06-19 13:12:49'),
+(17, 'admin7', '$2y$10$D93zrIGvLOWZitlRByzMb.8OcRi8.rTFIEHzJRK8JWwuXiirqV3Va', 'Bùi Quang Huy', '2026-06-19 13:12:49'),
+(18, 'admin8', '$2y$10$wpuSJFC18wK/5MuUJOVaBOF9d78bxqejLKJcbz.Ox0XrtwdV6RCz.', 'Vũ Thị Lan', '2026-06-19 13:12:49'),
+(19, 'admin9', '$2y$10$DuG7.gcgI57lm18O3992zuBQuydJcf80G9/IBf8d/2XhkOnrXsVd.', 'Ngô Văn Phúc', '2026-06-19 13:12:49'),
+(20, 'admin10', '$2y$10$k0w2.6DTAs9yomkZlLjqke8bDTlQPhzkW/AdmPBnxEgfC0rWHizPC', 'Đinh Thị Thu', '2026-06-19 13:12:49');
 
 -- --------------------------------------------------------
 
@@ -229,7 +230,7 @@ ALTER TABLE `the_loai`
 -- AUTO_INCREMENT cho bảng `doc_gia`
 --
 ALTER TABLE `doc_gia`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)', AUTO_INCREMENT=13;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã độc giả (tự động tăng, dùng làm mã chính)', AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT cho bảng `muon_tra`
@@ -241,7 +242,7 @@ ALTER TABLE `muon_tra`
 -- AUTO_INCREMENT cho bảng `quan_tri_vien`
 --
 ALTER TABLE `quan_tri_vien`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã quản trị viên (tự động tăng)', AUTO_INCREMENT=11;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Mã quản trị viên (tự động tăng)', AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT cho bảng `sach`
