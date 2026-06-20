@@ -1,5 +1,4 @@
- <?php
-    //CHỨC NĂNG FILE: Cấu hình kết nối đến cơ sở dữ liệu MySQL
+<?php
     $host = 'localhost';
     $user = 'root';
     $password = '';
@@ -13,3 +12,4 @@
         die("Kết nối thất bại: " . mysqli_connect_error());
     }
     ?>
+    <!-- CHỨC NĂNG FILE: Cấu hình kết nối đến cơ sở dữ liệu MySQL -->

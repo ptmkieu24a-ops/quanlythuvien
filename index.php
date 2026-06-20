@@ -1,10 +1,5 @@
-<!-- CHỨC NĂNG FILE: Frontend - Trang chủ của ứng dụng quản lý thư viện -->
-
 <?php
-// Bước 1: Kiểm tra đăng nhập trước tiên (phải đặt đầu tiên, trước khi có output)
 include("includes/auth_check.php");
-
-// Bước 2: Kết nối cơ sở dữ liệu
 include("config/db_config.php");
 
 // tổng sách
