@@ -14,6 +14,7 @@ Cấu trúc file:
     + stats: Thống kê & Báo cáo
 
 ---
+-- Tạo Database với utf8 unicode ci
 -- Mật khẩu đăng nhập : 123456
 -- ======================================================
 -- MỘT SỐ TRUY VẤN MẪU (thống kê, báo cáo)

@@ -7,12 +7,12 @@ session_start();
 // Chỉ chấp nhận yêu cầu từ phương thức POST
 // (ngăn chặn truy cập trực tiếp vào file này qua trình duyệt)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit;
 }
 
 // Kết nối cơ sở dữ liệu
-include __DIR__ . '/config/db_config.php';
+include __DIR__ . '/../config/db_config.php';
 
 // Lấy và làm sạch dữ liệu người dùng gửi lên
 // trim() loại bỏ khoảng trắng thừa ở đầu/cuối
@@ -22,7 +22,7 @@ $matKhau     = $_POST['mat_khau'] ?? '';
 // Kiểm tra đầu vào không được để trống
 if (empty($tenDangNhap) || empty($matKhau)) {
     $_SESSION['loi_dang_nhap'] = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit;
 }
 
@@ -39,7 +39,7 @@ $cauLenh = $conn->prepare(
 if (!$cauLenh) {
     // Lỗi chuẩn bị câu lệnh → thông báo chung, không lộ chi tiết kỹ thuật
     $_SESSION['loi_dang_nhap'] = 'Lỗi hệ thống. Vui lòng thử lại sau.';
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit;
 }
 
@@ -71,7 +71,7 @@ if ($ketQua->num_rows === 1) {
         $conn->close();
 
         // Chuyển hướng về trang chủ quản trị
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
 }
@@ -83,5 +83,5 @@ $_SESSION['loi_dang_nhap'] = 'Tên đăng nhập hoặc mật khẩu không chí
 $cauLenh->close();
 $conn->close();
 
-header('Location: login.php');
+header('Location: ../login.php');
 exit;

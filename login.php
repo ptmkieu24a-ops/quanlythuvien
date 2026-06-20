@@ -516,7 +516,7 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                 <?php endif; ?>
 
                 <!-- action trỏ đến file xử lý đăng nhập -->
-                <form method="post" action="process_login.php" novalidate="" id="iwzql" class="login-form">
+                <form method="post" action="modules/process_login.php" novalidate="" id="iwzql" class="login-form">
                     <div class="field-group" id="ic3u8">
                         <label for="tenDangNhap" id="i2fm6" class="label-email">Tên đăng nhập quản trị</label>
                         <div id="ikfro" class="gjs-t-border input-wrapper">
