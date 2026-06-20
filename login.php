@@ -36,16 +36,21 @@ if (isset($_SESSION['loi_dang_nhap'])) {
            CSS Trang đăng nhập
            ============================================================ */
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-        *,::before,::after {
+        *,
+        ::before,
+        ::after {
             box-sizing: border-box;
             border-width: 0;
             border-style: solid;
             border-color: #e5e7eb;
         }
 
-        html, :host {
+        html,
+        :host {
             line-height: 1.5;
             -webkit-text-size-adjust: 100%;
             -moz-tab-size: 4;
@@ -56,29 +61,82 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             -webkit-tap-highlight-color: transparent;
         }
 
-        body { margin: 0; line-height: inherit; }
-        hr { height: 0; color: inherit; border-top-width: 1px; }
-        abbr:where([title]) { text-decoration: underline dotted; }
+        body {
+            margin: 0;
+            line-height: inherit;
+        }
 
-        h1,h2,h3,h4,h5,h6 { font-size: inherit; font-weight: inherit; }
-        a { color: inherit; text-decoration: inherit; }
-        b, strong { font-weight: bolder; }
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px;
+        }
 
-        code,kbd,samp,pre {
+        abbr:where([title]) {
+            text-decoration: underline dotted;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+
+        b,
+        strong {
+            font-weight: bolder;
+        }
+
+        code,
+        kbd,
+        samp,
+        pre {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
             font-feature-settings: normal;
             font-variation-settings: normal;
             font-size: 1em;
         }
 
-        small { font-size: 80%; }
-        sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
-        sub { bottom: -0.25em; }
-        sup { top: -0.5em; }
+        small {
+            font-size: 80%;
+        }
 
-        table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
 
-        button,input,optgroup,select,textarea {
+        sub {
+            bottom: -0.25em;
+        }
+
+        sup {
+            top: -0.5em;
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse;
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
             font-family: inherit;
             font-feature-settings: inherit;
             font-variation-settings: inherit;
@@ -91,7 +149,10 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             padding: 0;
         }
 
-        button, select { text-transform: none; }
+        button,
+        select {
+            text-transform: none;
+        }
 
         button,
         input:where([type='button']),
@@ -102,29 +163,119 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             background-image: none;
         }
 
-        :-moz-focusring { outline: auto; }
-        :-moz-ui-invalid { box-shadow: none; }
-        progress { vertical-align: baseline; }
-        ::-webkit-inner-spin-button,::-webkit-outer-spin-button { height: auto; }
-        [type='search'] { -webkit-appearance: textfield; outline-offset: -2px; }
-        ::-webkit-search-decoration { -webkit-appearance: none; }
-        ::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; }
-        summary { display: list-item; }
+        :-moz-focusring {
+            outline: auto;
+        }
 
-        blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre { margin: 0; }
-        fieldset { margin: 0; padding: 0; }
-        legend { padding: 0; }
-        ol,ul,menu { list-style: none; margin: 0; padding: 0; }
-        dialog { padding: 0; }
-        textarea { resize: vertical; }
+        :-moz-ui-invalid {
+            box-shadow: none;
+        }
 
-        input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
-        button, [role="button"] { cursor: pointer; }
-        :disabled { cursor: default; }
+        progress {
+            vertical-align: baseline;
+        }
 
-        img,svg,video,canvas,audio,iframe,embed,object { display: block; vertical-align: middle; }
-        img, video { max-width: 100%; height: auto; }
-        [hidden] { display: none; }
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto;
+        }
+
+        [type='search'] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px;
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none;
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit;
+        }
+
+        summary {
+            display: list-item;
+        }
+
+        blockquote,
+        dl,
+        dd,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        figure,
+        p,
+        pre {
+            margin: 0;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0;
+        }
+
+        legend {
+            padding: 0;
+        }
+
+        ol,
+        ul,
+        menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        dialog {
+            padding: 0;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af;
+        }
+
+        button,
+        [role="button"] {
+            cursor: pointer;
+        }
+
+        :disabled {
+            cursor: default;
+        }
+
+        img,
+        svg,
+        video,
+        canvas,
+        audio,
+        iframe,
+        embed,
+        object {
+            display: block;
+            vertical-align: middle;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        [hidden] {
+            display: none;
+        }
+
         /* Nền trang */
         .gjs-t-body {
             background-color: #f1f5f9;
@@ -203,7 +354,10 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             gap: 0.75rem;
         }
 
-        .icon-brand { width: 1.5rem; height: 1.5rem; }
+        .icon-brand {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
 
         .caption-text {
             font-size: 0.875rem;
@@ -224,8 +378,16 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             justify-content: space-between;
         }
 
-        .brand-row { display: flex; align-items: center; gap: 0.75rem; }
-        .brand-name { display: flex; flex-direction: column; }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+        }
 
         .brand-title {
             font-weight: 600;
@@ -240,9 +402,17 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             line-height: 1.25rem;
         }
 
-        .login-form { display: flex; flex-direction: column; gap: 1.5rem; }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
 
-        .field-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
 
         .label-email {
             font-size: 0.875rem;
@@ -272,7 +442,11 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             box-shadow: 0 0 0 0px #fff, 0 0 0 calc(2px + 0px) rgb(59 130 246 / 0.5), 0 1px 2px 0 rgb(0 0 0 / 0.05);
         }
 
-        .icon-email { width: 1.25rem; height: 1.25rem; margin-right: 0.5rem; }
+        .icon-email {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+        }
 
         .input-email {
             width: 100%;
@@ -296,7 +470,11 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             color: rgb(30 41 59 / 1);
         }
 
-        .icon-key { width: 1.25rem; height: 1.25rem; margin-right: 0.5rem; }
+        .icon-key {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+        }
 
         .input-password {
             width: 100%;
@@ -317,7 +495,9 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             outline-offset: 2px;
         }
 
-        .toggle-password:hover { background-color: rgb(241 245 249 / 1); }
+        .toggle-password:hover {
+            background-color: rgb(241 245 249 / 1);
+        }
 
         .toggle-password:focus-visible {
             outline-style: solid;
@@ -325,7 +505,10 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             outline-color: #4f46e5;
         }
 
-        .icon-eye { width: 1.25rem; height: 1.25rem; }
+        .icon-eye {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
 
         .helper-password {
             font-size: 0.75rem;
@@ -368,7 +551,11 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             cursor: pointer;
         }
 
-        .checkbox-icon { width: 1rem; height: 1rem; display: none; }
+        .checkbox-icon {
+            width: 1rem;
+            height: 1rem;
+            display: none;
+        }
 
         .checkbox-text {
             font-size: 0.875rem;
@@ -384,8 +571,16 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             border-radius: 0.25rem;
         }
 
-        .forgot-link:hover { text-decoration-line: underline; color: rgb(67 56 202 / 1); }
-        .forgot-link:focus-visible { outline-style: solid; outline-width: 2px; outline-color: #4f46e5; }
+        .forgot-link:hover {
+            text-decoration-line: underline;
+            color: rgb(67 56 202 / 1);
+        }
+
+        .forgot-link:focus-visible {
+            outline-style: solid;
+            outline-width: 2px;
+            outline-color: #4f46e5;
+        }
 
         .login-button {
             width: 100%;
@@ -400,13 +595,38 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             transition-duration: 150ms;
         }
 
-        .login-button:hover { background-color: rgb(55 48 163 / 1); }
-        .login-button:focus-visible { outline-style: solid; outline-width: 2px; outline-color: #4f46e5; }
+        .login-button:hover {
+            background-color: rgb(55 48 163 / 1);
+        }
 
-        .divider-row { display: flex; align-items: center; gap: 1rem; }
-        .signup-row { display: flex; align-items: center; justify-content: space-between; }
-        .security-note { display: flex; align-items: center; gap: 0.5rem; }
-        .icon-shield { width: 1rem; height: 1rem; }
+        .login-button:focus-visible {
+            outline-style: solid;
+            outline-width: 2px;
+            outline-color: #4f46e5;
+        }
+
+        .divider-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .signup-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon-shield {
+            width: 1rem;
+            height: 1rem;
+        }
 
         .security-text {
             font-size: 0.75rem;
@@ -423,8 +643,13 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             line-height: 2rem;
         }
 
-        #ilk0w { padding-top: 5px; }
-        #i16q8 { justify-content: center; }
+        #ilk0w {
+            padding-top: 5px;
+        }
+
+        #i16q8 {
+            justify-content: center;
+        }
 
         /* ============================================================
            THÔNG BÁO LỖI ĐĂNG NHẬP 
@@ -443,35 +668,103 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             animation: hienThi 0.3s ease;
         }
 
-        .thong-bao-loi svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .thong-bao-loi svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
 
         @keyframes hienThi {
-            from { opacity: 0; transform: translateY(-6px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ============================================================
            RESPONSIVE  
            ============================================================ */
         @media (max-width: 992px) {
-            .page-container { padding-left: 1.5rem; padding-right: 1.5rem; padding-top: 3rem; padding-bottom: 3rem; }
-            .auth-card { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-            .visual-panel { border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom-left-radius: 16px; height: 12rem; }
-            .visual-caption { display: none; }
-            .form-panel { padding: 2rem; }
-            #ivrkn { justify-content: center; }
-            #i16q8 { align-self: center; }
-            .gjs-t-button { font-weight: 400; font-size: 15px; }
+            .page-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            .auth-card {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .visual-panel {
+                border-top-left-radius: 16px;
+                border-top-right-radius: 16px;
+                border-bottom-left-radius: 16px;
+                height: 12rem;
+            }
+
+            .visual-caption {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 2rem;
+            }
+
+            #ivrkn {
+                justify-content: center;
+            }
+
+            #i16q8 {
+                align-self: center;
+            }
+
+            .gjs-t-button {
+                font-weight: 400;
+                font-size: 15px;
+            }
         }
 
         @media (max-width: 480px) {
-            .page-container { padding-left: 1rem; padding-right: 1rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
-            .visual-panel { height: 10rem; }
-            .form-panel { padding: 1.5rem; }
-            #irbdo { align-self: center; flex: 1 1 0%; }
-            #ilk0w { align-self: auto; text-align: center; }
-            #ihz2x { align-self: flex-end; }
-            #i2b1j { flex-direction: column; justify-content: center; align-items: stretch; }
+            .page-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                padding-top: 2.5rem;
+                padding-bottom: 2.5rem;
+            }
+
+            .visual-panel {
+                height: 10rem;
+            }
+
+            .form-panel {
+                padding: 1.5rem;
+            }
+
+            #irbdo {
+                align-self: center;
+                flex: 1 1 0%;
+            }
+
+            #ilk0w {
+                align-self: auto;
+                text-align: center;
+            }
+
+            #ihz2x {
+                align-self: flex-end;
+            }
+
+            #i2b1j {
+                flex-direction: column;
+                justify-content: center;
+                align-items: stretch;
+            }
         }
     </style>
 </head>
@@ -486,7 +779,7 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                 <div class="visual-caption" id="i6p8r">
                     <svg class="icon-brand" id="inscj" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>
                     <span id="ijz7c" class="caption-text">Truy cập an toàn &amp; đơn giản</span>
                 </div>
@@ -508,8 +801,9 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                         <!-- lucide:alert-triangle (SVG inline) -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                             stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-                            <path d="M12 9v4"/><path d="M12 17h.01"/>
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" />
                         </svg>
                         <?php echo htmlspecialchars($thongBaoLoi); ?>
                     </div>
@@ -523,8 +817,8 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                             <!-- lucide:mail (SVG inline) -->
                             <svg class="icon-email" id="ifquc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                 fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                             </svg>
                             <input type="text"
                                 id="tenDangNhap"
@@ -544,8 +838,9 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                             <!-- lucide:key (SVG inline) -->
                             <svg class="icon-key" id="iliai" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                 fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="7.5" cy="15.5" r="5.5"/>
-                                <path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+                                <circle cx="7.5" cy="15.5" r="5.5" />
+                                <path d="m21 2-9.6 9.6" />
+                                <path d="m15.5 7.5 3 3L22 7l-3-3" />
                             </svg>
                             <input type="password"
                                 id="matKhau"
@@ -559,14 +854,14 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                                 <!-- lucide:eye (SVG inline, đổi bằng JS khi toggle) -->
                                 <svg id="ikg71" class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                     fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
                                 </svg>
                             </button>
                         </div>
                         <span id="huong-dan-mat-khau" class="helper-password">Ít nhất 8 ký tự</span>
                     </div>
-                    <div id="i2b1j" class="options-row">
+                    <!-- <div id="i2b1j" class="options-row">
                         <label id="igfqi" class="checkbox-label">
                             <span id="igzzi" class="gjs-t-border checkbox-box">
                                 <input type="checkbox"
@@ -575,7 +870,6 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                                     autocomplete="off"
                                     class="checkbox-input"
                                     id="iam7h" />
-                                <!-- lucide:check (SVG inline) -->
                                 <svg id="ifwse" class="checkbox-icon" xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="3"
                                     stroke-linecap="round" stroke-linejoin="round">
@@ -583,21 +877,20 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                                 </svg>
                             </span>
                             <span id="ipmba" class="checkbox-text">Nhớ mật khẩu</span>
-                        </label>
-                        <a href="mailto:ptmkieu24a@gmail.com?subject=Quên mật khẩu hệ thống thư viện"
-                            id="ihz2x"
-                            title="Liên hệ bộ phận hỗ trợ để đặt lại mật khẩu"
-                            class="gjs-t-link forgot-link">Quên mật khẩu?</a>
-                    </div>
+                        </label> -->
+                    <a href="mailto:ptmkieu24a@gmail.com?subject=Quên mật khẩu hệ thống thư viện"
+                        id="ihz2x"
+                        title="Liên hệ bộ phận hỗ trợ để đặt lại mật khẩu"
+                        class="gjs-t-link forgot-link">Quên mật khẩu?</a>
+                    <!-- </div> -->
                     <button type="submit" id="ins6r-2" class="gjs-t-button login-button">Đăng nhập</button>
                     <div id="iptm8" class="divider-row"></div>
                     <div id="ivrkn" class="signup-row">
                         <div id="ierbj" class="security-note">
-                            <!-- lucide:shield-check (SVG inline) -->
                             <svg class="icon-shield" id="in8gy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                 fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                <path d="m9 12 2 2 4-4"/>
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
                             </svg>
                             <span id="is2nk" class="security-text">Dữ liệu của bạn được bảo vệ</span>
                         </div>
@@ -610,20 +903,20 @@ if (isset($_SESSION['loi_dang_nhap'])) {
     <script>
         // ===== HIỆN / ẨN MẬT KHẨU =====
         // Dùng SVG inline nên toggle bằng cách đổi path thay vì đổi src ảnh
-        (function () {
-            var nutToggle    = document.getElementById('ia6yv');
+        (function() {
+            var nutToggle = document.getElementById('ia6yv');
             var oNhapMatKhau = document.getElementById('matKhau');
-            var svgMat       = document.getElementById('ikg71');
+            var svgMat = document.getElementById('ikg71');
 
             // SVG path khi đang ẩn mật khẩu (lucide:eye)
             var pathHien = '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
             // SVG path khi đang hiện mật khẩu (lucide:eye-off)
-            var pathAn   = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>'
-                         + '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>'
-                         + '<line x1="1" y1="1" x2="23" y2="23"/>';
+            var pathAn = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
+                '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
+                '<line x1="1" y1="1" x2="23" y2="23"/>';
 
             if (nutToggle && oNhapMatKhau && svgMat) {
-                nutToggle.addEventListener('click', function () {
+                nutToggle.addEventListener('click', function() {
                     var dangAn = oNhapMatKhau.getAttribute('type') === 'password';
                     oNhapMatKhau.setAttribute('type', dangAn ? 'text' : 'password');
                     svgMat.innerHTML = dangAn ? pathAn : pathHien;
@@ -632,13 +925,13 @@ if (isset($_SESSION['loi_dang_nhap'])) {
 
             // ===== Ô CHECKBOX NHỚ MẬT KHẨU =====
             var hopCheckbox = document.getElementById('igzzi');
-            var oCheckbox   = document.getElementById('iam7h');
-            var svgCheck    = document.getElementById('ifwse');
+            var oCheckbox = document.getElementById('iam7h');
+            var svgCheck = document.getElementById('ifwse');
 
             if (oCheckbox && hopCheckbox && svgCheck) {
-                var capNhatCheckbox = function () {
+                var capNhatCheckbox = function() {
                     var daChon = oCheckbox.checked;
-                    svgCheck.style.display  = daChon ? 'block' : 'none';
+                    svgCheck.style.display = daChon ? 'block' : 'none';
                     hopCheckbox.style.borderColor = daChon ? '#1e3a8a' : '';
                 };
                 oCheckbox.addEventListener('change', capNhatCheckbox);
@@ -648,10 +941,10 @@ if (isset($_SESSION['loi_dang_nhap'])) {
             // ===== TỰ ẨN THÔNG BÁO LỖI SAU 5 GIÂY =====
             var khoiThongBao = document.getElementById('khoi-thong-bao-loi');
             if (khoiThongBao) {
-                setTimeout(function () {
+                setTimeout(function() {
                     khoiThongBao.style.transition = 'opacity 0.5s ease';
-                    khoiThongBao.style.opacity    = '0';
-                    setTimeout(function () {
+                    khoiThongBao.style.opacity = '0';
+                    setTimeout(function() {
                         khoiThongBao.style.display = 'none';
                     }, 500);
                 }, 5000);
