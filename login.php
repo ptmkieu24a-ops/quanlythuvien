@@ -851,11 +851,19 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                                 aria-describedby="huong-dan-mat-khau"
                                 class="input-password" />
                             <button type="button" aria-label="Hiện/ẩn mật khẩu" class="toggle-password" id="ia6yv">
-                                <!-- lucide:eye (SVG inline, đổi bằng JS khi toggle) -->
-                                <svg id="ikg71" class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                <!-- icon-eye: hiển thị khi mật khẩu đang bị ẩn -->
+                                <svg id="svg-eye" class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                     fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                                     <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <!-- icon-eye-off: hiển thị khi mật khẩu đang được xem -->
+                                <svg id="svg-eye-off" class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    style="display:none">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
                                 </svg>
                             </button>
                         </div>
@@ -902,24 +910,22 @@ if (isset($_SESSION['loi_dang_nhap'])) {
 
     <script>
         // ===== HIỆN / ẨN MẬT KHẨU =====
-        // Dùng SVG inline nên toggle bằng cách đổi path thay vì đổi src ảnh
+        // Dùng 2 SVG riêng biệt, toggle display thay vì đổi innerHTML
+        // (tránh bug render 2 icon do CSS reset display:block ảnh hưởng SVG con)
         (function() {
-            var nutToggle = document.getElementById('ia6yv');
+            var nutToggle    = document.getElementById('ia6yv');
             var oNhapMatKhau = document.getElementById('matKhau');
-            var svgMat = document.getElementById('ikg71');
+            var svgEye       = document.getElementById('svg-eye');
+            var svgEyeOff    = document.getElementById('svg-eye-off');
 
-            // SVG path khi đang ẩn mật khẩu (lucide:eye)
-            var pathHien = '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
-            // SVG path khi đang hiện mật khẩu (lucide:eye-off)
-            var pathAn = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
-                '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
-                '<line x1="1" y1="1" x2="23" y2="23"/>';
-
-            if (nutToggle && oNhapMatKhau && svgMat) {
+            if (nutToggle && oNhapMatKhau && svgEye && svgEyeOff) {
                 nutToggle.addEventListener('click', function() {
                     var dangAn = oNhapMatKhau.getAttribute('type') === 'password';
+                    // Đổi kiểu input
                     oNhapMatKhau.setAttribute('type', dangAn ? 'text' : 'password');
-                    svgMat.innerHTML = dangAn ? pathAn : pathHien;
+                    // Đổi icon: ẩn cái này, hiện cái kia
+                    svgEye.style.display    = dangAn ? 'none'  : 'block';
+                    svgEyeOff.style.display = dangAn ? 'block' : 'none';
                 });
             }
 
