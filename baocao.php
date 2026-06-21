@@ -12,7 +12,7 @@ $sqlDG = "SELECT COUNT(*) as total FROM doc_gia";
 $totalDG = $conn->query($sqlDG)->fetch_assoc()['total'];
 
 // đang mượn
-$sqlDangMuon = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Đang mượn'";
+$sqlDangMuon = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Đang mượn' OR TrangThai='Quá hạn'";
 $dangMuon = $conn->query($sqlDangMuon)->fetch_assoc()['total'];
 
 // trễ hạn

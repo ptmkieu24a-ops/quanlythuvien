@@ -278,7 +278,9 @@ $result = $conn->query($sqlHoatDong);
                                 <td><?php echo $row['TenSach']; ?></td>
                                 <td>
                                     <?php
-                                    if ($row['TrangThai'] == 'Đang mượn' || $row['TrangThai'] == 'Hoạt động') {
+                                    if ($row['TrangThai'] == 'Đang mượn') {
+                                        echo '<span class="status" style="background:#fef3c7;color:#92400e;">' . $row['TrangThai'] . '</span>';
+                                    } elseif ($row['TrangThai'] == 'Đã trả') {
                                         echo '<span class="status available">' . $row['TrangThai'] . '</span>';
                                     } else {
                                         echo '<span class="status out">' . $row['TrangThai'] . '</span>';
