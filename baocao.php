@@ -70,7 +70,7 @@ $resultTopDG = $conn->query($sqlTopDG);
 <style>
     .content {
         flex: 1;
-        padding: 30px;
+        padding: 25px;
     }
 
     /* tiêu đề */
