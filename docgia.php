@@ -18,9 +18,7 @@ $rowTotal = $conn->query($sqlTotal)->fetch_assoc();
 $totalReaders = $rowTotal['total'];
 
 // đang mượn
-$sqlBorrow = "SELECT COUNT(DISTINCT MaDocGia) as total 
-              FROM muon_tra 
-              WHERE TrangThai='Đang mượn'";
+$sqlBorrow = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Hoạt động'";
 $rowBorrow = $conn->query($sqlBorrow)->fetch_assoc();
 $borrowingReaders = $rowBorrow['total'];
 
