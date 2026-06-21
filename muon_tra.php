@@ -350,11 +350,11 @@ if (!$result) {
 
                     <thead>
                         <tr>
-                            <th>Mã độc giả</th>
+                            <th>Mã GD</th>
                             <th>Họ tên</th>
-                            <th>Số điện thoại</th>
-                            <th>Email</th>
-                            <th>Địa chỉ</th>
+                            <th>Tên sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hạn trả</th>
                             <th>Trạng thái</th>
                             <th>Thao tác</th>
                         </tr>

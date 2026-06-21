@@ -300,6 +300,18 @@ $result = $conn->query($sqlHoatDong);
     <script src="assets\js\borrow-modal.js"></script>
     <script src="assets\js\sidebar-toggle.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" id="irscdl"></script>
+
+    <script>
+        /* ===== Tìm kiếm trên bảng hoạt động gần đây ===== */
+        document.getElementById("globalSearch").addEventListener("keyup", function() {
+            const filter = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#activityTable tbody tr");
+
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+    </script>
 </body>
 
 </html>
