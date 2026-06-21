@@ -138,9 +138,10 @@ $resultTopDG = $conn->query($sqlTopDG);
 
     th {
         background: #f1f5f9;
-        padding: 12px;
+        padding: 14px;
         text-align: left;
         font-size: 13px;
+        text-transform: uppercase;
     }
 
     td {

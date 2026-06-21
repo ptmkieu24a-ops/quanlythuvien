@@ -63,7 +63,7 @@ if (!$result) {
 
     .content {
         flex: 1;
-        padding: 30px;
+        padding: 25px;
     }
 
     /* ===== PAGE TITLE ===== */
@@ -76,36 +76,28 @@ if (!$result) {
 
     /* ===== STATS ===== */
 
-    .borrow-stats {
+    .book-stats-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 20px;
-        margin-bottom: 30px;
+        margin-bottom: 25px;
     }
 
-    .stat-box {
+    .stat-card {
         background: #fff;
         padding: 20px;
         border-radius: 14px;
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid var(--primary-navy);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     }
 
-    .stat-box i {
-        font-size: 22px;
-        color: #1e3a8a;
-    }
-
-    .stat-value {
-        font-size: 22px;
-        font-weight: 700;
-    }
-
-    .stat-label {
-        font-size: 13px;
+    .stat-card .label {
         color: #64748b;
+    }
+
+    .stat-card .value {
+        font-size: 24px;
+        font-weight: 700;
     }
 
     /* ===== TOOLBAR ===== */
@@ -114,18 +106,18 @@ if (!$result) {
         display: flex;
         justify-content: space-between;
         margin-bottom: 20px;
+        background: #fff;
+        padding: 15px;
+        border-radius: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    /* .search-input{
-padding:10px;
-border-radius:8px;
-border:1px solid #ddd;
-} */
 
     .btn-add {
         background: #1e3a8a;
         color: #fff;
-        padding: 10px 16px;
+        padding: 10px 15px;
         border: none;
         border-radius: 8px;
         cursor: pointer;
@@ -136,9 +128,8 @@ border:1px solid #ddd;
     .table-card {
         background: #fff;
         border-radius: 14px;
-        padding: 10px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-        overflow-x: auto;
+        overflow: hidden;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
     }
 
     table {
@@ -151,6 +142,7 @@ border:1px solid #ddd;
         padding: 14px;
         text-align: left;
         font-size: 13px;
+        text-transform: uppercase;
     }
 
     td {
@@ -317,41 +309,27 @@ border:1px solid #ddd;
         <?php include("./includes/sidebar.php"); ?>
 
         <div class="content">
-
             <div class="page-title">
                 Quản lý Mượn / Trả
             </div>
 
-            <!-- ===== STATS ===== -->
-
-            <div class="borrow-stats">
-
-                <div class="stat-box">
-                    <i class="fa fa-book"></i>
-                    <div>
-                        <div class="stat-value" id="totalBorrow">0</div>
-                        <div class="stat-label">Tổng giao dịch</div>
-                    </div>
+            <!-- STATS -->
+            <div class="book-stats-grid">
+                <div class="stat-card">
+                    <div class="label">Tổng giao dịch</div>
+                    <div class="value" id="totalBorrow">0</div>
                 </div>
 
-                <div class="stat-box">
-                    <i class="fa fa-clock"></i>
-                    <div>
-                        <div class="stat-value" id="borrowingCount">0</div>
-                        <div class="stat-label">Đang mượn</div>
-                    </div>
+                <div class="stat-card" style="border-left-color:var(--warning)">
+                    <div class="label">Đang mượn</div>
+                    <div class="value" id="borrowingCount">0</div>
                 </div>
 
-                <div class="stat-box">
-                    <i class="fa fa-check-circle"></i>
-                    <div>
-                        <div class="stat-value" id="returnedCount">0</div>
-                        <div class="stat-label">Đã trả</div>
-                    </div>
+                <div class="stat-card" style="border-left-color:var(--success)">
+                    <div class="label">Đã trả</div>
+                    <div class="value" id="returnedCount">0</div>
                 </div>
-
             </div>
-
 
             <!-- ===== TOOLBAR ===== -->
 
@@ -372,11 +350,11 @@ border:1px solid #ddd;
 
                     <thead>
                         <tr>
-                            <th>Mã GD</th>
-                            <th>Độc giả</th>
-                            <th>Sách</th>
-                            <th>Ngày mượn</th>
-                            <th>Hạn trả</th>
+                            <th>Mã độc giả</th>
+                            <th>Họ tên</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Địa chỉ</th>
                             <th>Trạng thái</th>
                             <th>Thao tác</th>
                         </tr>
