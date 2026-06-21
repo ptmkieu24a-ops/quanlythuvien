@@ -212,7 +212,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                     Sách được mượn nhiều
                 </div>
 
-                <table>
+                <table id="topBookTable">
 
                     <thead>
                         <tr>
@@ -248,7 +248,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                     Độc giả mượn nhiều
                 </div>
 
-                <table>
+                <table id="topReaderTable">
 
                     <thead>
                         <tr>
@@ -272,9 +272,59 @@ $resultTopDG = $conn->query($sqlTopDG);
                 <?php include("./includes/footer.php"); ?>
 
             </div>
-
-
         </div>
+
+        <script>
+    //     document.getElementById("globalSearch").addEventListener("keyup", function() {
+    //     const filter = this.value.toLowerCase();
+    //     document.querySelectorAll("table tbody tr").forEach(row => {
+    //         row.style.display =
+    //             row.innerText.toLowerCase().includes(filter)
+    //             ? ""
+    //             : "none";
+    //     });
+    // });
+            // tìm kiếm từng bảng
+            document.getElementById("globalSearch").addEventListener("keyup", function() {
+
+            const filter = this.value.toLowerCase();
+
+            // Bảng sách
+            let foundBook = false;
+            document.querySelectorAll("#topBookTable tbody tr").forEach(row => {
+                const match = row.innerText.toLowerCase().includes(filter);
+
+                if (match) foundBook = true;
+
+                row.style.display = match || filter === "" ? "" : "none";
+            });
+
+            // Bảng độc giả
+            let foundReader = false;
+            document.querySelectorAll("#topReaderTable tbody tr").forEach(row => {
+                const match = row.innerText.toLowerCase().includes(filter);
+
+                if (match) foundReader = true;
+
+                row.style.display = match || filter === "" ? "" : "none";
+            });
+
+            // Nếu không có kết quả ở bảng độc giả thì hiện lại toàn bộ
+            if (!foundReader) {
+                document.querySelectorAll("#topReaderTable tbody tr").forEach(row => {
+                    row.style.display = "";
+                });
+            }
+
+            // Nếu không có kết quả ở bảng sách thì hiện lại toàn bộ
+            if (!foundBook) {
+                document.querySelectorAll("#topBookTable tbody tr").forEach(row => {
+                    row.style.display = "";
+                });
+            }
+
+        });
+        </script>
 
         <!-- chuyển động của menu -->
         <script src="assets\js\sidebar-toggle.js"></script>

@@ -233,9 +233,9 @@ $result = $conn->query($sqlHoatDong);
                 <button class="btn-add" onclick="openBorrowModal()">
                     <i class="fa fa-exchange"></i> Giao dịch mượn/trả
                 </button>
-                <button class="btn-add">
+                <!-- <button class="btn-add">
                     <i class="fa fa-download"></i> Xuất báo cáo
-                </button>
+                </button> -->
             </div>
 
             <!-- TABLE -->
