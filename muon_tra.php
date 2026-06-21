@@ -26,6 +26,25 @@ if (!$result) {
     die("Lỗi SQL: " . $conn->error);
 }
 
+/* ===== THỐNG KÊ TỪ CSDL ===== */
+
+// tổng số giao dịch
+$tongGiaoDich = $conn->query("
+    SELECT COUNT(*) as total FROM muon_tra
+")->fetch_assoc()['total'];
+
+// đang mượn (bao gồm quá hạn)
+$soDangMuon = $conn->query("
+    SELECT COUNT(*) as total FROM muon_tra
+    WHERE TrangThai = 'Đang mượn' OR TrangThai = 'Quá hạn'
+")->fetch_assoc()['total'];
+
+// đã trả
+$soDaTra = $conn->query("
+    SELECT COUNT(*) as total FROM muon_tra
+    WHERE TrangThai = 'Đã trả'
+")->fetch_assoc()['total'];
+
 
 ?>
 
@@ -317,17 +336,17 @@ if (!$result) {
             <div class="book-stats-grid">
                 <div class="stat-card">
                     <div class="label">Tổng giao dịch</div>
-                    <div class="value" id="totalBorrow">0</div>
+                    <div class="value" id="totalBorrow"><?php echo $tongGiaoDich; ?></div>
                 </div>
 
                 <div class="stat-card" style="border-left-color:var(--warning)">
                     <div class="label">Đang mượn</div>
-                    <div class="value" id="borrowingCount">0</div>
+                    <div class="value" id="borrowingCount"><?php echo $soDangMuon; ?></div>
                 </div>
 
                 <div class="stat-card" style="border-left-color:var(--success)">
                     <div class="label">Đã trả</div>
-                    <div class="value" id="returnedCount">0</div>
+                    <div class="value" id="returnedCount"><?php echo $soDaTra; ?></div>
                 </div>
             </div>
 
@@ -746,7 +765,7 @@ if (!$result) {
                     const status =
                         row.querySelector(".status");
 
-                    if (status.classList.contains("borrowing")) {
+                    if (status.classList.contains("borrowing") || status.classList.contains("overdue")) {
                         borrowing++;
                     }
 
@@ -766,7 +785,7 @@ if (!$result) {
                     returned;
             }
 
-            updateStats();
+            // Không gọi updateStats() khi load vì đã có PHP điền sẵn
         </script>
 
         <!-- chuyển động của menu -->

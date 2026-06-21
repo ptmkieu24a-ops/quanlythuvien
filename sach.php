@@ -7,6 +7,21 @@ $sql = "SELECT sach.*, the_loai.TenTheLoai
         FROM sach 
         LEFT JOIN the_loai ON sach.MaTheLoai = the_loai.ID";
 $result = $conn->query($sql);
+
+// Tổng đầu sách
+$tongSach = $conn->query("SELECT COUNT(*) as total FROM sach")->fetch_assoc()['total'];
+
+// Số sách đang được mượn (Đang mượn + Quá hạn)
+$soDangMuon = $conn->query("
+    SELECT COUNT(*) as total 
+    FROM muon_tra 
+    WHERE TrangThai = 'Đang mượn' OR TrangThai = 'Quá hạn'
+")->fetch_assoc()['total'];
+
+// Tổng bản sách trong kho (TongSo)
+$tongBanTrongKho = $conn->query("
+    SELECT COALESCE(SUM(TongSo), 0) as total FROM sach
+")->fetch_assoc()['total'];
 ?>
 
 <!DOCTYPE html>
@@ -214,15 +229,15 @@ $result = $conn->query($sql);
             <div class="book-stats-grid">
                 <div class="stat-card">
                     <div class="label">Tổng đầu sách</div>
-                    <div class="value">12,480</div>
+                    <div class="value" id="statTotalBooks"><?php echo $tongSach; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--warning)">
                     <div class="label">Sách đang mượn</div>
-                    <div class="value">3,105</div>
+                    <div class="value" id="statBorrowedBooks"><?php echo $soDangMuon; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--success)">
-                    <div class="label">Nhập kho tháng này</div>
-                    <div class="value">+128</div>
+                    <div class="label">Tổng bản sách trong kho</div>
+                    <div class="value"><?php echo $tongBanTrongKho; ?></div>
                 </div>
             </div>
 
@@ -349,23 +364,6 @@ $result = $conn->query($sql);
                 }
             });
         });
-
-        /* ===== Cập nhật thống kê ===== */
-        function updateStats() {
-            const rows = document.querySelectorAll("#bookTable tbody tr");
-
-            let total = rows.length;
-            let out = 0;
-
-            rows.forEach(row => {
-                if (parseInt(row.cells[2].innerText) === 0) out++;
-            });
-
-            document.querySelectorAll(".stat-card .value")[0].innerText = total;
-            document.querySelectorAll(".stat-card .value")[1].innerText = out;
-        }
-
-        updateStats();
     </script>
 
     <script src="assets\js\book-modal.js"></script>

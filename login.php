@@ -913,10 +913,10 @@ if (isset($_SESSION['loi_dang_nhap'])) {
         // Dùng 2 SVG riêng biệt, toggle display thay vì đổi innerHTML
         // (tránh bug render 2 icon do CSS reset display:block ảnh hưởng SVG con)
         (function() {
-            var nutToggle    = document.getElementById('ia6yv');
+            var nutToggle = document.getElementById('ia6yv');
             var oNhapMatKhau = document.getElementById('matKhau');
-            var svgEye       = document.getElementById('svg-eye');
-            var svgEyeOff    = document.getElementById('svg-eye-off');
+            var svgEye = document.getElementById('svg-eye');
+            var svgEyeOff = document.getElementById('svg-eye-off');
 
             if (nutToggle && oNhapMatKhau && svgEye && svgEyeOff) {
                 nutToggle.addEventListener('click', function() {
@@ -924,7 +924,7 @@ if (isset($_SESSION['loi_dang_nhap'])) {
                     // Đổi kiểu input
                     oNhapMatKhau.setAttribute('type', dangAn ? 'text' : 'password');
                     // Đổi icon: ẩn cái này, hiện cái kia
-                    svgEye.style.display    = dangAn ? 'none'  : 'block';
+                    svgEye.style.display = dangAn ? 'none' : 'block';
                     svgEyeOff.style.display = dangAn ? 'block' : 'none';
                 });
             }

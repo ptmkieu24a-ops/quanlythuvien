@@ -3,24 +3,24 @@
 include("includes/auth_check.php");
 include("config/db_config.php");
 
-// tổng sách
-$sqlSach = "SELECT COUNT(*) as total FROM sach";
-$totalSach = $conn->query($sqlSach)->fetch_assoc()['total'];
+// tổng đầu sách
+$sqlTongSach = "SELECT COUNT(*) as total FROM sach";
+$tongDauSach = $conn->query($sqlTongSach)->fetch_assoc()['total'];
 
 // tổng độc giả
-$sqlDG = "SELECT COUNT(*) as total FROM doc_gia";
-$totalDG = $conn->query($sqlDG)->fetch_assoc()['total'];
+$sqlTongDocGia = "SELECT COUNT(*) as total FROM doc_gia";
+$tongDocGia = $conn->query($sqlTongDocGia)->fetch_assoc()['total'];
 
-// đang mượn
+// đang mượn (bao gồm quá hạn)
 $sqlDangMuon = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Đang mượn' OR TrangThai='Quá hạn'";
-$dangMuon = $conn->query($sqlDangMuon)->fetch_assoc()['total'];
+$soDangMuon = $conn->query($sqlDangMuon)->fetch_assoc()['total'];
 
-// trễ hạn
-$sqlTre = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'";
-$treHan = $conn->query($sqlTre)->fetch_assoc()['total'];
+// trễ hạn (quá hạn)
+$sqlTreHan = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'";
+$soTreHan = $conn->query($sqlTreHan)->fetch_assoc()['total'];
 
-// sách mượn nhiều
-$sqlTopSach = "
+// sách mượn nhiều nhất
+$sqlSachMuonNhieu = "
 SELECT sach.TenSach, the_loai.TenTheLoai, COUNT(muon_tra.ID) as SoLuong
 FROM muon_tra
 JOIN sach ON muon_tra.MaSach = sach.ID
@@ -29,10 +29,10 @@ GROUP BY muon_tra.MaSach
 ORDER BY SoLuong DESC
 LIMIT 5
 ";
-$resultTopSach = $conn->query($sqlTopSach);
+$ketQuaSachMuonNhieu = $conn->query($sqlSachMuonNhieu);
 
-// độc giả mượn nhiều
-$sqlTopDG = "
+// độc giả mượn nhiều nhất
+$sqlDocGiaMuonNhieu = "
 SELECT doc_gia.HoTen, COUNT(muon_tra.ID) as SoLuong
 FROM muon_tra
 JOIN doc_gia ON muon_tra.MaDocGia = doc_gia.ID
@@ -40,7 +40,7 @@ GROUP BY muon_tra.MaDocGia
 ORDER BY SoLuong DESC
 LIMIT 5
 ";
-$resultTopDG = $conn->query($sqlTopDG);
+$ketQuaDocGiaMuonNhieu = $conn->query($sqlDocGiaMuonNhieu);
 
 ?>
 
@@ -173,7 +173,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                 <div class="stat-box">
                     <i class="fa fa-book"></i>
                     <div>
-                        <div class="stat-value"><?php echo $totalSach; ?></div>
+                        <div class="stat-value"><?php echo $tongDauSach; ?></div>
                         <div class="stat-label">Tổng số sách</div>
                     </div>
                 </div>
@@ -181,7 +181,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                 <div class="stat-box">
                     <i class="fa fa-users"></i>
                     <div>
-                        <div class="stat-value"><?php echo $totalDG; ?></div>
+                        <div class="stat-value"><?php echo $tongDocGia; ?></div>
                         <div class="stat-label">Tổng độc giả</div>
                     </div>
                 </div>
@@ -189,7 +189,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                 <div class="stat-box">
                     <i class="fa fa-clock"></i>
                     <div>
-                        <div class="stat-value"><?php echo $dangMuon; ?></div>
+                        <div class="stat-value"><?php echo $soDangMuon; ?></div>
                         <div class="stat-label">Đang mượn</div>
                     </div>
                 </div>
@@ -197,7 +197,7 @@ $resultTopDG = $conn->query($sqlTopDG);
                 <div class="stat-box">
                     <i class="fa fa-exclamation-triangle"></i>
                     <div>
-                        <div class="stat-value"><?php echo $treHan; ?></div>
+                        <div class="stat-value"><?php echo $soTreHan; ?></div>
                         <div class="stat-label">Trễ hạn</div>
                     </div>
                 </div>
@@ -226,12 +226,12 @@ $resultTopDG = $conn->query($sqlTopDG);
 
                     <tbody>
                         <?php $stt = 1;
-                        while ($row = $resultTopSach->fetch_assoc()) { ?>
+                        while ($dongSach = $ketQuaSachMuonNhieu->fetch_assoc()) { ?>
                             <tr>
                                 <td><?php echo $stt++; ?></td>
-                                <td><?php echo $row['TenSach']; ?></td>
-                                <td><?php echo $row['TenTheLoai']; ?></td>
-                                <td><?php echo $row['SoLuong']; ?></td>
+                                <td><?php echo $dongSach['TenSach']; ?></td>
+                                <td><?php echo $dongSach['TenTheLoai']; ?></td>
+                                <td><?php echo $dongSach['SoLuong']; ?></td>
                             </tr>
                         <?php } ?>
                     </tbody>
@@ -261,11 +261,11 @@ $resultTopDG = $conn->query($sqlTopDG);
 
                     <tbody>
                         <?php $stt = 1;
-                        while ($row = $resultTopDG->fetch_assoc()) { ?>
+                        while ($dongDocGia = $ketQuaDocGiaMuonNhieu->fetch_assoc()) { ?>
                             <tr>
                                 <td><?php echo $stt++; ?></td>
-                                <td><?php echo $row['HoTen']; ?></td>
-                                <td><?php echo $row['SoLuong']; ?></td>
+                                <td><?php echo $dongDocGia['HoTen']; ?></td>
+                                <td><?php echo $dongDocGia['SoLuong']; ?></td>
                             </tr>
                         <?php } ?>
                     </tbody>

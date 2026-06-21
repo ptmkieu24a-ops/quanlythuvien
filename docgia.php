@@ -7,25 +7,25 @@ include("config/db_config.php");
 $sql = "SELECT * FROM doc_gia";
 $result = $conn->query($sql);
 
-// thống kê
-$totalReaders = 0;
-$borrowingReaders = 0;
-$blockedReaders = 0;
+// tổng độc giả
+$tongDocGia = 0;
+$soHoatDong = 0;
+$soTamNgung = 0;
 
 // đếm tổng
-$sqlTotal = "SELECT COUNT(*) as total FROM doc_gia";
-$rowTotal = $conn->query($sqlTotal)->fetch_assoc();
-$totalReaders = $rowTotal['total'];
+$sqlTongDocGia = "SELECT COUNT(*) as total FROM doc_gia";
+$dongTongDocGia = $conn->query($sqlTongDocGia)->fetch_assoc();
+$tongDocGia = $dongTongDocGia['total'];
 
-// đang mượn
-$sqlBorrow = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Hoạt động'";
-$rowBorrow = $conn->query($sqlBorrow)->fetch_assoc();
-$borrowingReaders = $rowBorrow['total'];
+// hoạt động (không bị tạm ngưng)
+$sqlHoatDong = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Hoạt động'";
+$dongHoatDong = $conn->query($sqlHoatDong)->fetch_assoc();
+$soHoatDong = $dongHoatDong['total'];
 
 // bị khóa (tạm ngưng)
-$sqlBlock = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Tạm ngưng'";
-$rowBlock = $conn->query($sqlBlock)->fetch_assoc();
-$blockedReaders = $rowBlock['total'];
+$sqlTamNgung = "SELECT COUNT(*) as total FROM doc_gia WHERE TrangThai='Tạm ngưng'";
+$dongTamNgung = $conn->query($sqlTamNgung)->fetch_assoc();
+$soTamNgung = $dongTamNgung['total'];
 ?>
 
 <!DOCTYPE html>
@@ -255,15 +255,15 @@ $blockedReaders = $rowBlock['total'];
             <div class="book-stats-grid">
                 <div class="stat-card">
                     <div class="label">Tổng độc giả</div>
-                    <div class="value" id="totalReaders"><?php echo $totalReaders; ?></div>
+                    <div class="value" id="totalReaders"><?php echo $tongDocGia; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--warning)">
                     <div class="label">Hoạt động</div>
-                    <div class="value" id="activeReaders"><?php echo $borrowingReaders; ?></div>
+                    <div class="value" id="activeReaders"><?php echo $soHoatDong; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--success)">
                     <div class="label">Bị khóa</div>
-                    <div class="value" id="blockedReaders"><?php echo $blockedReaders; ?></div>
+                    <div class="value" id="blockedReaders"><?php echo $soTamNgung; ?></div>
                 </div>
             </div>
 

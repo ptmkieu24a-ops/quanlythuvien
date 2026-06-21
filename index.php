@@ -15,18 +15,12 @@ $rowDG = $resultDG->fetch_assoc();
 $totalDG = $rowDG['total'];
 
 // giao dịch hôm nay
-$sqlGD = "SELECT COUNT(*) as total FROM muon_tra WHERE DATE(NgayMuon)=CURDATE()";
-$resultGD = $conn->query($sqlGD);
-$rowGD = $resultGD->fetch_assoc();
-$totalGD = $rowGD['total'];
+$giaodichHomNay = $conn->query("SELECT COUNT(*) as total FROM muon_tra WHERE DATE(NgayMuon)=CURDATE()")->fetch_assoc()['total'];
 
 // quá hạn
-$sqlQH = "SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'";
-$resultQH = $conn->query($sqlQH);
-$rowQH = $resultQH->fetch_assoc();
-$totalQH = $rowQH['total'];
+$soQuaHan = $conn->query("SELECT COUNT(*) as total FROM muon_tra WHERE TrangThai='Quá hạn'")->fetch_assoc()['total'];
 
-$sqlHoatDong = "
+$sqlHoatDongGanDay = "
 SELECT 
     muon_tra.NgayMuon,
     doc_gia.HoTen,
@@ -39,7 +33,7 @@ ORDER BY muon_tra.NgayMuon DESC
 LIMIT 5
 ";
 
-$result = $conn->query($sqlHoatDong);
+$ketQuaHoatDong = $conn->query($sqlHoatDongGanDay);
 
 ?>
 
@@ -214,11 +208,11 @@ $result = $conn->query($sqlHoatDong);
                 </div>
                 <div class="stat-card" style="border-left-color:var(--success)">
                     <div class="label">Giao dịch hôm nay</div>
-                    <div class="value"><?php echo $totalGD; ?></div>
+                    <div class="value"><?php echo $giaodichHomNay; ?></div>
                 </div>
                 <div class="stat-card" style="border-left-color:var(--danger)">
                     <div class="label">Quá hạn</div>
-                    <div class="value"><?php echo $totalQH; ?></div>
+                    <div class="value"><?php echo $soQuaHan; ?></div>
                 </div>
             </div>
 
@@ -251,7 +245,7 @@ $result = $conn->query($sqlHoatDong);
                         </tr>
                     </thead>
                     <tbody>
-                        <?php while ($row = $result->fetch_assoc()) { ?>
+                        <?php while ($row = $ketQuaHoatDong->fetch_assoc()) { ?>
                             <tr>
                                 <!-- <td><?php echo date("H:i", strtotime($row['NgayMuon'])); ?></td> -->
                                 <td>
