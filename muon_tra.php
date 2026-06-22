@@ -5,11 +5,20 @@ include("config/db_config.php");
 
 /* ===== TỰ ĐỘNG QUÁ HẠN ===== */
 
+// Hoàn tác bản ghi bị đánh sai "Quá hạn" (hạn trả vẫn còn trong tương lai hoặc hôm nay)
+$conn->query("
+    UPDATE muon_tra
+    SET TrangThai = 'Đang mượn'
+    WHERE TrangThai = 'Quá hạn'
+    AND HanTra >= DATE(NOW())
+");
+
+// Đánh dấu quá hạn đúng: chỉ những bản ghi hạn trả đã qua ngày hôm nay
 $conn->query("
     UPDATE muon_tra
     SET TrangThai = 'Quá hạn'
     WHERE TrangThai = 'Đang mượn'
-    AND HanTra < CURDATE()
+    AND HanTra < DATE(NOW())
 ");
 
 /* ===== LẤY DANH SÁCH MƯỢN TRẢ ===== */

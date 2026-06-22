@@ -9,7 +9,7 @@ $status = trim($_POST['status'] ?? 'Hoạt động');
 
 // Kiểm tra rỗng: tên và số điện thoại là bắt buộc
 if ($name === '' || $phone === '') {
-    echo "invalid";
+    echo "Vui lòng nhập thông tin cho các trường bắt buộc: (Họ và tên, Số điện thoại)";
     exit;
 }
 

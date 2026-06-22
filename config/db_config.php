@@ -15,3 +15,7 @@ if (!$conn) {
 
 // Thiết lập charset UTF-8 để tránh lỗi ký tự đặc biệt
 mysqli_set_charset($conn, 'utf8');
+
+// Thiết lập múi giờ MySQL về giờ Việt Nam (UTC+7)
+// Tránh lỗi CURDATE() trả về ngày sai khi MySQL dùng UTC
+mysqli_query($conn, "SET time_zone = '+07:00'");

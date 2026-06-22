@@ -221,6 +221,7 @@ $soTamNgung = $dongTamNgung['total'];
     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:1000;">
     <div style="background:#fff; padding:25px; border-radius:12px; width:350px;">
         <h3 id="modalTitle">Thêm độc giả</h3>
+        <input type="hidden" id="readerId">
         <input type="text" id="readerName" placeholder="Họ tên" style="width:100%; margin:10px 0; padding:8px;">
         <input type="text" id="readerPhone" placeholder="Số điện thoại" style="width:100%; margin:10px 0; padding:8px;">
         <input type="email" id="readerEmail" placeholder="Email" style="width:100%; margin:10px 0; padding:8px;">
@@ -352,7 +353,8 @@ $soTamNgung = $dongTamNgung['total'];
             document.getElementById("readerName").value = "";
             document.getElementById("readerPhone").value = "";
             document.getElementById("readerEmail").value = "";
-            document.getElementById("readerStatus").value = "normal";
+            document.getElementById("readerAddress").value = "";
+            document.getElementById("readerStatus").value = "Ho\u1ea1t \u0111\u1ed9ng";
 
             editingRow = null;
         }
@@ -387,17 +389,22 @@ $soTamNgung = $dongTamNgung['total'];
                     console.log("SERVER RESPONSE:", data);
 
                     if (data.trim() === "success") {
+                        closeModal();
                         location.reload();
                     } else if (data.trim() === "exists") {
-                        alert("Độc giả này đã tồn tại!");
+                        alert("\u0110\u1ed9c gi\u1ea3 n\u00e0y \u0111\u00e3 t\u1ed3n t\u1ea1i!");
                     } else if (data.trim() === "invalid_phone") {
-                        alert("Số điện thoại không hợp lệ (phải là 10 chữ số)!");
+                        alert("S\u1ed1 \u0111i\u1ec7n tho\u1ea1i kh\u00f4ng h\u1ee3p l\u1ec7 (ph\u1ea3i l\u00e0 10 ch\u1eef s\u1ed1)!");
+                    } else if (data.trim() === "invalid") {
+                        alert("Vui l\u00f2ng nh\u1eadp \u0111\u1ee7 h\u1ecd t\u00ean v\u00e0 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i!");
                     } else {
-                        alert("Thao tác thất bại: " + data);
+                        alert("Thao t\u00e1c th\u1ea5t b\u1ea1i: " + data);
                     }
+                })
+                .catch(err => {
+                    console.error("L\u1ed7i k\u1ebft n\u1ed1i:", err);
+                    alert("L\u1ed7i k\u1ebft n\u1ed1i m\u1ea1ng. Vui l\u00f2ng th\u1eed l\u1ea1i!");
                 });
-
-            closeModal();
         }
 
 
