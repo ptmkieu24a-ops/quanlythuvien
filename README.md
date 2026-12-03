@@ -1,5 +1,12 @@
-# quanlythuvien
-Ứng dụng Quản lý Thư viện trên nền tảng Web
+# Ứng dụng Web Quản lý Thư viện (PHP & MySQL)
+
+Hệ thống web quản lý hoạt động thư viện gồm quản lý đầu sách, độc giả, quy trình mượn – trả và báo cáo thống kê.
+
+## Chức năng chính
+- **Xác thực người dùng:** Đăng nhập bảo mật với Prepared Statements và `password_verify`, kiểm tra phiên truy cập (`auth_check.php`).
+- **Quản lý sách & độc giả:** Thêm, cập nhật, tra cứu danh mục sách và hồ sơ độc giả (`sach.php`, `docgia.php`).
+- **Quản lý mượn – trả:** Lập phiếu mượn/trả, cập nhật số lượng sách tồn và tự động chuyển trạng thái quá hạn (`muon_tra.php`).
+- **Báo cáo thống kê:** Thống kê tình hình mượn trả và dữ liệu hoạt động thư viện (`baocao.php`).
 Cấu trúc file: 
 - assets: chứa các Tài nguyên cho Frontend
 - config: chứa Cấu hình như file kết nối CSDL...
@@ -16,7 +23,7 @@ Cấu trúc file:
 ---
 -- Tạo Database với utf8 unicode ci
 -- Mật khẩu đăng nhập : 123456
--- ======================================================
+-- ==========================================
 -- MỘT SỐ TRUY VẤN MẪU (thống kê, báo cáo)
 
 -- 1. Thống kê tổng quan: tổng sách, độc giả đang hoạt động, giao dịch hôm nay
